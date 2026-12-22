@@ -5,27 +5,27 @@ This document catalogues the detection mechanisms used by reference
 implementations (Rust sysinfo, Python psutil) and tooling (GNAT/GCC, Alire)
 to inform the design of `sysinfo`.
 
-Each row records: the generic value name, the source tool, the platform
-(if the mechanism differs), the detection mechanism, and the reference.
+Each row records: the generic value name, the platform (if the mechanism
+differs), the source tool, the detection mechanism, and the reference.
 
 ---
 
 ## Detection matrix
 
-| Generic value | Source | Platform | Mechanism | Reference |
+| Value | Platform | Source | Mechanism | Reference |
 |---|---|---|---|---|
-| `Host_OS` | Alire | Linux | Hardcoded constant `Alire.Platforms.Linux` in platform body | `alire-platforms-current__linux.adb` |
-| `Host_OS` | Alire | Windows | Hardcoded constant per platform body | `alire-platforms-current__windows.adb` |
-| `Host_OS` | Alire | macOS | Hardcoded constant per platform body | `alire-platforms-current__macos.adb` |
-| `Host_Arch` | Alire | Windows | `System.Word_Size` (32 or 64 bits) | `alire-platforms-common.adb` |
-| `Host_Arch` | Alire | Unix | Execute `uname -m` via subprocess, map to enum | `alire-platforms-common.adb` |
-| `Host_Distro` | Alire | Linux | Read `/etc/os-release` via `cat`, parse `id` then `id_like` with regex | `alire-platforms-current__linux.adb` |
-| `Host_OS` | Rust sysinfo | *(to be filled)* | | |
-| `Host_Arch` | Rust sysinfo | *(to be filled)* | | |
-| `Host_OS` | psutil | *(to be filled)* | | |
-| `Host_Arch` | psutil | *(to be filled)* | | |
-| `Host_OS` | GNAT/GCC | *(to be filled)* | | |
-| `Host_Arch` | GNAT/GCC | *(to be filled)* | | |
+| `Host_OS` | Linux | Alire | Hardcoded constant `Alire.Platforms.Linux` in platform body | `alire-platforms-current__linux.adb` |
+| `Host_OS` | Windows | Alire | Hardcoded constant per platform body | `alire-platforms-current__windows.adb` |
+| `Host_OS` | macOS | Alire | Hardcoded constant per platform body | `alire-platforms-current__macos.adb` |
+| `Host_Arch` | Windows | Alire | `System.Word_Size` (32 or 64 bits) | `alire-platforms-common.adb` |
+| `Host_Arch` | Unix | Alire | Execute `uname -m` via subprocess, map to enum | `alire-platforms-common.adb` |
+| `Host_Distro` | Linux | Alire | Read `/etc/os-release` via `cat`, parse `id` then `id_like` with regex | `alire-platforms-current__linux.adb` |
+| `Host_OS` | *(to be filled)* | Rust sysinfo | | |
+| `Host_Arch` | *(to be filled)* | Rust sysinfo | | |
+| `Host_OS` | *(to be filled)* | psutil | | |
+| `Host_Arch` | *(to be filled)* | psutil | | |
+| `Host_OS` | *(to be filled)* | GNAT/GCC | | |
+| `Host_Arch` | *(to be filled)* | GNAT/GCC | | |
 
 ## Sources
 

@@ -32,4 +32,9 @@ package body Sysinfo is
       return System.Address'Size;
    end Address_Size;
 
+   function Version return String is
+   begin
+      return "0.1.0-dev";
+   end Version;
+
 end Sysinfo;

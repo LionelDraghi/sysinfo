@@ -1,0 +1,61 @@
+--  ------------------------------------------------------------------------
+--  sysinfo (https://github.com/LionelDraghi/sysinfo)
+--  SPDX-License-Identifier: Apache-2.0
+--  SPDX-FileCopyrightText: 2026, Lionel Draghi
+--  ------------------------------------------------------------------------
+--  Test driver for the sysinfo library.
+--  Usage: sysinfo_driver --option
+--  Options:
+--    --OS, --operating_system   Display OS family
+--    --process_architecture    Display process architecture
+--    --native_architecture     Display native machine architecture
+--    --address_size            Display address width in bits
+--    --version                 Display library version
+--  ------------------------------------------------------------------------
+
+with Ada.Command_Line;
+with Ada.Text_IO;
+with Sysinfo;
+
+procedure Sysinfo_Driver is
+
+   use Ada.Command_Line;
+   use Ada.Text_IO;
+
+   procedure Usage is
+   begin
+      Put_Line ("Usage: sysinfo_driver --option");
+      Put_Line ("Options:");
+      Put_Line ("  --OS, --operating_system   OS family");
+      Put_Line ("  --process_architecture     Process architecture");
+      Put_Line ("  --native_architecture      Native machine architecture");
+      Put_Line ("  --address_size             Address width in bits");
+      Put_Line ("  --version                  Library version");
+   end Usage;
+
+   Arg : constant String := Argument (1);
+
+begin
+   if Argument_Count /= 1 then
+      Usage;
+      Set_Exit_Status (Failure);
+      return;
+   end if;
+
+   if Arg = "--OS" or else Arg = "--operating_system" then
+      Put_Line (Sysinfo.OS_Kind'Image (Sysinfo.Operating_System));
+   elsif Arg = "--process_architecture" then
+      Put_Line (Sysinfo.Architecture_Kind'Image (Sysinfo.Process_Architecture));
+   elsif Arg = "--native_architecture" then
+      Put_Line (Sysinfo.Architecture_Kind'Image (Sysinfo.Native_Architecture));
+   elsif Arg = "--address_size" then
+      Put_Line (Positive'Image (Sysinfo.Address_Size));
+   elsif Arg = "--version" then
+      Put_Line (Sysinfo.Version);
+   else
+      Put_Line ("Unknown option: " & Arg);
+      Usage;
+      Set_Exit_Status (Failure);
+   end if;
+
+end Sysinfo_Driver;

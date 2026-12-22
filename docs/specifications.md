@@ -1,0 +1,168 @@
+# sysinfo specifications <!-- omit from toc -->
+
+This document holds the project's cross-feature specifications and the index
+of the feature pages. The feature pages own every detail; this index may
+summarise, never duplicate. The identifiers are stable: a number never changes
+meaning, and a removed specification is never reused.
+
+## Contents <!-- omit from toc -->
+
+- [1. Feature index](#1-feature-index)
+- [2. Cross-feature specifications](#2-cross-feature-specifications)
+  - [S001 — Runtime truth](#s001-runtime-truth)
+  - [S002 — Platform model](#s002-platform-model)
+  - [S003 — Public API and result semantics](#s003-public-api-and-result-semantics)
+  - [S004 — Portability and dependencies](#s004-portability-and-dependencies)
+  - [S005 — Read-only and on-demand operation](#s005-read-only-and-on-demand-operation)
+  - [S006 — Backend selection and native bindings](#s006-backend-selection-and-native-bindings)
+  - [S007 — Testing and quality](#s007-testing-and-quality)
+
+## 1. Feature index
+
+Feature pages are numbered by a stable scheme with one prefix per feature
+series:
+
+| Prefix | Meaning |
+|---|---|
+| `Fnnn` | System-information features |
+
+The next free number of the series is `F001`.
+
+| Id | Feature | Summary |
+|---|---|---|
+| | | |
+
+The v0.1 feature scope is recorded in [roadmap.md, Phase B](roadmap.md#phase-b--identification-and-basic-resources-v01).
+
+## 2. Cross-feature specifications
+
+### [S001] Runtime truth
+
+Sysinfo queries MUST describe the actual execution environment of the running
+process, not the machine on which the library was built. Alire host
+configuration constants MUST NOT be used as runtime facts.
+
+Under WSL, the execution OS is Linux. Under Rosetta or WOW64, the process
+architecture and the native architecture MUST be distinguished when the OS
+exposes both. In a VM or container, the library MUST NOT claim visibility of
+the physical host. Every metric MUST be documented as describing the process,
+guest, container or OS-visible system, as applicable.
+
+### [S002] Platform model
+
+Three independent notions MUST be represented:
+
+| Concept | Meaning | Source |
+|---|---|---|
+| Runtime OS and architecture | Environment visible to the running process | Native runtime queries |
+| Process architecture | ABI of the running executable | Compiler target and process properties |
+| Compiler target triplet | Build target of the compiler used for the library | Target compiler, e.g. `gcc -dumpmachine` |
+
+The target triplet is optional build metadata, not a substitute for runtime
+detection. If implemented, it MUST be captured from the actual target compiler
+without requiring GCC at runtime. Cross-compilation MUST NOT accidentally
+select the host compiler.
+
+### [S003] Public API and result semantics
+
+Start with a small root package and simple query functions. Introduce child
+packages only when the API grows enough to warrant them. The following
+interface is illustrative and is not frozen:
+
+```ada
+package Sysinfo is
+   type OS_Kind is
+     (Windows, Linux, MacOS, FreeBSD, OpenBSD,
+      NetBSD, DragonFly, Other_OS, Unknown_OS);
+
+   type Architecture_Kind is
+     (X86, X86_64, ARM, AArch64, RISCV64,
+      Other_Architecture, Unknown_Architecture);
+
+   function Operating_System return OS_Kind;
+   function Process_Architecture return Architecture_Kind;
+   function Native_Architecture return Architecture_Kind;
+   function Address_Size return Positive;
+   -- Additional typed queries for versions, CPU count and memory.
+end Sysinfo;
+```
+
+Before freezing the interface:
+
+- Define a compact result/status convention for optional queries: available,
+  unsupported, unavailable, permission denied, or query failed. Avoid sentinel
+  numeric values. Callers MUST NOT need to catch exceptions for ordinary
+  absence of information.
+- Use explicit units: bytes for memory, bits for address width, seconds for
+  uptime, and MHz or Hz with an unambiguous name for frequency. Final names
+  such as `Address_Size_In_Bits` are preferred over ambiguous names.
+- Preserve OS-provided version and model strings instead of forcing incompatible
+  version formats into a common version parser.
+- Keep individual queries cheap and independent. Add a snapshot record only if
+  there is a concrete use case.
+- Document thread safety and ownership. Copy native strings into Ada-managed
+  values; release OS resources promptly.
+
+### [S004] Portability and dependencies
+
+Use standard Ada wherever possible, then GNAT facilities and thin bindings to
+native system APIs. A small C adapter is permitted only where it materially
+simplifies ABI portability and must be documented. The baseline has no
+third-party library dependencies, no Rust/Cargo runtime dependency, no external
+system-information library and no mandatory external executable.
+
+Keep platform-specific types, constants and ABI details private. Windows,
+Linux and macOS are first-class targets; BSD support is incremental. Provide a
+fallback backend for unsupported hosted targets where feasible.
+
+If code is adapted from the MIT-licensed Rust project, retain applicable
+copyright and license notices and record provenance.
+
+### [S005] Read-only and on-demand operation
+
+The initial scope is observation, not process control, system configuration or
+administration. The initial release MUST NOT start background threads, poll,
+perform heavyweight initialization or maintain a global mutable cache.
+
+### [S006] Backend selection and native bindings
+
+Select exactly one platform backend at build time using GPRbuild and actual
+compiler-target information, not Alire host facts. Alire remains the packaging
+and build entry point. Keep platform-specific source selection explicit and
+testable.
+
+Use the [candidate native mechanisms](platform_support.md) as implementation
+input, not as claims of support. Verify every translated assumption against
+official OS documentation. Use POSIX code sharing only where interfaces and
+semantics genuinely match. Do not assume that Linux, macOS and BSD share binary
+layouts for C structures. Bind using `Interfaces.C`; use a small C adapter or
+generated binding for platform-specific layouts where safer than hand-written
+representation clauses.
+
+### [S007] Testing and quality
+
+Use Ada unit and integration tests with no mandatory third-party test framework
+in the library. A small CLI example is useful for black-box tests, but is not
+the primary product. BBT may consume the library and optionally be used as a
+development-time black-box test tool, but MUST NOT become a library dependency
+or prerequisite for ordinary consumers.
+
+Test native execution on Linux, macOS and Windows; target both x86-64 and
+AArch64 where runners/toolchains permit. Add BSD runners when support is
+claimed. Verify values against independent native tools or APIs. External tools
+may be test or development dependencies, never runtime dependencies of the
+library.
+
+Use deterministic fixtures for Linux text parsers; cover missing files,
+malformed input, unknown architectures and unavailable metrics. Assert
+invariants rather than machine-specific constants: positive CPU count, nonzero
+total memory when available, and sensible address width. Validate cross-build
+target selection separately from runtime detection. Test emulation cases where
+practical; label untested cases explicitly.
+
+Maintain a support matrix per feature and platform: tested, implemented but
+untested, unsupported, or not yet implemented. Check clean builds, resource
+cleanup, and absence of unintended linked third-party libraries before release.
+The standard Ada CPU count is the starting point; test and document affinity,
+CPU quotas and OS/runtime semantics rather than promising container-aware counts
+without evidence.

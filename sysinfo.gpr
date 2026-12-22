@@ -1,0 +1,27 @@
+--  ----------------------------------------------------------------------------
+--  sysinfo (https://github.com/LionelDraghi/sysinfo)
+--  SPDX-License-Identifier: Apache-2.0
+--  SPDX-FileCopyrightText: 2026, Lionel Draghi
+--  ----------------------------------------------------------------------------
+
+with "src/Alire_config/sysinfo_config.gpr";
+
+project Sysinfo is
+
+   for Source_Dirs use ("src", "src/Alire_config");
+   for Object_Dir use "obj/" & Sysinfo_Config.Build_Profile;
+   for Create_Missing_Dirs use "True";
+   for Library_Dir use "lib";
+   for Library_Name use "sysinfo";
+   for Library_Kind use "static";
+
+   package Compiler is
+      for Default_Switches ("ada") use
+        Sysinfo_Config.Ada_Compiler_Switches & "-gnat2022";
+   end Compiler;
+
+   package Install is
+      for Artifacts (".") use ("share");
+   end Install;
+
+end Sysinfo;

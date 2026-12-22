@@ -7,7 +7,7 @@ to inform the design of `sysinfo`.
 
 Each row records: the generic value name, the platform (if the mechanism
 differs), the source tool, the public API name, the detection mechanism,
-and the reference.
+and the reference. Rows are grouped by Value, then by Platform.
 
 ---
 
@@ -16,23 +16,23 @@ and the reference.
 | Value | Platform | Source | API | Mechanism | Reference |
 |---|---|---|---|---|---|
 | `Host_OS` | Linux | Alire | `Alire_Host_OS` constant | Hardcoded constant `Alire.Platforms.Linux` in platform body | [alire-platforms-current__linux.adb](https://github.com/alire-project/alire/blob/master/src/alire/os_linux/alire-platforms-current__linux.adb) |
-| `Host_OS` | Windows | Alire | `Alire_Host_OS` constant | Hardcoded constant per platform body | [alire-platforms-current__windows.adb](https://github.com/alire-project/alire/blob/master/src/alire/os_windows/alire-platforms-current__windows.adb) |
-| `Host_OS` | macOS | Alire | `Alire_Host_OS` constant | Hardcoded constant per platform body | [alire-platforms-current__macos.adb](https://github.com/alire-project/alire/blob/master/src/alire/os_macos/alire-platforms-current__macos.adb) |
-| `Host_Arch` | Windows | Alire | `Alire_Host_Arch` constant | `System.Word_Size` (32 or 64 bits) | [alire-platforms-common.adb](https://github.com/alire-project/alire/blob/master/src/alire/alire-platforms-common.adb) |
-| `Host_Arch` | Unix | Alire | `Alire_Host_Arch` constant | Execute `uname -m` via subprocess, map to enum | [alire-platforms-common.adb](https://github.com/alire-project/alire/blob/master/src/alire/alire-platforms-common.adb) |
-| `Host_Distro` | Linux | Alire | `Alire_Host_Distro` constant | Read `/etc/os-release` via `cat`, parse `id` then `id_like` with regex | [alire-platforms-current__linux.adb](https://github.com/alire-project/alire/blob/master/src/alire/os_linux/alire-platforms-current__linux.adb) |
 | `Host_OS` | Linux | Rust sysinfo | `System::name()` | Read `/etc/os-release` and `/etc/lsb-release` | [linux/system.rs](https://github.com/GuillaumeGomez/sysinfo/blob/master/src/unix/linux/system.rs) |
+| `Host_OS` | Linux | psutil | *(not exposed publicly)* | Internal — uses `/proc` and C extensions | [psutil](https://github.com/giampaolo/psutil) |
+| `Host_OS` | Windows | Alire | `Alire_Host_OS` constant | Hardcoded constant per platform body | [alire-platforms-current__windows.adb](https://github.com/alire-project/alire/blob/master/src/alire/os_windows/alire-platforms-current__windows.adb) |
 | `Host_OS` | Windows | Rust sysinfo | `System::name()` | Hardcoded `"Windows"` | [windows/system.rs](https://github.com/GuillaumeGomez/sysinfo/blob/master/src/windows/system.rs) |
-| `Host_Arch` | Linux | Rust sysinfo | `System::cpu_arch()` | `libc::uname()` — `machine` field | [linux/system.rs](https://github.com/GuillaumeGomez/sysinfo/blob/master/src/unix/linux/system.rs) |
+| `Host_OS` | Windows | psutil | *(not exposed publicly)* | Internal — `RtlGetVersion` from `ntdll.dll` | [init.c](https://github.com/giampaolo/psutil/blob/master/psutil/arch/windows/init.c) |
+| `Host_OS` | macOS | Alire | `Alire_Host_OS` constant | Hardcoded constant per platform body | [alire-platforms-current__macos.adb](https://github.com/alire-project/alire/blob/master/src/alire/os_macos/alire-platforms-current__macos.adb) |
+| `Host_OS` | *(to be filled)* | GNAT/GCC | | | |
+| `Host_Arch` | Unix | Alire | `Alire_Host_Arch` constant | Execute `uname -m` via subprocess, map to enum | [alire-platforms-common.adb](https://github.com/alire-project/alire/blob/master/src/alire/alire-platforms-common.adb) |
+| `Host_Arch` | Unix | Rust sysinfo | `System::cpu_arch()` | `libc::uname()` — `machine` field | [linux/system.rs](https://github.com/GuillaumeGomez/sysinfo/blob/master/src/unix/linux/system.rs) |
+| `Host_Arch` | Unix | psutil | *(not exposed publicly)* | Internal — `os.sysconf()` and C extensions | [psutil](https://github.com/giampaolo/psutil) |
+| `Host_Arch` | Windows | Alire | `Alire_Host_Arch` constant | `System.Word_Size` (32 or 64 bits) | [alire-platforms-common.adb](https://github.com/alire-project/alire/blob/master/src/alire/alire-platforms-common.adb) |
 | `Host_Arch` | Windows | Rust sysinfo | `System::cpu_arch()` | `GetSystemInfo()` → `wProcessorArchitecture` | [windows/system.rs](https://github.com/GuillaumeGomez/sysinfo/blob/master/src/windows/system.rs) |
+| `Host_Arch` | Windows | psutil | *(not exposed publicly)* | Internal — C extensions | [psutil](https://github.com/giampaolo/psutil) |
+| `Host_Arch` | *(to be filled)* | GNAT/GCC | | | |
+| `Host_Distro` | Linux | Alire | `Alire_Host_Distro` constant | Read `/etc/os-release` via `cat`, parse `id` then `id_like` with regex | [alire-platforms-current__linux.adb](https://github.com/alire-project/alire/blob/master/src/alire/os_linux/alire-platforms-current__linux.adb) |
 | `Host_Distro` | Linux | Rust sysinfo | `System::distribution_id()` | Read `/etc/os-release` — `ID` key | [linux/system.rs](https://github.com/GuillaumeGomez/sysinfo/blob/master/src/unix/linux/system.rs) |
 | `Host_Distro` | Windows | Rust sysinfo | `System::distribution_id()` | `std::env::consts::OS` (Rust constant) | [windows/system.rs](https://github.com/GuillaumeGomez/sysinfo/blob/master/src/windows/system.rs) |
-| `Host_OS` | Linux | psutil | *(not exposed publicly)* | Internal — uses `/proc` and C extensions | [psutil](https://github.com/giampaolo/psutil) |
-| `Host_OS` | Windows | psutil | *(not exposed publicly)* | Internal — `RtlGetVersion` from `ntdll.dll` | [init.c](https://github.com/giampaolo/psutil/blob/master/psutil/arch/windows/init.c) |
-| `Host_Arch` | Linux | psutil | *(not exposed publicly)* | Internal — `os.sysconf()` and C extensions | [psutil](https://github.com/giampaolo/psutil) |
-| `Host_Arch` | Windows | psutil | *(not exposed publicly)* | Internal — C extensions | [psutil](https://github.com/giampaolo/psutil) |
-| `Host_OS` | *(to be filled)* | GNAT/GCC | | | |
-| `Host_Arch` | *(to be filled)* | GNAT/GCC | | | |
 
 ## Sources
 

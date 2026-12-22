@@ -5,53 +5,58 @@ This document catalogues the detection mechanisms used by reference
 implementations (Rust sysinfo, Python psutil) and tooling (GNAT/GCC, Alire)
 to inform the design of `sysinfo`.
 
-Each entry records: the value being detected, the mechanism used, and the
-source (online reference or cloned repository).
+Each row records: the generic value name, the source tool, the platform
+(if the mechanism differs), the detection mechanism, and the reference.
 
 ---
 
-## Alire
+## Detection matrix
 
-### Generated configuration constants
+| Generic value | Source | Platform | Mechanism | Reference |
+|---|---|---|---|---|
+| `Host_OS` | Alire | Linux | Hardcoded constant `Alire.Platforms.Linux` in platform body | `alire-platforms-current__linux.adb` |
+| `Host_OS` | Alire | Windows | Hardcoded constant per platform body | `alire-platforms-current__windows.adb` |
+| `Host_OS` | Alire | macOS | Hardcoded constant per platform body | `alire-platforms-current__macos.adb` |
+| `Host_Arch` | Alire | Windows | `System.Word_Size` (32 or 64 bits) | `alire-platforms-common.adb` |
+| `Host_Arch` | Alire | Unix | Execute `uname -m` via subprocess, map to enum | `alire-platforms-common.adb` |
+| `Host_Distro` | Alire | Linux | Read `/etc/os-release` via `cat`, parse `id` then `id_like` with regex | `alire-platforms-current__linux.adb` |
+| `Crate_Version` | Alire | — | From `version` field in `alire.toml` | `alire-crate_configuration.adb` |
+| `Host_OS` | Rust sysinfo | *(to be filled)* | | |
+| `Host_Arch` | Rust sysinfo | *(to be filled)* | | |
+| `Host_OS` | psutil | *(to be filled)* | | |
+| `Host_Arch` | psutil | *(to be filled)* | | |
+| `Host_OS` | GNAT/GCC | *(to be filled)* | | |
+| `Host_Arch` | GNAT/GCC | *(to be filled)* | | |
 
-Alire generates a `<crate>_config.ads` package in the `output_dir` specified
-in `alire.toml`. The host-related constants are produced by
-`Alire.Crate_Configuration.Host_Info`.
+## Sources
 
-**Source:** cloned repo `alire-project/alire`, file
-`src/alire/alire-crate_configuration.adb`, function `Host_Info` (lines ~55-75).
-Online: https://github.com/alire-project/alire
+### Alire
 
-### Detection mechanisms
+**Generator:** `Alire.Crate_Configuration.Host_Info` in
+`src/alire/alire-crate_configuration.adb` (lines ~55-75).
 
-| Constant | Detection mechanism | Source file |
-|---|---|---|
-| `Alire_Host_OS` | Hardcoded constant per platform body. Linux: `Alire.Platforms.Linux`. Each OS has its own body file. | `src/alire/os_linux/alire-platforms-current__linux.adb` |
-| `Alire_Host_Arch` | `Machine_Hardware_Name`: on Windows uses `System.Word_Size`; on Unix executes `uname -m` via subprocess, maps result to enum. | `src/alire/alire-platforms-common.adb` |
-| `Alire_Host_Distro` | `Detected_Distribution`: reads `/etc/os-release` via `cat`, parses `id` then `id_like` keys with regex, caches result. | `src/alire/os_linux/alire-platforms-current__linux.adb` |
-| `Crate_Version` | From `version` field in `alire.toml`. | — |
+**Detection files:**
+- `src/alire/os_linux/alire-platforms-current__linux.adb`
+- `src/alire/alire-platforms-common.adb`
 
-**Source:** cloned repo `alire-project/alire`,
-`src/alire/alire-platforms-current__linux.adb` and
-`src/alire/alire-platforms-common.adb`.
-Online: https://github.com/alire-project/alire
+**Online:** https://github.com/alire-project/alire
 
-### Key insight
+### Rust sysinfo
 
-These values are detected at **build time** by Alire, not at runtime of the
-library. This confirms the S001 rule: Alire constants are build-time facts,
-never runtime facts.
+*(To be filled)*
+
+### Python psutil
+
+*(To be filled)*
+
+### GNAT / GCC
+
+*(To be filled)*
 
 ---
 
-## Rust sysinfo
+## Key insight
 
-*(To be filled)*
-
-## Python psutil
-
-*(To be filled)*
-
-## GNAT / GCC
-
-*(To be filled)*
+Alire detects these values at **build time**, not at runtime of the library.
+This confirms the S001 rule: Alire constants are build-time facts, never
+runtime facts.

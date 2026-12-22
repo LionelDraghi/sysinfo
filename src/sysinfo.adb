@@ -5,6 +5,7 @@
 --  ------------------------------------------------------------------------
 
 with System;
+with Sysinfo_Config;
 
 package body Sysinfo is
 
@@ -34,7 +35,7 @@ package body Sysinfo is
 
    function Version return String is
    begin
-      return "0.1.0-dev";
+      return Sysinfo_Config.Crate_Version;
    end Version;
 
 end Sysinfo;

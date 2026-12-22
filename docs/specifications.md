@@ -42,6 +42,14 @@ Sysinfo queries MUST describe the actual execution environment of the running
 process, not the machine on which the library was built. Alire host
 configuration constants MUST NOT be used as runtime facts.
 
+**Source priority** (by order of preference, most preferred first):
+
+1. **OS** — native runtime queries (`uname`, `sysctl`, `/proc`, native APIs)
+2. **Runtime Ada** — Ada attributes, `System` package, compiler predefined values
+3. **Alire** — build-time configuration constants (fallback only, never as
+   runtime facts)
+4. **glib or other third-party libraries** — last resort, must be documented
+
 Under WSL, the execution OS is Linux. Under Rosetta or WOW64, the process
 architecture and the native architecture MUST be distinguished when the OS
 exposes both. In a VM or container, the library MUST NOT claim visibility of

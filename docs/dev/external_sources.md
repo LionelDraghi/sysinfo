@@ -20,7 +20,6 @@ Each row records: the generic value name, the source tool, the platform
 | `Host_Arch` | Alire | Windows | `System.Word_Size` (32 or 64 bits) | `alire-platforms-common.adb` |
 | `Host_Arch` | Alire | Unix | Execute `uname -m` via subprocess, map to enum | `alire-platforms-common.adb` |
 | `Host_Distro` | Alire | Linux | Read `/etc/os-release` via `cat`, parse `id` then `id_like` with regex | `alire-platforms-current__linux.adb` |
-| `Crate_Version` | Alire | — | From `version` field in `alire.toml` | `alire-crate_configuration.adb` |
 | `Host_OS` | Rust sysinfo | *(to be filled)* | | |
 | `Host_Arch` | Rust sysinfo | *(to be filled)* | | |
 | `Host_OS` | psutil | *(to be filled)* | | |

@@ -14,12 +14,12 @@ differs), the source tool, the detection mechanism, and the reference.
 
 | Value | Platform | Source | Mechanism | Reference |
 |---|---|---|---|---|
-| `Host_OS` | Linux | Alire | Hardcoded constant `Alire.Platforms.Linux` in platform body | `alire-platforms-current__linux.adb` |
-| `Host_OS` | Windows | Alire | Hardcoded constant per platform body | `alire-platforms-current__windows.adb` |
-| `Host_OS` | macOS | Alire | Hardcoded constant per platform body | `alire-platforms-current__macos.adb` |
-| `Host_Arch` | Windows | Alire | `System.Word_Size` (32 or 64 bits) | `alire-platforms-common.adb` |
-| `Host_Arch` | Unix | Alire | Execute `uname -m` via subprocess, map to enum | `alire-platforms-common.adb` |
-| `Host_Distro` | Linux | Alire | Read `/etc/os-release` via `cat`, parse `id` then `id_like` with regex | `alire-platforms-current__linux.adb` |
+| `Host_OS` | Linux | Alire | Hardcoded constant `Alire.Platforms.Linux` in platform body | [alire-platforms-current__linux.adb](https://github.com/alire-project/alire/blob/master/src/alire/os_linux/alire-platforms-current__linux.adb) |
+| `Host_OS` | Windows | Alire | Hardcoded constant per platform body | [alire-platforms-current__windows.adb](https://github.com/alire-project/alire/blob/master/src/alire/os_windows/alire-platforms-current__windows.adb) |
+| `Host_OS` | macOS | Alire | Hardcoded constant per platform body | [alire-platforms-current__macos.adb](https://github.com/alire-project/alire/blob/master/src/alire/os_macos/alire-platforms-current__macos.adb) |
+| `Host_Arch` | Windows | Alire | `System.Word_Size` (32 or 64 bits) | [alire-platforms-common.adb](https://github.com/alire-project/alire/blob/master/src/alire/alire-platforms-common.adb) |
+| `Host_Arch` | Unix | Alire | Execute `uname -m` via subprocess, map to enum | [alire-platforms-common.adb](https://github.com/alire-project/alire/blob/master/src/alire/alire-platforms-common.adb) |
+| `Host_Distro` | Linux | Alire | Read `/etc/os-release` via `cat`, parse `id` then `id_like` with regex | [alire-platforms-current__linux.adb](https://github.com/alire-project/alire/blob/master/src/alire/os_linux/alire-platforms-current__linux.adb) |
 | `Host_OS` | *(to be filled)* | Rust sysinfo | | |
 | `Host_Arch` | *(to be filled)* | Rust sysinfo | | |
 | `Host_OS` | *(to be filled)* | psutil | | |

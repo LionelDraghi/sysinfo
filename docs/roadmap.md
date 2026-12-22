@@ -19,10 +19,11 @@ not reserve the name. The initial license is Apache-2.0.
 - [x] Check availability of the `sysinfo` crate name and select project
   license. No Alire index hit was found on 2026-12-22; Apache-2.0 was selected.
   Recheck the name before publishing.
-- [ ] Create independent repository, Alire manifest and GPR project. The
-  manifest and GPR skeleton now exist; repository initialization remains.
-- [ ] Define runtime semantics, result/status conventions and platform
-  selection mechanism. See [specifications.md](specifications.md).
+- [x] Create independent repository, Alire manifest and GPR project. The
+  manifest and GPR skeleton exist; git repository initialized.
+- [x] Define runtime semantics, result/status conventions and platform
+  selection mechanism. See [specifications.md](specifications.md). Basic API
+  (OS_Kind, Architecture_Kind, query functions) declared in src/sysinfo.ads.
 - [ ] Establish minimal Linux, macOS and Windows CI builds.
 - [ ] Add a small diagnostic example and unsupported-platform backend.
 

@@ -16,6 +16,7 @@ meaning, and a removed specification is never reused.
   - [S005 — Read-only and on-demand operation](#s005-read-only-and-on-demand-operation)
   - [S006 — Backend selection and native bindings](#s006-backend-selection-and-native-bindings)
   - [S007 — Testing and quality](#s007-testing-and-quality)
+  - [S008 — De facto standards](#s008-de-facto-standards)
 
 ## 1. Feature index
 
@@ -174,3 +175,19 @@ cleanup, and absence of unintended linked third-party libraries before release.
 The standard Ada CPU count is the starting point; test and document affinity,
 CPU quotas and OS/runtime semantics rather than promising container-aware counts
 without evidence.
+
+### [S008] De facto standards
+
+When querying system information, sysinfo MUST respect the following de facto
+standards where applicable:
+
+| Standard | Scope | Requirement |
+|---|---|---|
+| **freedesktop.org `os-release`** | Linux distribution | MUST read `/etc/os-release` (or `/usr/lib/os-release`) and parse `ID`, `VERSION_ID`, `ID_LIKE` keys. MUST NOT use `lsb_release` (deprecated). |
+| **`uname -m`** | Machine architecture (Unix) | MUST use `uname -m` output as the source for CPU architecture on Unix-like systems. Map values to internal enums as needed. |
+| **Target Triple (GNU/LLVM)** | OS + Arch + ABI | OPTIONAL. If a target triplet is exposed, MUST follow the `<arch>-<vendor>-<os>-<abi>` format. Not required for v0.1. |
+| **LSB** | Linux (legacy) | MUST NOT use `lsb_release`. Use `os-release` instead. |
+
+These standards are reference points for interoperability. They do not
+constrain the internal representation (enums vs strings) of sysinfo's public
+API.

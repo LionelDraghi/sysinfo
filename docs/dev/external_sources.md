@@ -9,6 +9,7 @@ Cargo, OPAM, Ada standard) to inform the design of `sysinfo`.
 
 - [Standard library comparison](#standard-library-comparison)
 - [Standards](#standards)
+- [OS version fallbacks](#os-version-fallbacks)
 - [Detection matrix](#detection-matrix)
 - [Sources](#sources)
   - [Alire](#alire)
@@ -58,6 +59,23 @@ Reference standards for OS, architecture and distribution identification:
 - For **OS + arch + ABI**: standard = target triple (GNU/LLVM)
 - For **architecture alone**: `uname -m` is the de facto Unix convention
 - **LSB** is legacy, avoid in favor of `os-release`
+
+---
+
+## OS version fallbacks
+
+When `/etc/os-release` is not available, these are the fallback sources for
+OS version detection per platform:
+
+| OS | Primary source | Fallbacks |
+|---|---|---|
+| Linux | `/etc/os-release` or `/usr/lib/os-release` | `lsb_release -i -s` → `/etc/redhat-release`, `/etc/centos-release`, `/etc/gentoo-release`, `/etc/issue` |
+| FreeBSD | `/etc/os-release` (since FreeBSD 13) | `freebsd-version`, `uname -a` |
+| OpenBSD | `uname -a` | `sysctl kern.version` |
+| NetBSD | `uname -a` | `sysctl kern.version` |
+| DragonFly BSD | `uname -a` | — |
+| Solaris / SunOS | `/etc/release` | `uname -a`, `showrev -a` |
+| AIX | `oslevel`, `oslevel -r` | `uname -a` |
 
 ---
 

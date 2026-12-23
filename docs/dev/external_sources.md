@@ -8,6 +8,7 @@ Cargo, OPAM, Ada standard) to inform the design of `sysinfo`.
 ## Table of contents
 
 - [Standard library comparison](#standard-library-comparison)
+- [Standards](#standards)
 - [Detection matrix](#detection-matrix)
 - [Sources](#sources)
   - [Alire](#alire)
@@ -36,6 +37,26 @@ standard libraries:
 The key difference: Python has a rich `platform` module in its stdlib, while
 Rust and Ada provide only minimal compile-time constants. Runtime system
 queries require native OS calls in all three languages.
+
+---
+
+## Standards
+
+Reference standards for OS, architecture and distribution identification:
+
+| Standard | Scope | Format / Values | Reference |
+|---|---|---|---|
+| **freedesktop.org `os-release`** | Linux distribution | File `/etc/os-release`, keys `ID`, `VERSION_ID`, `ID_LIKE` | [os-release(5)](https://www.freedesktop.org/software/systemd/man/latest/os-release.html) |
+| **Target Triple (GNU/LLVM)** | OS + Arch + ABI | `<arch>-<vendor>-<os>-<abi>` (e.g. `x86_64-unknown-linux-gnu`) | Used by Rust, GCC, Clang |
+| **PEP 425** (Python) | Python wheels | Tags like `manylinux2014_x86_64`, `win_amd64` | [pep-0425](https://peps.python.org/pep-0425/) |
+| **LSB** (Linux) | Legacy, deprecated | `lsb_release -a` | Replaced by `os-release` |
+| **`uname -m`** | Machine architecture (Unix) | `x86_64`, `aarch64`, `i386`, `armv7l` | De facto convention, no formal standard |
+
+**Summary:**
+- For **Linux distribution**: standard = `os-release` (freedesktop.org)
+- For **OS + arch + ABI**: standard = target triple (GNU/LLVM)
+- For **architecture alone**: `uname -m` is the de facto Unix convention
+- **LSB** is legacy, avoid in favor of `os-release`
 
 ---
 

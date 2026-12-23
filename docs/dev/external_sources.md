@@ -17,6 +17,7 @@ Cargo, OPAM, Ada standard) to inform the design of `sysinfo`.
   - [Cargo](#cargo)
   - [OPAM](#opam)
   - [Ada standard](#ada-standard)
+  - [GCC](#gcc)
   - [GNAT](#gnat)
 - [Key insight](#key-insight)
 
@@ -71,6 +72,7 @@ Reference standards for OS, architecture and distribution identification:
 | | | OPAM | `os` variable | `string` (OCaml) | `(OpamStd.Sys.uname ()).sysname` via OCaml `Sys.os_type` | [opamSysPoll.ml](https://github.com/ocaml/opam/blob/master/src/state/opamSysPoll.ml) |
 | | | Ada (norme) | `System.Name` | `String` | Implementation-defined, typically compile-time constant | [ARM 13.7](https://www.ada-auth.org/standards/22rm/html/rm-13-7.html) |
 | | | GNAT | `System.Name` | `String` | GNAT implementation-defined constant | [s-system.ads](https://github.com/gcc-mirror/gcc/blob/master/gcc/ada/libgnat/s-system.ads) |
+| | | GCC | `config.guess` | `String` (target triple) | Uses `uname -s` → kernel name, produces target triple | [config.guess](https://github.com/gcc-mirror/gcc/blob/master/config.guess) |
 | | Windows | Alire | `Alire_Host_OS` constant | Enum `Operating_Systems` | Hardcoded constant per platform body | [alire-platforms-current__windows.adb](https://github.com/alire-project/alire/blob/master/src/alire/os_windows/alire-platforms-current__windows.adb) |
 | | | Rust sysinfo | `System::name()` | `String` / `Result<String, Error>` | Hardcoded `"Windows"` | [windows/system.rs](https://github.com/GuillaumeGomez/sysinfo/blob/master/src/windows/system.rs) |
 | | | psutil | *(internal)* `os.name`, `sys.platform` | `str` | Python stdlib constants, used in `_common.py` to define `WINDOWS` flag | [_common.py](https://github.com/giampaolo/psutil/blob/master/psutil/_common.py) |
@@ -78,11 +80,13 @@ Reference standards for OS, architecture and distribution identification:
 | | | OPAM | `os` variable | `string` (OCaml) | `Sys.os_type` → `"Win32"` | [opamSysPoll.ml](https://github.com/ocaml/opam/blob/master/src/state/opamSysPoll.ml) |
 | | | Ada (norme) | `System.Name` | `String` | Implementation-defined, typically compile-time constant | [ARM 13.7](https://www.ada-auth.org/standards/22rm/html/rm-13-7.html) |
 | | | GNAT | `System.Name` | `String` | GNAT implementation-defined constant | [s-system.ads](https://github.com/gcc-mirror/gcc/blob/master/gcc/ada/libgnat/s-system.ads) |
+| | | GCC | `config.guess` | `String` (target triple) | Uses Windows heuristics, produces target triple | [config.guess](https://github.com/gcc-mirror/gcc/blob/master/config.guess) |
 | | macOS | Alire | `Alire_Host_OS` constant | Enum `Operating_Systems` | Hardcoded constant per platform body | [alire-platforms-current__macos.adb](https://github.com/alire-project/alire/blob/master/src/alire/os_macos/alire-platforms-current__macos.adb) |
 | | | Cargo | *(via rustc)* host triplet `<sys>` field | `String` | Reads `rustc -vV` output — host triplet | [rustc.rs](https://github.com/rust-lang/cargo/blob/master/src/util/rustc.rs) |
 | | | OPAM | `os` variable | `string` (OCaml) | `(OpamStd.Sys.uname ()).sysname` → `"Darwin"` normalised to `"macos"` | [opamSysPoll.ml](https://github.com/ocaml/opam/blob/master/src/state/opamSysPoll.ml) |
 | | | Ada (norme) | `System.Name` | `String` | Implementation-defined, typically compile-time constant | [ARM 13.7](https://www.ada-auth.org/standards/22rm/html/rm-13-7.html) |
 | | | GNAT | `System.Name` | `String` | GNAT implementation-defined constant | [s-system.ads](https://github.com/gcc-mirror/gcc/blob/master/gcc/ada/libgnat/s-system.ads) |
+| | | GCC | `config.guess` | `String` (target triple) | Uses `uname -s` → `"Darwin"`, produces target triple | [config.guess](https://github.com/gcc-mirror/gcc/blob/master/config.guess) |
 | `Host_Arch` | Unix | Alire | `Alire_Host_Arch` constant | Enum `Architectures` | Execute `uname -m` via subprocess, map to enum | [alire-platforms-common.adb](https://github.com/alire-project/alire/blob/master/src/alire/alire-platforms-common.adb) |
 | | | Rust sysinfo | `System::cpu_arch()` | `String` | `libc::uname()` — `machine` field | [linux/system.rs](https://github.com/GuillaumeGomez/sysinfo/blob/master/src/unix/linux/system.rs) |
 | | | psutil | *(internal)* `os.sysconf()` | `int` / `str` | Python stdlib — used for CPU count and memory info | [_pslinux.py](https://github.com/giampaolo/psutil/blob/master/psutil/_pslinux.py) |
@@ -90,6 +94,7 @@ Reference standards for OS, architecture and distribution identification:
 | | | OPAM | `arch` variable | `string` (OCaml) | `(OpamStd.Sys.uname ()).machine` — normalised (`x86`→`x86_32`, `amd64`→`x86_64`, `aarch64`→`arm64`) | [opamSysPoll.ml](https://github.com/ocaml/opam/blob/master/src/state/opamSysPoll.ml) |
 | | | Ada (norme) | `System.Address'Size`, `System.Word_Size` | `Positive` | Standard attributes — compile-time, not runtime | [ARM 13.3](https://www.ada-auth.org/standards/22rm/html/rm-13-3.html) |
 | | | GNAT | `System.Address'Size`, `System.Word_Size` | `Positive` | GNAT implementation of standard attributes | [s-system.ads](https://github.com/gcc-mirror/gcc/blob/master/gcc/ada/libgnat/s-system.ads) |
+| | | GCC | `config.guess` | `String` (target triple) | Uses `uname -m` → machine hardware, produces target triple | [config.guess](https://github.com/gcc-mirror/gcc/blob/master/config.guess) |
 | | Windows | Alire | `Alire_Host_Arch` constant | Enum `Architectures` | `System.Word_Size` (32 or 64 bits) | [alire-platforms-common.adb](https://github.com/alire-project/alire/blob/master/src/alire/alire-platforms-common.adb) |
 | | | Rust sysinfo | `System::cpu_arch()` | `String` | `GetSystemInfo()` → `wProcessorArchitecture` | [windows/system.rs](https://github.com/GuillaumeGomez/sysinfo/blob/master/src/windows/system.rs) |
 | | | psutil | *(internal)* C extensions | `int` / `str` | `_psutil` C module — platform-specific arch detection | [_psutil_windows.c](https://github.com/giampaolo/psutil/blob/master/psutil/_psutil_windows.c) |
@@ -97,6 +102,7 @@ Reference standards for OS, architecture and distribution identification:
 | | | OPAM | `arch` variable | `string` (OCaml) | `OpamStubs.getArchitecture()` — returns enum mapped to string | [opamSysPoll.ml](https://github.com/ocaml/opam/blob/master/src/state/opamSysPoll.ml) |
 | | | Ada (norme) | `System.Address'Size`, `System.Word_Size` | `Positive` | Standard attributes — compile-time, not runtime | [ARM 13.3](https://www.ada-auth.org/standards/22rm/html/rm-13-3.html) |
 | | | GNAT | `System.Address'Size`, `System.Word_Size` | `Positive` | GNAT implementation of standard attributes | [s-system.ads](https://github.com/gcc-mirror/gcc/blob/master/gcc/ada/libgnat/s-system.ads) |
+| | | GCC | `config.guess` | `String` (target triple) | Uses Windows heuristics, produces target triple | [config.guess](https://github.com/gcc-mirror/gcc/blob/master/config.guess) |
 | `Host_Distro` | Linux | Alire | `Alire_Host_Distro` constant | Enum `Distributions` | Read `/etc/os-release` via `cat`, parse `id` then `id_like` with regex | [alire-platforms-current__linux.adb](https://github.com/alire-project/alire/blob/master/src/alire/os_linux/alire-platforms-current__linux.adb) |
 | | | Rust sysinfo | `System::distribution_id()` | `String` | Read `/etc/os-release` — `ID` key | [linux/system.rs](https://github.com/GuillaumeGomez/sysinfo/blob/master/src/unix/linux/system.rs) |
 | | | OPAM | `os-distribution` variable | `string` (OCaml) | Read `/etc/os-release` — `ID` key, fallback `lsb_release -i -s`, fallback `/etc/redhat-release` etc. | [opamSysPoll.ml](https://github.com/ocaml/opam/blob/master/src/state/opamSysPoll.ml) |
@@ -225,20 +231,48 @@ Unix. Normalises `darwin`/`osx` → `macos`.
 
 **Online:** https://www.ada-auth.org/standards/22rm/html/RM-TOC.html
 
+### GCC
+
+**Platform detection:** `config.guess` / `config.sub` — autoconf scripts at
+repo root. Use `uname` commands to detect host platform and produce a
+target triple.
+
+**`uname` commands used in `config.guess`:**
+
+| Command | Returns |
+|---|---|
+| `uname -m` | Machine hardware name (architecture) |
+| `uname -s` | Kernel name (OS) |
+| `uname -r` | Kernel release |
+| `uname -v` | Kernel version |
+| `uname -p` | Processor |
+| `uname -X` | Extended system info (Systron/Sun) |
+
+**Output:** target triple in format `<arch>-<vendor>-<os>-<abi>`.
+
+**Online:** https://github.com/gcc-mirror/gcc — [config.guess](https://github.com/gcc-mirror/gcc/blob/master/config.guess)
+
 ### GNAT
 
-**Key packages:**
-- `GNAT.OS_Lib` (`g-os_lib.ads`) — `Getenv` (returns `String`), file operations, path utilities
-- `System` (`s-system.ads`) — implementation-defined constants (`Name`, `Version` are `String`)
+**Platform-specific specs:** `system-*.ads` files in `gcc/ada/libgnat/`
+(e.g. `system-linux-x86.ads`, `system-darwin-arm.ads`). Each file defines
+Ada constants for a specific target, selected at compile time by GCC.
 
-**Return types:** `String` for names/versions, `Positive` for sizes. No enums.
+**Key constants:**
+- `System.Name` — enum with single value (e.g. `SYSTEM_NAME_GNAT`)
+- `Storage_Unit`, `Word_Size`, `Max_Int`, etc.
 
-**Not available:** `uname` equivalent — requires C binding via
-`Interfaces.C` or OS-specific API calls.
+**`GNAT.OS_Lib`** (`System.OS_Lib`, `g-os_lib.ads` / `s-os_lib.ads`):
+- `Getenv` (returns `String_Access`), file operations, time/date
+- **No `uname` equivalent** — requires C binding via `Interfaces.C`
+
+**Return types:** `String` for names, `Positive` for sizes. No enums for
+OS/arch at runtime.
 
 **Online:**
+- [system-linux-x86.ads](https://github.com/gcc-mirror/gcc/blob/master/gcc/ada/libgnat/system-linux-x86.ads)
 - [g-os_lib.ads](https://github.com/gcc-mirror/gcc/blob/master/gcc/ada/libgnat/g-os_lib.ads)
-- [s-system.ads](https://github.com/gcc-mirror/gcc/blob/master/gcc/ada/libgnat/s-system.ads)
+- [s-os_lib.ads](https://github.com/gcc-mirror/gcc/blob/master/gcc/ada/libgnat/s-os_lib.ads)
 - [GNAT Reference Manual](https://docs.adacore.com/gnat_rm-docs/html/gnat_rm/gnat_rm/implementation_defined_attributes.html)
 
 ---

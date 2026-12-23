@@ -197,6 +197,10 @@ standards where applicable:
 
 | OS | Version source | Notes |
 |---|---|---|
+| FreeBSD | `/etc/os-release` (yes, since FreeBSD 13), `freebsd-version` | Symlink to `/var/run/os-release`. `uname -a` for kernel. |
+| OpenBSD | `uname -a`, `sysctl kern.version` | No `/etc/os-release` or `/etc/release` by default. |
+| NetBSD | `uname -a`, `sysctl kern.version` | No `/etc/os-release` or `/etc/release` by default. |
+| DragonFly BSD | `uname -a` | No `/etc/os-release` or `/etc/release` by default. |
 | Solaris / SunOS | `/etc/release` (product version), `uname -a` (kernel) | No `os-release`. `showrev -a` for patches. |
 | AIX | `oslevel`, `oslevel -r` | No `/etc/release`. `uname -a` for kernel. No `os-release`. |
 

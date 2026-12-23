@@ -83,9 +83,15 @@ queries require native OS calls in all three languages.
 **Generator:** `Alire.Crate_Configuration.Host_Info` in
 `src/alire/alire-crate_configuration.adb` (lines ~55-75).
 
+**Enums used:**
+- `Operating_Systems` — `(FreeBSD, Linux, MacOS, OpenBSD, Windows, OS_Unknown)`
+- `Architectures` — subtype of `Extended_Architectures` (includes `AMD64`, `ARM64`, `AARCH64`, `ARM`, `I386`, `I686`, `X86_64`, `Architecture_Unknown`)
+- `Distributions` — `(Arch, Centos, Debian, Fedora, Gentoo, Homebrew, Macports, Msys2, Rhel, Suse, Ubuntu, Distribution_Unknown)`
+
 **Detection files:**
 - `src/alire/os_linux/alire-platforms-current__linux.adb`
 - `src/alire/alire-platforms-common.adb`
+- `src/alire/alire-platforms.ads` (enum definitions)
 
 **Online:** https://github.com/alire-project/alire
 
@@ -95,6 +101,8 @@ queries require native OS calls in all three languages.
 `System::kernel_version()`, `System::os_version()`,
 `System::long_os_version()`, `System::distribution_id()`,
 `System::distribution_id_like()`, `System::cpu_arch()`.
+
+**Return types:** all return `String` or `Result<String, Error>`, not enums.
 
 **Platform implementations:**
 - Linux: `src/unix/linux/system.rs`
@@ -109,11 +117,27 @@ queries require native OS calls in all three languages.
 `psutil.virtual_memory()`, etc. OS/arch/distro info is not exposed as a
 public API.
 
+**`os.name` vs `sys.platform`:**
+
+| Constant | Scope | Example values |
+|---|---|---|
+| `os.name` | OS family (broad) | `"posix"` (Linux, macOS, BSD), `"nt"` (Windows), `"java"` (Jython) |
+| `sys.platform` | Specific platform | `"linux"`, `"darwin"` (macOS), `"win32"` (Windows), `"freebsd13"` |
+
+Psutil uses both in `_common.py`:
+```python
+POSIX = os.name == "posix"               # Unix-like family
+WINDOWS = os.name == "nt"                # Windows
+LINUX = sys.platform.startswith("linux") # Linux specifically
+MACOS = sys.platform.startswith("darwin") # macOS specifically
+```
+
 **Internal detection mechanisms:**
 - Platform (OS): `os.name` and `sys.platform` Python standard library
   constants, used in `_common.py` to define `POSIX`, `WINDOWS`, `LINUX`,
-  `MACOS`, etc. flags.
+  `MACOS`, etc. flags. Returns `str`, not an enum.
 - Architecture: `os.sysconf()` on Unix, C extensions on Windows.
+  Returns `int` or `str`, not an enum.
 
 **Platform implementations:**
 - Linux: `psutil/_pslinux.py`, `psutil/_psutil_linux.c`, `psutil/_common.py`
@@ -129,16 +153,21 @@ public API.
 - ARM 13.3 — Items (attributes like `'Size`, `'Address`)
 
 **Key packages:**
-- `System` — `Name`, `Version`, `Store_Size`, `Address_Size`, `Word_Size`
+- `System` — `Name` (String), `Version` (String), `Store_Size`, `Address_Size`, `Word_Size`
 - `System.Storage_Elements` — `Storage_Unit`, `Storage_Offset`
+
+**Return types:** `System.Name` and `System.Version` are `String`, not enums.
+`System.Address'Size` and `System.Word_Size` are `Positive` (integers).
 
 **Online:** https://www.ada-auth.org/standards/22rm/html/RM-TOC.html
 
 ### GNAT
 
 **Key packages:**
-- `GNAT.OS_Lib` (`g-os_lib.ads`) — `Getenv`, file operations, path utilities
-- `System` (`s-system.ads`) — implementation-defined constants
+- `GNAT.OS_Lib` (`g-os_lib.ads`) — `Getenv` (returns `String`), file operations, path utilities
+- `System` (`s-system.ads`) — implementation-defined constants (`Name`, `Version` are `String`)
+
+**Return types:** `String` for names/versions, `Positive` for sizes. No enums.
 
 **Not available:** `uname` equivalent — requires C binding via
 `Interfaces.C` or OS-specific API calls.

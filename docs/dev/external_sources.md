@@ -3,7 +3,7 @@
 How external tools and libraries determine system information values.
 This document catalogues the detection mechanisms used by reference
 implementations (Rust sysinfo, Python psutil) and tooling (GNAT/GCC, Alire,
-Ada standard) to inform the design of `sysinfo`.
+Cargo, OPAM, Ada standard) to inform the design of `sysinfo`.
 
 ## Table of contents
 
@@ -13,6 +13,8 @@ Ada standard) to inform the design of `sysinfo`.
   - [Alire](#alire)
   - [Rust sysinfo](#rust-sysinfo)
   - [Python psutil](#python-psutil)
+  - [Cargo](#cargo)
+  - [OPAM](#opam)
   - [Ada standard](#ada-standard)
   - [GNAT](#gnat)
 - [Key insight](#key-insight)
@@ -44,35 +46,43 @@ queries require native OS calls in all three languages.
 | `Host_OS` | Linux | Alire | `Alire_Host_OS` constant | Hardcoded constant `Alire.Platforms.Linux` in platform body | [alire-platforms-current__linux.adb](https://github.com/alire-project/alire/blob/master/src/alire/os_linux/alire-platforms-current__linux.adb) |
 | `Host_OS` | Linux | Rust sysinfo | `System::name()` | Read `/etc/os-release` and `/etc/lsb-release` | [linux/system.rs](https://github.com/GuillaumeGomez/sysinfo/blob/master/src/unix/linux/system.rs) |
 | `Host_OS` | Linux | psutil | *(internal)* `os.name`, `sys.platform` | Python stdlib constants, used in `_common.py` to define `LINUX` flag | [_common.py](https://github.com/giampaolo/psutil/blob/master/psutil/_common.py) |
+| `Host_OS` | Linux | Cargo | *(via rustc)* host triplet `<sys>` field | Reads `rustc -vV` output — host triplet `x86_64-unknown-linux-gnu` | [rustc.rs](https://github.com/rust-lang/cargo/blob/master/src/util/rustc.rs) |
+| `Host_OS` | Linux | OPAM | `os` variable | `(OpamStd.Sys.uname ()).sysname` via OCaml `Sys.os_type` | [opamSysPoll.ml](https://github.com/ocaml/opam/blob/master/src/state/opamSysPoll.ml) |
 | `Host_OS` | Linux | Ada (norme) | `System.Name` | Implementation-defined, typically compile-time constant | [ARM 13.7](https://www.ada-auth.org/standards/22rm/html/rm-13-7.html) |
 | `Host_OS` | Linux | GNAT | `System.Name` | GNAT implementation-defined constant | [s-system.ads](https://github.com/gcc-mirror/gcc/blob/master/gcc/ada/libgnat/s-system.ads) |
 | `Host_OS` | Windows | Alire | `Alire_Host_OS` constant | Hardcoded constant per platform body | [alire-platforms-current__windows.adb](https://github.com/alire-project/alire/blob/master/src/alire/os_windows/alire-platforms-current__windows.adb) |
 | `Host_OS` | Windows | Rust sysinfo | `System::name()` | Hardcoded `"Windows"` | [windows/system.rs](https://github.com/GuillaumeGomez/sysinfo/blob/master/src/windows/system.rs) |
 | `Host_OS` | Windows | psutil | *(internal)* `os.name`, `sys.platform` | Python stdlib constants, used in `_common.py` to define `WINDOWS` flag | [_common.py](https://github.com/giampaolo/psutil/blob/master/psutil/_common.py) |
+| `Host_OS` | Windows | Cargo | *(via rustc)* host triplet `<sys>` field | Reads `rustc -vV` output — host triplet | [rustc.rs](https://github.com/rust-lang/cargo/blob/master/src/util/rustc.rs) |
+| `Host_OS` | Windows | OPAM | `os` variable | `Sys.os_type` → `"Win32"` | [opamSysPoll.ml](https://github.com/ocaml/opam/blob/master/src/state/opamSysPoll.ml) |
 | `Host_OS` | Windows | Ada (norme) | `System.Name` | Implementation-defined, typically compile-time constant | [ARM 13.7](https://www.ada-auth.org/standards/22rm/html/rm-13-7.html) |
 | `Host_OS` | Windows | GNAT | `System.Name` | GNAT implementation-defined constant | [s-system.ads](https://github.com/gcc-mirror/gcc/blob/master/gcc/ada/libgnat/s-system.ads) |
 | `Host_OS` | macOS | Alire | `Alire_Host_OS` constant | Hardcoded constant per platform body | [alire-platforms-current__macos.adb](https://github.com/alire-project/alire/blob/master/src/alire/os_macos/alire-platforms-current__macos.adb) |
+| `Host_OS` | macOS | Cargo | *(via rustc)* host triplet `<sys>` field | Reads `rustc -vV` output — host triplet | [rustc.rs](https://github.com/rust-lang/cargo/blob/master/src/util/rustc.rs) |
+| `Host_OS` | macOS | OPAM | `os` variable | `(OpamStd.Sys.uname ()).sysname` → `"Darwin"` normalised to `"macos"` | [opamSysPoll.ml](https://github.com/ocaml/opam/blob/master/src/state/opamSysPoll.ml) |
 | `Host_OS` | macOS | Ada (norme) | `System.Name` | Implementation-defined, typically compile-time constant | [ARM 13.7](https://www.ada-auth.org/standards/22rm/html/rm-13-7.html) |
 | `Host_OS` | macOS | GNAT | `System.Name` | GNAT implementation-defined constant | [s-system.ads](https://github.com/gcc-mirror/gcc/blob/master/gcc/ada/libgnat/s-system.ads) |
-| `Host_OS` | *(to be filled)* | Rust sysinfo | | | |
-| `Host_OS` | *(to be filled)* | psutil | | | |
 | `Host_Arch` | Unix | Alire | `Alire_Host_Arch` constant | Execute `uname -m` via subprocess, map to enum | [alire-platforms-common.adb](https://github.com/alire-project/alire/blob/master/src/alire/alire-platforms-common.adb) |
 | `Host_Arch` | Unix | Rust sysinfo | `System::cpu_arch()` | `libc::uname()` — `machine` field | [linux/system.rs](https://github.com/GuillaumeGomez/sysinfo/blob/master/src/unix/linux/system.rs) |
 | `Host_Arch` | Unix | psutil | *(internal)* `os.sysconf()` | Python stdlib — used for CPU count and memory info | [_pslinux.py](https://github.com/giampaolo/psutil/blob/master/psutil/_pslinux.py) |
+| `Host_Arch` | Unix | Cargo | *(via rustc)* host triplet `<arch>` field | Reads `rustc -vV` output — host triplet `x86_64-unknown-linux-gnu` | [rustc.rs](https://github.com/rust-lang/cargo/blob/master/src/util/rustc.rs) |
+| `Host_Arch` | Unix | OPAM | `arch` variable | `(OpamStd.Sys.uname ()).machine` — normalised (`x86`→`x86_32`, `amd64`→`x86_64`, `aarch64`→`arm64`) | [opamSysPoll.ml](https://github.com/ocaml/opam/blob/master/src/state/opamSysPoll.ml) |
 | `Host_Arch` | Unix | Ada (norme) | `System.Address'Size`, `System.Word_Size` | Standard attributes — compile-time, not runtime | [ARM 13.3](https://www.ada-auth.org/standards/22rm/html/rm-13-3.html) |
 | `Host_Arch` | Unix | GNAT | `System.Address'Size`, `System.Word_Size` | GNAT implementation of standard attributes | [s-system.ads](https://github.com/gcc-mirror/gcc/blob/master/gcc/ada/libgnat/s-system.ads) |
 | `Host_Arch` | Windows | Alire | `Alire_Host_Arch` constant | `System.Word_Size` (32 or 64 bits) | [alire-platforms-common.adb](https://github.com/alire-project/alire/blob/master/src/alire/alire-platforms-common.adb) |
 | `Host_Arch` | Windows | Rust sysinfo | `System::cpu_arch()` | `GetSystemInfo()` → `wProcessorArchitecture` | [windows/system.rs](https://github.com/GuillaumeGomez/sysinfo/blob/master/src/windows/system.rs) |
 | `Host_Arch` | Windows | psutil | *(internal)* C extensions | `_psutil` C module — platform-specific arch detection | [_psutil_windows.c](https://github.com/giampaolo/psutil/blob/master/psutil/_psutil_windows.c) |
+| `Host_Arch` | Windows | Cargo | *(via rustc)* host triplet `<arch>` field | Reads `rustc -vV` output — host triplet | [rustc.rs](https://github.com/rust-lang/cargo/blob/master/src/util/rustc.rs) |
+| `Host_Arch` | Windows | OPAM | `arch` variable | `OpamStubs.getArchitecture()` — returns enum mapped to string | [opamSysPoll.ml](https://github.com/ocaml/opam/blob/master/src/state/opamSysPoll.ml) |
 | `Host_Arch` | Windows | Ada (norme) | `System.Address'Size`, `System.Word_Size` | Standard attributes — compile-time, not runtime | [ARM 13.3](https://www.ada-auth.org/standards/22rm/html/rm-13-3.html) |
 | `Host_Arch` | Windows | GNAT | `System.Address'Size`, `System.Word_Size` | GNAT implementation of standard attributes | [s-system.ads](https://github.com/gcc-mirror/gcc/blob/master/gcc/ada/libgnat/s-system.ads) |
-| `Host_Arch` | *(to be filled)* | Rust sysinfo | | | |
-| `Host_Arch` | *(to be filled)* | psutil | | | |
 | `Host_Distro` | Linux | Alire | `Alire_Host_Distro` constant | Read `/etc/os-release` via `cat`, parse `id` then `id_like` with regex | [alire-platforms-current__linux.adb](https://github.com/alire-project/alire/blob/master/src/alire/os_linux/alire-platforms-current__linux.adb) |
 | `Host_Distro` | Linux | Rust sysinfo | `System::distribution_id()` | Read `/etc/os-release` — `ID` key | [linux/system.rs](https://github.com/GuillaumeGomez/sysinfo/blob/master/src/unix/linux/system.rs) |
+| `Host_Distro` | Linux | OPAM | `os-distribution` variable | Read `/etc/os-release` — `ID` key, fallback `lsb_release -i -s`, fallback `/etc/redhat-release` etc. | [opamSysPoll.ml](https://github.com/ocaml/opam/blob/master/src/state/opamSysPoll.ml) |
 | `Host_Distro` | Linux | Ada (norme) | *(not in standard)* | No standard Ada way to get Linux distribution | — |
 | `Host_Distro` | Linux | GNAT | *(not in GNAT.OS_Lib)* | No GNAT-provided function for distro detection | — |
 | `Host_Distro` | Windows | Rust sysinfo | `System::distribution_id()` | `std::env::consts::OS` (Rust constant) | [windows/system.rs](https://github.com/GuillaumeGomez/sysinfo/blob/master/src/windows/system.rs) |
+| `Host_Distro` | Windows | OPAM | `os-distribution` variable | Detects Msys2/Cygwin via `cygpath.exe` | [opamSysPoll.ml](https://github.com/ocaml/opam/blob/master/src/state/opamSysPoll.ml) |
 | `Host_Distro` | Windows | Ada (norme) | *(not in standard)* | No standard Ada way to get Windows edition | — |
 | `Host_Distro` | Windows | GNAT | *(not in GNAT.OS_Lib)* | No GNAT-provided function for Windows edition | — |
 
@@ -145,6 +155,39 @@ MACOS = sys.platform.startswith("darwin") # macOS specifically
 - macOS: `psutil/_psosx.py`, `psutil/arch/osx/`
 
 **Online:** https://github.com/giampaolo/psutil
+
+### Cargo
+
+**Host detection:** reads `rustc -vV` output to get the host target triplet
+in format `<arch>-<vendor>-<sys>-<abi>` (e.g. `x86_64-unknown-linux-gnu`).
+Cargo does not detect OS/arch itself — it delegates to rustc.
+
+**Key file:** `src/util/rustc.rs` — `Rustc::new()` executes `rustc -vV` and
+parses the `host:` line.
+
+**Not detected:** Linux distribution.
+
+**Online:** https://github.com/rust-lang/cargo
+
+### OPAM
+
+**Detection file:** `src/state/opamSysPoll.ml` — functions `poll_os`,
+`poll_arch`, `poll_os_distribution`.
+
+**OS detection:** `Sys.os_type` then `(OpamStd.Sys.uname ()).sysname` on
+Unix. Normalises `darwin`/`osx` → `macos`.
+
+**Arch detection:** `(OpamStd.Sys.uname ()).machine` on Unix,
+`OpamStubs.getArchitecture()` on Windows. Normalises values
+(`x86`→`x86_32`, `amd64`→`x86_64`, `aarch64`→`arm64`).
+
+**Distro detection:** on Linux reads `/etc/os-release` (`ID` key), fallback
+`lsb_release -i -s`, fallback `/etc/redhat-release` etc. On macOS detects
+`brew`/`port`. On Windows detects Msys2/Cygwin via `cygpath.exe`.
+
+**Return types:** `string` (OCaml), not enums.
+
+**Online:** https://github.com/ocaml/opam
 
 ### Ada standard
 

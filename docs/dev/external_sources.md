@@ -2,12 +2,38 @@
 
 How external tools and libraries determine system information values.
 This document catalogues the detection mechanisms used by reference
-implementations (Rust sysinfo, Python psutil) and tooling (GNAT/GCC, Alire)
-to inform the design of `sysinfo`.
+implementations (Rust sysinfo, Python psutil) and tooling (GNAT/GCC, Alire,
+Ada standard) to inform the design of `sysinfo`.
 
-Each row records: the generic value name, the platform (if the mechanism
-differs), the source tool, the public API name, the detection mechanism,
-and the reference. Rows are grouped by Value, then by Platform.
+## Table of contents
+
+- [Standard library comparison](#standard-library-comparison)
+- [Detection matrix](#detection-matrix)
+- [Sources](#sources)
+  - [Alire](#alire)
+  - [Rust sysinfo](#rust-sysinfo)
+  - [Python psutil](#python-psutil)
+  - [Ada standard](#ada-standard)
+  - [GNAT](#gnat)
+- [Key insight](#key-insight)
+
+---
+
+## Standard library comparison
+
+Different languages provide different levels of system information in their
+standard libraries:
+
+| Language | Stdlib provides | Stdlib does NOT provide (needs native calls) |
+|---|---|---|
+| **Python** | `os.name`, `sys.platform`, full `platform` module (`platform.system()`, `platform.release()`, `platform.machine()`, etc.) | — |
+| **Rust** | `std::env::consts::OS`, `std::env::consts::ARCH`, `std::env::consts::FAMILY` (all **compile-time constants**) | Runtime OS version, kernel version, distribution, runtime CPU arch |
+| **Ada (norme)** | `System` package: `System.Name`, `System.Version`, `System.Store_Size`, `System.Address'Size`, `System.Word_Size` | Runtime OS version, kernel version, distribution |
+| **GNAT** | `GNAT.OS_Lib` package: `Getenv`, file ops, `Non_Filtering` etc. | `uname` equivalent (needs C binding or OS-specific API) |
+
+The key difference: Python has a rich `platform` module in its stdlib, while
+Rust and Ada provide only minimal compile-time constants. Runtime system
+queries require native OS calls in all three languages.
 
 ---
 
@@ -17,22 +43,38 @@ and the reference. Rows are grouped by Value, then by Platform.
 |---|---|---|---|---|---|
 | `Host_OS` | Linux | Alire | `Alire_Host_OS` constant | Hardcoded constant `Alire.Platforms.Linux` in platform body | [alire-platforms-current__linux.adb](https://github.com/alire-project/alire/blob/master/src/alire/os_linux/alire-platforms-current__linux.adb) |
 | `Host_OS` | Linux | Rust sysinfo | `System::name()` | Read `/etc/os-release` and `/etc/lsb-release` | [linux/system.rs](https://github.com/GuillaumeGomez/sysinfo/blob/master/src/unix/linux/system.rs) |
-| `Host_OS` | Linux | psutil | *(internal)* `os.name`, `sys.platform` | Python standard library constants, used in `_common.py` to define `LINUX` flag | [_common.py](https://github.com/giampaolo/psutil/blob/master/psutil/_common.py) |
+| `Host_OS` | Linux | psutil | *(internal)* `os.name`, `sys.platform` | Python stdlib constants, used in `_common.py` to define `LINUX` flag | [_common.py](https://github.com/giampaolo/psutil/blob/master/psutil/_common.py) |
+| `Host_OS` | Linux | Ada (norme) | `System.Name` | Implementation-defined, typically compile-time constant | [ARM 13.7](https://www.ada-auth.org/standards/22rm/html/rm-13-7.html) |
+| `Host_OS` | Linux | GNAT | `System.Name` | GNAT implementation-defined constant | [s-system.ads](https://github.com/gcc-mirror/gcc/blob/master/gcc/ada/libgnat/s-system.ads) |
 | `Host_OS` | Windows | Alire | `Alire_Host_OS` constant | Hardcoded constant per platform body | [alire-platforms-current__windows.adb](https://github.com/alire-project/alire/blob/master/src/alire/os_windows/alire-platforms-current__windows.adb) |
 | `Host_OS` | Windows | Rust sysinfo | `System::name()` | Hardcoded `"Windows"` | [windows/system.rs](https://github.com/GuillaumeGomez/sysinfo/blob/master/src/windows/system.rs) |
-| `Host_OS` | Windows | psutil | *(internal)* `os.name`, `sys.platform` | Python standard library constants, used in `_common.py` to define `WINDOWS` flag | [_common.py](https://github.com/giampaolo/psutil/blob/master/psutil/_common.py) |
+| `Host_OS` | Windows | psutil | *(internal)* `os.name`, `sys.platform` | Python stdlib constants, used in `_common.py` to define `WINDOWS` flag | [_common.py](https://github.com/giampaolo/psutil/blob/master/psutil/_common.py) |
+| `Host_OS` | Windows | Ada (norme) | `System.Name` | Implementation-defined, typically compile-time constant | [ARM 13.7](https://www.ada-auth.org/standards/22rm/html/rm-13-7.html) |
+| `Host_OS` | Windows | GNAT | `System.Name` | GNAT implementation-defined constant | [s-system.ads](https://github.com/gcc-mirror/gcc/blob/master/gcc/ada/libgnat/s-system.ads) |
 | `Host_OS` | macOS | Alire | `Alire_Host_OS` constant | Hardcoded constant per platform body | [alire-platforms-current__macos.adb](https://github.com/alire-project/alire/blob/master/src/alire/os_macos/alire-platforms-current__macos.adb) |
-| `Host_OS` | *(to be filled)* | GNAT/GCC | | | |
+| `Host_OS` | macOS | Ada (norme) | `System.Name` | Implementation-defined, typically compile-time constant | [ARM 13.7](https://www.ada-auth.org/standards/22rm/html/rm-13-7.html) |
+| `Host_OS` | macOS | GNAT | `System.Name` | GNAT implementation-defined constant | [s-system.ads](https://github.com/gcc-mirror/gcc/blob/master/gcc/ada/libgnat/s-system.ads) |
+| `Host_OS` | *(to be filled)* | Rust sysinfo | | | |
+| `Host_OS` | *(to be filled)* | psutil | | | |
 | `Host_Arch` | Unix | Alire | `Alire_Host_Arch` constant | Execute `uname -m` via subprocess, map to enum | [alire-platforms-common.adb](https://github.com/alire-project/alire/blob/master/src/alire/alire-platforms-common.adb) |
 | `Host_Arch` | Unix | Rust sysinfo | `System::cpu_arch()` | `libc::uname()` — `machine` field | [linux/system.rs](https://github.com/GuillaumeGomez/sysinfo/blob/master/src/unix/linux/system.rs) |
-| `Host_Arch` | Unix | psutil | *(internal)* `os.sysconf()` | Python standard library — used for CPU count and memory info | [_pslinux.py](https://github.com/giampaolo/psutil/blob/master/psutil/_pslinux.py) |
+| `Host_Arch` | Unix | psutil | *(internal)* `os.sysconf()` | Python stdlib — used for CPU count and memory info | [_pslinux.py](https://github.com/giampaolo/psutil/blob/master/psutil/_pslinux.py) |
+| `Host_Arch` | Unix | Ada (norme) | `System.Address'Size`, `System.Word_Size` | Standard attributes — compile-time, not runtime | [ARM 13.3](https://www.ada-auth.org/standards/22rm/html/rm-13-3.html) |
+| `Host_Arch` | Unix | GNAT | `System.Address'Size`, `System.Word_Size` | GNAT implementation of standard attributes | [s-system.ads](https://github.com/gcc-mirror/gcc/blob/master/gcc/ada/libgnat/s-system.ads) |
 | `Host_Arch` | Windows | Alire | `Alire_Host_Arch` constant | `System.Word_Size` (32 or 64 bits) | [alire-platforms-common.adb](https://github.com/alire-project/alire/blob/master/src/alire/alire-platforms-common.adb) |
 | `Host_Arch` | Windows | Rust sysinfo | `System::cpu_arch()` | `GetSystemInfo()` → `wProcessorArchitecture` | [windows/system.rs](https://github.com/GuillaumeGomez/sysinfo/blob/master/src/windows/system.rs) |
 | `Host_Arch` | Windows | psutil | *(internal)* C extensions | `_psutil` C module — platform-specific arch detection | [_psutil_windows.c](https://github.com/giampaolo/psutil/blob/master/psutil/_psutil_windows.c) |
-| `Host_Arch` | *(to be filled)* | GNAT/GCC | | | |
+| `Host_Arch` | Windows | Ada (norme) | `System.Address'Size`, `System.Word_Size` | Standard attributes — compile-time, not runtime | [ARM 13.3](https://www.ada-auth.org/standards/22rm/html/rm-13-3.html) |
+| `Host_Arch` | Windows | GNAT | `System.Address'Size`, `System.Word_Size` | GNAT implementation of standard attributes | [s-system.ads](https://github.com/gcc-mirror/gcc/blob/master/gcc/ada/libgnat/s-system.ads) |
+| `Host_Arch` | *(to be filled)* | Rust sysinfo | | | |
+| `Host_Arch` | *(to be filled)* | psutil | | | |
 | `Host_Distro` | Linux | Alire | `Alire_Host_Distro` constant | Read `/etc/os-release` via `cat`, parse `id` then `id_like` with regex | [alire-platforms-current__linux.adb](https://github.com/alire-project/alire/blob/master/src/alire/os_linux/alire-platforms-current__linux.adb) |
 | `Host_Distro` | Linux | Rust sysinfo | `System::distribution_id()` | Read `/etc/os-release` — `ID` key | [linux/system.rs](https://github.com/GuillaumeGomez/sysinfo/blob/master/src/unix/linux/system.rs) |
+| `Host_Distro` | Linux | Ada (norme) | *(not in standard)* | No standard Ada way to get Linux distribution | — |
+| `Host_Distro` | Linux | GNAT | *(not in GNAT.OS_Lib)* | No GNAT-provided function for distro detection | — |
 | `Host_Distro` | Windows | Rust sysinfo | `System::distribution_id()` | `std::env::consts::OS` (Rust constant) | [windows/system.rs](https://github.com/GuillaumeGomez/sysinfo/blob/master/src/windows/system.rs) |
+| `Host_Distro` | Windows | Ada (norme) | *(not in standard)* | No standard Ada way to get Windows edition | — |
+| `Host_Distro` | Windows | GNAT | *(not in GNAT.OS_Lib)* | No GNAT-provided function for Windows edition | — |
 
 ## Sources
 
@@ -80,9 +122,31 @@ public API.
 
 **Online:** https://github.com/giampaolo/psutil
 
-### GNAT / GCC
+### Ada standard
 
-*(To be filled)*
+**Relevant standards:**
+- ARM 13.7 — The Package `System` (implementation-defined characteristics)
+- ARM 13.3 — Items (attributes like `'Size`, `'Address`)
+
+**Key packages:**
+- `System` — `Name`, `Version`, `Store_Size`, `Address_Size`, `Word_Size`
+- `System.Storage_Elements` — `Storage_Unit`, `Storage_Offset`
+
+**Online:** https://www.ada-auth.org/standards/22rm/html/RM-TOC.html
+
+### GNAT
+
+**Key packages:**
+- `GNAT.OS_Lib` (`g-os_lib.ads`) — `Getenv`, file operations, path utilities
+- `System` (`s-system.ads`) — implementation-defined constants
+
+**Not available:** `uname` equivalent — requires C binding via
+`Interfaces.C` or OS-specific API calls.
+
+**Online:**
+- [g-os_lib.ads](https://github.com/gcc-mirror/gcc/blob/master/gcc/ada/libgnat/g-os_lib.ads)
+- [s-system.ads](https://github.com/gcc-mirror/gcc/blob/master/gcc/ada/libgnat/s-system.ads)
+- [GNAT Reference Manual](https://docs.adacore.com/gnat_rm-docs/html/gnat_rm/gnat_rm/implementation_defined_attributes.html)
 
 ---
 

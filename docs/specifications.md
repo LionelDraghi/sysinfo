@@ -183,10 +183,22 @@ standards where applicable:
 
 | Standard | Scope | Requirement |
 |---|---|---|
-| **freedesktop.org `os-release`** | Linux distribution | MUST read `/etc/os-release` (or `/usr/lib/os-release`) and parse `ID`, `VERSION_ID`, `ID_LIKE` keys. MUST NOT use `lsb_release` (deprecated). |
+| **freedesktop.org `os-release`** | Linux distribution | MUST read `/etc/os-release` (or `/usr/lib/os-release`) and parse `ID`, `VERSION_ID`, `ID_LIKE` keys. |
 | **`uname -m`** | Machine architecture (Unix) | MUST use `uname -m` output as the source for CPU architecture on Unix-like systems. Map values to internal enums as needed. |
 | **Target Triple (GNU/LLVM)** | OS + Arch + ABI | OPTIONAL. If a target triplet is exposed, MUST follow the `<arch>-<vendor>-<os>-<abi>` format. Not required for v0.1. |
-| **LSB** | Linux (legacy) | MUST NOT use `lsb_release`. Use `os-release` instead. |
+
+**Distribution detection priority** (for Linux and older Unix systems):
+
+1. `/etc/os-release` or `/usr/lib/os-release` — freedesktop.org standard
+2. `lsb_release -i -s` — LSB (legacy, still useful for older systems)
+3. `/etc/redhat-release`, `/etc/centos-release`, `/etc/gentoo-release`, `/etc/issue` — distribution-specific files
+
+**Non-Linux Unix systems:**
+
+| OS | Version source | Notes |
+|---|---|---|
+| Solaris / SunOS | `/etc/release` (product version), `uname -a` (kernel) | No `os-release`. `showrev -a` for patches. |
+| AIX | `oslevel`, `oslevel -r` | No `/etc/release`. `uname -a` for kernel. No `os-release`. |
 
 These standards are reference points for interoperability. They do not
 constrain the internal representation (enums vs strings) of sysinfo's public

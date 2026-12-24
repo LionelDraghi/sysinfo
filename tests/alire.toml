@@ -1,5 +1,5 @@
 name = "sysinfodriver"
-description = "Diagnostic executable for the sysinfo library"
+description = "Diagnostic and test executables for the sysinfo library"
 version = "0.1.0-dev"
 
 authors = ["Lionel Draghi"]
@@ -10,7 +10,7 @@ website = "https://github.com/LionelDraghi/sysinfo"
 tags = ["diagnostics"]
 
 project-files = ["sysinfodriver.gpr"]
-executables = ["sysinfo"]
+executables = ["sysinfo", "backend_tests"]
 
 [[depends-on]]
 sysinfo = "*"

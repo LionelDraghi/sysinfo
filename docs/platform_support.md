@@ -45,3 +45,7 @@ not runtime dependencies.
   container, do not claim visibility of the physical host.
 - Missing information is not an error in the entire library. Unsupported or
   unavailable values MUST be explicit, never fabricated or reported as zero.
+- The verification suite in [F003](features/F003.md) passed `make check` and
+  `make release` on Linux x86_64 in the validation and release profiles. Native
+  oracle scripts cover POSIX, macOS and Windows, but only Linux has been
+  executed; the other platform cells remain untested.

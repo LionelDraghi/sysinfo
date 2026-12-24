@@ -11,7 +11,7 @@ project Sysinfodriver is
    for Source_Dirs use (".");
    for Object_Dir use "obj";
    for Exec_Dir use "bin";
-   for Main use ("sysinfo_driver.adb");
+   for Main use ("sysinfo_driver.adb", "backend_tests.adb");
 
    package Compiler is
       for Default_Switches ("ada") use ("-gnat2022", "-gnata");
@@ -19,6 +19,7 @@ project Sysinfodriver is
 
    package Builder is
       for Executable ("sysinfo_driver.adb") use "sysinfo";
+      for Executable ("backend_tests.adb") use "backend_tests";
    end Builder;
 
 end Sysinfodriver;

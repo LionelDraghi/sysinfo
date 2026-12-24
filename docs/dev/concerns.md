@@ -6,9 +6,10 @@ the details remain in the authoritative source.
 
 | Priority | Concern | Kind | Source | Status |
 |---|---|---|---|---|
-| P1 | No executable test suite yet | Quality | [AGENTS.md](../../AGENTS.md), Exceptions | Open |
+| P1 | Native execution remains unverified on macOS, Windows and BSD | Quality | [platform_support.md](../platform_support.md), Validation notes | Open |
 | P2 | Crate name must be rechecked before publication | Design | [roadmap.md](../roadmap.md), Phase A | Open |
 | P2 | Public API and result/status convention are not frozen | Design | [S003](../specifications.md#s003-public-api-and-result-semantics) | Open |
+| P3 | Optional Rust sysinfo/psutil cross-checks remain manual | Quality | [F003](../features/F003.md), Verification layers | Open |
 
 ## Adding a concern
 

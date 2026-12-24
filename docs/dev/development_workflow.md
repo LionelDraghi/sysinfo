@@ -9,8 +9,9 @@ this project.
 ## Project conventions
 
 - Quick validation: `alr --non-interactive build --validation`
-- Full validation: `make check` (currently the validation build only; no test
-  suite is configured yet)
+- Full validation: `make check` (validation build, unit tests, native oracle
+  checks and bbt scenarios)
+- Release replay: `make release` (clean release build and full test replay)
 - Domain rules the agent must know: [specifications.md](../specifications.md),
   [platform_support.md](../platform_support.md), and
   [design_discussions.md](design_discussions.md)

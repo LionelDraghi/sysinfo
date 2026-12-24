@@ -26,6 +26,8 @@ not reserve the name. The initial license is Apache-2.0.
   (OS_Kind, Architecture_Kind, query functions) declared in src/sysinfo.ads.
 - [ ] Establish minimal Linux, macOS and Windows CI builds.
 - [x] Add a small diagnostic example and unsupported-platform backend.
+- [x] Add deterministic, native-oracle and bbt test suites; see
+  [F003](features/F003.md).
 
 **Exit criterion:** the same public Ada API builds and runs on all three
 primary OSes without third-party dependencies.

@@ -16,6 +16,9 @@ alr -C tests run --skip-build sysinfo
 alr -C tests run --skip-build sysinfo --args="--OS"
 ```
 
+Run the complete validation suite with `make check`. Generated results are
+written under `docs/tests_results/<platform>/<profile>/`.
+
 ## In this directory
 
 | File | Role |

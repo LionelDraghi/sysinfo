@@ -228,17 +228,21 @@ standalone consumer of the library.
 
 The `tests` directory is an Alire subcrate named `sysinfodriver`. It depends on
 the root `sysinfo` crate through a local pin with `path = ".."`. Its GPR file
-uses `Builder.Executable` to produce the executable named `sysinfo`.
+uses `Builder.Executable` to produce the diagnostic executable `sysinfo` and
+the test executable `backend_tests`.
 
 ### Rationale
 
 This follows the Alire subcrate pattern, keeps the library manifest independent
-of diagnostic concerns, and supports `alr -C tests run --skip-build` after a
-validation build.
+of diagnostic and test concerns, and supports `alr -C tests run --skip-build`
+after a validation build.
 
 ### Consequences
 
 Generated `tests/config` files are ignored by Git. The historical
-`tests/sysinfo_driver` binary was removed; the subcrate provides only `sysinfo`.
+`tests/sysinfo_driver` binary was removed; the subcrate provides `sysinfo` and
+`backend_tests`, with only `sysinfo` intended as the user-facing diagnostic.
 Build with `--profiles=sysinfo=validation` so `alr run` does not regenerate the
-root dependency configuration in release mode.
+root dependency configuration in release mode. The Makefile selects the
+diagnostic executable through `SYSINFO_EXE`, allowing the same bbt scenarios to
+replay validation and release builds.

@@ -15,8 +15,8 @@ and apply here in full. A local copy is available at
 
 | Capability | Enabled | Project parameter, if any |
 |---|---:|---|
-| bbt executable specifications | no | No scenarios or runner yet; enable with the first feature page |
-| Unit tests | no | N/A |
+| bbt executable specifications | yes | `docs/features/F003.md`; run by `make check` |
+| Unit tests | yes | `tests/backend_tests.adb` and `tools/test_detect_target.sh` |
 | SPARK analysis | no | N/A |
 | Formal proof | no | N/A |
 | Static analysis / metrics | no | N/A |
@@ -27,7 +27,8 @@ and apply here in full. A local copy is available at
 
 - Build: `make build`
 - Quick validation: `alr --non-interactive build --validation`
-- Full validation: `make check` (currently the validation build only; no test suite yet)
+- Full validation: `make check` (validation build, unit tests, native oracle and bbt scenarios)
+- Release replay: `make release` (clean release build and full test replay)
 - Generate reports: `make doc`
 - Build diagnostic: `alr -C tests build --validation --profiles=sysinfo=validation`
 - Run diagnostic: `alr -C tests run --skip-build sysinfo`
@@ -43,9 +44,8 @@ and apply here in full. A local copy is available at
 
 ## Exceptions
 
-- This is the initial library scaffold. bbt and unit-test capabilities are
-  disabled until the first feature page and its test runner exist. In this
-  state, `make check` performs the validation build and reports that no test
-  runner is configured; it is not a claim that tests passed.
+- bbt scenarios are durable in `docs/features/F003.md`. bbt and native/reference
+  tools are development or CI dependencies only.
 - The main crate is a library. The `tests` subcrate provides the diagnostic
-  executable `sysinfo`; bbt and unit-test runners remain disabled.
+  executable `sysinfo` and the `backend_tests` executable; `make check` runs
+  them with the mapping and native oracle tests.

@@ -9,10 +9,17 @@ PLATFORM := $(shell uname -s)
 ifeq ($(OS), Windows_NT)
   # Normalize the MSYS platform name for the results directory.
   PLATFORM := Windows
+  EXE_SUFFIX := .exe
+else
+  EXE_SUFFIX :=
 endif
 
+PROFILE ?= validation
 RESULTS_ROOT := docs/tests_results/$(PLATFORM)
-RESULTS_DIR  ?= $(RESULTS_ROOT)/validation
+RESULTS_DIR  ?= $(RESULTS_ROOT)/$(PROFILE)
+SYSINFO_EXE ?= tests/bin/sysinfo$(EXE_SUFFIX)
+BACKEND_TESTS_EXE ?= tests/bin/backend_tests$(EXE_SUFFIX)
+BBT ?= bbt
 
 .SILENT:
 
@@ -26,13 +33,13 @@ help:
 	echo "Targets:"
 	echo "  all        : build, check and doc (default when no target given)"
 	echo "  build      : build in validation mode"
-	echo "  check      : validation build, then report the test-runner state"
-	echo "  test-run   : report that no test runner is configured yet"
-	echo "  release    : clean, release build, then report the test replay state"
+	echo "  check      : validation build, then run all tests"
+	echo "  test-run   : run unit, native and bbt tests on $(PROFILE)"
+	echo "  release    : clean, release build, then replay all tests"
 	echo "  doc        : regenerate the generated docs"
 	echo "  clean      : remove the build and test artifacts"
 	echo ""
-	echo "See AGENTS.md for the initial-scaffold test exceptions."
+	echo "Results: $(RESULTS_DIR)"
 
 build:
 	echo
@@ -49,14 +56,24 @@ build-release:
 	echo
 
 test-run:
-	echo "No test runner is configured yet; see AGENTS.md exceptions."
+	alr -C tests build --$(PROFILE) --profiles=sysinfo=$(PROFILE)
+	"$(BACKEND_TESTS_EXE)"
+	sh tools/test_detect_target.sh
+	SYSINFO_EXE="$(SYSINFO_EXE)" sh tools/check_native.sh
+	mkdir -p "$(RESULTS_DIR)"
+	SYSINFO_EXE="$(SYSINFO_EXE)" $(BBT) --yes --keep_going --cleanup=full \
+	  --shell sh --scenario_timeout 5m \
+	  --junit "$(RESULTS_DIR)/bbt_results.xml" \
+	  --index "$(RESULTS_DIR)/bbt_results.md" \
+	  --generate_badge "$(RESULTS_DIR)/badge.url" \
+	  docs/features/F003.md
 
 check: build test-run
 
 release:
 	$(MAKE) clean
 	$(MAKE) build-release
-	$(MAKE) test-run
+	$(MAKE) PROFILE=release RESULTS_DIR=$(RESULTS_ROOT)/release test-run
 
 doc:
 	echo
@@ -76,6 +93,10 @@ doc:
 	else \
 	  echo '(No entries.)' >> docs/dev/fixme_index.md; \
 	fi
+	if [ -f "$(RESULTS_DIR)/badge.url" ] && command -v curl >/dev/null 2>&1; then \
+	  curl -fsSL "$$(cat "$(RESULTS_DIR)/badge.url")" \
+	    -o "$(RESULTS_DIR)/badge.svg"; \
+	fi
 	rm -f fixme_entries.tmp
 	echo OK
 	echo
@@ -83,6 +104,7 @@ doc:
 clean:
 	echo
 	echo === cleaning
+	alr -C tests --non-interactive clean
 	alr --non-interactive clean
 	rm -rf $(RESULTS_ROOT)/validation $(RESULTS_ROOT)/release
 	echo OK

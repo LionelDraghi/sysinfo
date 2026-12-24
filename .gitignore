@@ -7,6 +7,8 @@ docs/tests_results/*/*/
 # Alire and GPRbuild artifacts
 alire/
 alire.lock
+src/Alire_config/sysinfo_config.ads
+src/Alire_config/sysinfo_config.gpr
 src/Alire_config/sysinfo_target_config.gpr*
 src/Alire_config/sysinfo_target.ads*
 tests/config/

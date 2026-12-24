@@ -6,25 +6,24 @@
 
 with System;
 with Sysinfo_Config;
+with Sysinfo.Backend;
+with Sysinfo_Target;
 
 package body Sysinfo is
 
-   function Operating_System return OS_Kind is
+   function Operating_System return String is
    begin
-      --  TODO: implement platform-specific detection (Phase B).
-      return Unknown_OS;
+      return Sysinfo.Backend.Operating_System;
    end Operating_System;
 
-   function Process_Architecture return Architecture_Kind is
+   function Process_Architecture return String is
    begin
-      --  TODO: implement platform-specific detection (Phase B).
-      return Unknown_Architecture;
+      return Sysinfo_Target.Process_Architecture;
    end Process_Architecture;
 
-   function Native_Architecture return Architecture_Kind is
+   function Native_Architecture return String is
    begin
-      --  TODO: implement platform-specific detection (Phase B).
-      return Unknown_Architecture;
+      return Sysinfo.Backend.Native_Architecture;
    end Native_Architecture;
 
    function Address_Size return Positive is

@@ -9,6 +9,9 @@ as a concern when it blocks work or creates material risk.
 | D001 — Runtime facts rather than build-host facts | Accepted | 2026-12-22 |
 | D002 — Small, Ada-first and dependency-free | Accepted | 2026-12-22 |
 | D003 — Build-time platform backend selection | Accepted | 2026-12-22 |
+| D004 — Target-generated native backend selection | Accepted | 2026-12-24 |
+| D005 — Process target and native runtime architecture | Accepted | 2026-12-24 |
+| D006 — Diagnostic subcrate | Accepted | 2026-12-24 |
 
 Statuses: Discussing | Accepted | Rejected | Superseded.
 
@@ -151,3 +154,91 @@ remain responsible for runtime facts.
 Backend directories are created when their implementations are added. POSIX
 sharing is allowed only where interfaces and semantics match; C layouts must
 not be assumed portable.
+
+## D004 — Target-generated native backend selection
+
+Status: Accepted
+Date: 2026-12-24
+Related: [S001 and S006](../specifications.md), [F001](../features/F001.md)
+
+### Context
+
+GPRbuild does not expose its target as a project variable that can drive
+`Source_Dirs`. Alire host constants cannot select a cross-compilation backend.
+
+### Decision
+
+An Alire `pre-build` action runs `tools/detect_target.sh`. The script queries
+the actual target compiler with `${CC:-gcc} -dumpmachine` and generates an
+ignored GPR configuration containing the target triplet and normalized OS.
+`sysinfo.gpr` reads that configuration and selects exactly one backend.
+
+### Rationale
+
+This keeps backend selection in GPRbuild, uses the actual compiler target, and
+allows direct `alr build` invocation without host-derived runtime facts.
+
+### Consequences
+
+The detection script must remain portable across build hosts. Generated
+configuration is reproducible and ignored by Git. macOS, Windows and BSD
+backends still require validation on their respective platforms.
+
+## D005 — Process target and native runtime architecture
+
+Status: Accepted
+Date: 2026-12-24
+Related: [S001 and S002](../specifications.md), [F002](../features/F002.md)
+
+### Context
+
+The executable ABI is fixed at build time, while the native machine can differ
+under Rosetta or WOW64. A single architecture query cannot represent both.
+
+### Decision
+
+`Process_Architecture` returns a canonical string derived from the target
+triplet captured from the actual compiler. `Native_Architecture` returns the
+native OS string from `uname` on
+POSIX, hardware `sysctl` on macOS, and WOW64/native Windows APIs, with
+`"Unknown"` on failure.
+
+### Rationale
+
+This preserves cross-compilation correctness and the runtime distinction
+between the executing process and the native machine.
+
+### Consequences
+
+Process architecture mappings must cover the supported targets. macOS, Windows
+and BSD native backends still require execution tests on their platforms.
+
+## D006 — Diagnostic subcrate
+
+Status: Accepted
+Date: 2026-12-24
+Related: [tests/alire.toml](../../tests/alire.toml)
+
+### Context
+
+The diagnostic driver was kept with test sources, but it is also a useful
+standalone consumer of the library.
+
+### Decision
+
+The `tests` directory is an Alire subcrate named `sysinfodriver`. It depends on
+the root `sysinfo` crate through a local pin with `path = ".."`. Its GPR file
+uses `Builder.Executable` to produce the executable named `sysinfo`.
+
+### Rationale
+
+This follows the Alire subcrate pattern, keeps the library manifest independent
+of diagnostic concerns, and supports `alr -C tests run --skip-build` after a
+validation build.
+
+### Consequences
+
+Generated `tests/config` files are ignored by Git. The historical
+`tests/sysinfo_driver` binary was removed; the subcrate provides only `sysinfo`.
+Build with `--profiles=sysinfo=validation` so `alr run` does not regenerate the
+root dependency configuration in release mode.

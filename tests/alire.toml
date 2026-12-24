@@ -1,0 +1,19 @@
+name = "sysinfodriver"
+description = "Diagnostic executable for the sysinfo library"
+version = "0.1.0-dev"
+
+authors = ["Lionel Draghi"]
+maintainers = ["Lionel Draghi <lionel.draghi@free.fr>"]
+maintainers-logins = ["LionelDraghi"]
+licenses = "Apache-2.0"
+website = "https://github.com/LionelDraghi/sysinfo"
+tags = ["diagnostics"]
+
+project-files = ["sysinfodriver.gpr"]
+executables = ["sysinfo"]
+
+[[depends-on]]
+sysinfo = "*"
+
+[[pins]]
+sysinfo = { path = ".." }

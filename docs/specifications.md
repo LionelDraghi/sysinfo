@@ -27,11 +27,12 @@ series:
 |---|---|
 | `Fnnn` | System-information features |
 
-The next free number of the series is `F001`.
+The next free number of the series is `F003`.
 
 | Id | Feature | Summary |
 |---|---|---|
-| | | |
+| [F001](features/F001.md) | Operating system family | Runtime OS family detection and native backends |
+| [F002](features/F002.md) | Process and native architecture | Target and runtime architecture detection |
 
 The v0.1 feature scope is recorded in [roadmap.md, Phase B](roadmap.md#phase-b--identification-and-basic-resources-v01).
 
@@ -88,9 +89,9 @@ package Sysinfo is
      (X86, X86_64, ARM, AArch64, RISCV64,
       Other_Architecture, Unknown_Architecture);
 
-   function Operating_System return OS_Kind;
-   function Process_Architecture return Architecture_Kind;
-   function Native_Architecture return Architecture_Kind;
+   function Operating_System return String;
+   function Process_Architecture return String;
+   function Native_Architecture return String;
    function Address_Size return Positive;
    -- Additional typed queries for versions, CPU count and memory.
 end Sysinfo;

@@ -17,5 +17,9 @@ generate_C = false
 sysinfo = "validation"
 
 [[actions]]
+type = "pre-build"
+command = ["sh", "tools/detect_target.sh"]
+
+[[actions]]
 type = "test"
 command = ["make", "check"]

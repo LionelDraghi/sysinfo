@@ -6,6 +6,16 @@ documentation. It is not maintainer-facing documentation: that lives in
 [`docs/dev/`](dev/) — the two indexes point to each other, so if you got
 lost, follow that way.
 
+## Diagnostic executable
+
+The `tests` subcrate provides the `sysinfo` executable:
+
+```sh
+alr -C tests build --validation --profiles=sysinfo=validation
+alr -C tests run --skip-build sysinfo
+alr -C tests run --skip-build sysinfo --args="--OS"
+```
+
 ## In this directory
 
 | File | Role |

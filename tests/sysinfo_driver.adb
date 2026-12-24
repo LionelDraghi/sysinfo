@@ -4,7 +4,7 @@
 --  SPDX-FileCopyrightText: 2026, Lionel Draghi
 --  ------------------------------------------------------------------------
 --  Test driver for the sysinfo library.
---  Usage: sysinfo_driver [option]
+--  Usage: sysinfo [option]
 --  Options:
 --    --OS, --operating_system   Display OS family
 --    --process_architecture    Display process architecture
@@ -25,18 +25,18 @@ procedure Sysinfo_Driver is
 
    procedure Print_All is
    begin
-      Put_Line ("OS: " & Sysinfo.OS_Kind'Image (Sysinfo.Operating_System));
+      Put_Line ("OS: " & Sysinfo.Operating_System);
       Put_Line ("Process architecture: " &
-                Sysinfo.Architecture_Kind'Image (Sysinfo.Process_Architecture));
+                Sysinfo.Process_Architecture);
       Put_Line ("Native architecture: " &
-                Sysinfo.Architecture_Kind'Image (Sysinfo.Native_Architecture));
+                Sysinfo.Native_Architecture);
       Put_Line ("Address size: " & Positive'Image (Sysinfo.Address_Size));
       Put_Line ("Version: " & Sysinfo.Version);
    end Print_All;
 
    procedure Usage is
    begin
-      Put_Line ("Usage: sysinfo_driver [option]");
+      Put_Line ("Usage: sysinfo [option]");
       Put_Line ("Options:");
       Put_Line ("  --OS, --operating_system   OS family");
       Put_Line ("  --process_architecture     Process architecture");
@@ -65,11 +65,11 @@ begin
       if Arg = "--all" then
          Print_All;
       elsif Arg = "--OS" or else Arg = "--operating_system" then
-         Put_Line (Sysinfo.OS_Kind'Image (Sysinfo.Operating_System));
+         Put_Line (Sysinfo.Operating_System);
       elsif Arg = "--process_architecture" then
-         Put_Line (Sysinfo.Architecture_Kind'Image (Sysinfo.Process_Architecture));
+         Put_Line (Sysinfo.Process_Architecture);
       elsif Arg = "--native_architecture" then
-         Put_Line (Sysinfo.Architecture_Kind'Image (Sysinfo.Native_Architecture));
+         Put_Line (Sysinfo.Native_Architecture);
       elsif Arg = "--address_size" then
          Put_Line (Positive'Image (Sysinfo.Address_Size));
       elsif Arg = "--version" then

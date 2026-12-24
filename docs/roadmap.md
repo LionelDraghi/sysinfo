@@ -25,7 +25,7 @@ not reserve the name. The initial license is Apache-2.0.
   selection mechanism. See [specifications.md](specifications.md). Basic API
   (OS_Kind, Architecture_Kind, query functions) declared in src/sysinfo.ads.
 - [ ] Establish minimal Linux, macOS and Windows CI builds.
-- [ ] Add a small diagnostic example and unsupported-platform backend.
+- [x] Add a small diagnostic example and unsupported-platform backend.
 
 **Exit criterion:** the same public Ada API builds and runs on all three
 primary OSes without third-party dependencies.
@@ -49,8 +49,9 @@ explicitly.
 | CPU model and vendor | Optional for v0.1; best effort |
 | Compiler target triplet | Optional build metadata |
 
-- [ ] Implement the initial feature set, starting with OS family,
-  architecture, address size and CPU count.
+- [x] Implement OS family detection; see [F001](features/F001.md).
+- [x] Implement process and native architecture; see [F002](features/F002.md).
+- [ ] Implement CPU count and basic resources.
 - [ ] Add OS/kernel versions, distribution detection and total memory.
 - [ ] Add CPU model/vendor and target triplet only if straightforward.
 - [ ] Document per-field support, semantics, known limitations and native API

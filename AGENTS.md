@@ -29,6 +29,8 @@ and apply here in full. A local copy is available at
 - Quick validation: `alr --non-interactive build --validation`
 - Full validation: `make check` (currently the validation build only; no test suite yet)
 - Generate reports: `make doc`
+- Build diagnostic: `alr -C tests build --validation --profiles=sysinfo=validation`
+- Run diagnostic: `alr -C tests run --skip-build sysinfo`
 
 ## Project-specific paths or release parameters
 
@@ -45,6 +47,5 @@ and apply here in full. A local copy is available at
   disabled until the first feature page and its test runner exist. In this
   state, `make check` performs the validation build and reports that no test
   runner is configured; it is not a claim that tests passed.
-- The crate is a library and has no executable under test. The release test
-  replay is not applicable until a diagnostic example or test executable is
-  added.
+- The main crate is a library. The `tests` subcrate provides the diagnostic
+  executable `sysinfo`; bbt and unit-test runners remain disabled.

@@ -7,12 +7,12 @@ feature is supported on that platform, or `—` if not yet implemented.
 
 | Feature | Linux | macOS | Windows | BSD |
 |---|---|---|---|---|
-| OS family | — | — | — | — |
+| OS family | 0.1.0-dev (tested) | 0.1.0-dev (implemented, untested) | 0.1.0-dev (implemented, untested) | 0.1.0-dev (implemented, untested) |
 | OS version | — | — | — | — |
 | Kernel version | — | — | — | — |
 | Distribution name and version | — | — | — | — |
-| Process architecture and address width | — | — | — | — |
-| Native architecture | — | — | — | — |
+| Process architecture and address width | 0.1.0-dev (tested) | 0.1.0-dev (implemented, untested) | 0.1.0-dev (implemented, untested) | 0.1.0-dev (implemented, untested) |
+| Native architecture | 0.1.0-dev (tested) | 0.1.0-dev (implemented, untested) | 0.1.0-dev (implemented, untested) | 0.1.0-dev (implemented, untested) |
 | CPUs available to the program | — | — | — | — |
 | Total physical memory visible to the OS | — | — | — | — |
 | CPU model and vendor | — | — | — | — |

@@ -29,17 +29,19 @@ package Sysinfo is
       Other_Architecture,
       Unknown_Architecture);
 
-   --  Returns the OS family of the actual execution environment.
-   --  Under WSL, returns Linux. Never returns a build-time value.
-   function Operating_System return OS_Kind;
+   --  Returns the OS family name exposed by the actual execution environment.
+   --  Under WSL, returns "Linux". Never returns a build-time value.
+   --  Returns "Unknown" when the query fails.
+   function Operating_System return String;
 
-   --  Returns the ABI architecture of the running executable.
-   function Process_Architecture return Architecture_Kind;
+   --  Returns the architecture name of the running executable, derived from
+   --  the target triplet of the compiler that built the library.
+   function Process_Architecture return String;
 
-   --  Returns the native machine architecture, when the OS exposes it.
+   --  Returns the native machine architecture name exposed by the OS.
    --  Under Rosetta or WOW64, may differ from Process_Architecture.
-   --  Returns Unknown_Architecture when not exposed by the OS.
-   function Native_Architecture return Architecture_Kind;
+   --  Returns "Unknown" when not exposed or when the query fails.
+   function Native_Architecture return String;
 
    --  Returns the address width of the running process, in bits.
    function Address_Size return Positive;

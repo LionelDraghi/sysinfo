@@ -14,7 +14,7 @@ project Sysinfodriver is
    for Main use ("sysinfo_driver.adb", "backend_tests.adb");
 
    package Compiler is
-      for Default_Switches ("ada") use ("-gnat2022", "-gnata");
+      for Default_Switches ("ada") use ("-gnat95", "-gnata");
    end Compiler;
 
    package Builder is

@@ -1,0 +1,79 @@
+V "GNAT Lib v16"
+A -gnat95
+A -mtune=generic
+A -march=x86-64
+P SS ZX
+
+RN
+RV NO_SECONDARY_STACK
+RV NO_STANDARD_STORAGE_POOLS
+
+U sysinfo.backend%b	sysinfo-backend.adb	a788f0fa NE OO PK
+W interfaces%s		interfac.ads		interfac.ali
+W interfaces.c%s	i-c.adb			i-c.ali
+W sysinfo%s		sysinfo.adb		sysinfo.ali
+Z system.secondary_stack%s  s-secsta.adb	s-secsta.ali
+
+U sysinfo.backend%s	sysinfo-backend.ads	e1c89c00 EE NE OO PK
+W sysinfo%s		sysinfo.adb		sysinfo.ali
+
+D ada.ads		20260807074605 76789da1 ada%s
+D a-unccon.ads		20260807074605 0e9b276f ada.unchecked_conversion%s
+D interfac.ads		20260807074605 9111f9c1 interfaces%s
+D i-c.ads		20260807074605 dbdd3be7 interfaces.c%s
+D sysinfo.ads		20261225171355 b0e563bc sysinfo%s
+D sysinfo-backend.ads	20261225171355 512dffbc sysinfo.backend%s
+D sysinfo-backend.adb	20261225173706 2d7834a1 sysinfo.backend%b
+D system.ads		20260807074605 e2b7c99d system%s
+D s-exctab.ads		20260807074605 91bef6ef system.exception_table%s
+D s-parame.ads		20260807074605 a1aeab5c system.parameters%s
+D s-secsta.ads		20260807074605 578279f5 system.secondary_stack%s
+D s-stalib.ads		20260807074605 1c9580f6 system.standard_library%s
+D s-stoele.ads		20260807074605 ccded4e8 system.storage_elements%s
+G a e
+G c Z s b [operating_system sysinfo__backend 9 13 none]
+G c Z s b [native_architecture sysinfo__backend 11 13 none]
+G c Z s b [kernel_release sysinfo__backend 13 13 none]
+G c Z b b [c_os_name sysinfo__backend 13 14 none]
+G c Z b b [c_machine_name sysinfo__backend 19 14 none]
+G c Z b b [c_kernel_release sysinfo__backend 25 14 none]
+X 3 interfac.ads
+47K9*Interfaces 247e15 7|7r6 11r8 14r20 15r19 16r20 20r20 21r19 22r20 26r20
+. 27r19 28r20 32r16 33r16 35r26 40r14 44r16 45r16 47r31 52r14 56r16 57r16
+. 59r33 64r14
+X 4 i-c.ads
+33K20*C 605e17 7|7w17 11r19 14r31 15r30 16r31 20r31 21r30 22r31 26r31 27r30
+. 28r31 32r27 33r27 35r37 40r25 44r27 45r27 47r42 52r25 56r27 57r27 59r44
+. 64r25
+62I9*int<integer> 7|16r33 22r33 28r33 33r29 45r29 57r29
+92M9*size_t 7|15r32 21r32 27r32 35r39 47r44 59r46
+109E9*char<character>
+124A9*char_array(109E9)<92M9> 7|14r33 20r33 26r33 32r29 44r29 56r29
+164V13*To_Ada{string} 7|40s27 52s27 64s27
+X 5 sysinfo.ads
+7K9*Sysinfo 57e12 6|7r9 15r5 7|9r14 67r5
+X 6 sysinfo-backend.ads
+7K17*Backend 5|7k9 6|15l13 15e20 7|9b22 67l13 67t20
+9V13*Operating_System{string} 7|31b13 41l8 41t24
+11V13*Native_Architecture{string} 7|43b13 53l8 53t27
+13V13*Kernel_Release{string} 7|55b13 65l8 65t22
+X 7 sysinfo-backend.adb
+13U14 C_OS_Name 14<7 15>7 16<7 17b<c,sysinfo_os_name>22 35s7
+14a7 Buffer{4|124A9}
+15m7 Size{4|92M9}
+16i7 Result{4|62I9}
+19U14 C_Machine_Name 20<7 21>7 22<7 23b<c,sysinfo_machine_name>22 47s7
+20a7 Buffer{4|124A9}
+21m7 Size{4|92M9}
+22i7 Result{4|62I9}
+25U14 C_Kernel_Release 26<7 27>7 28<7 29b<c,sysinfo_kernel_release>22 59s7
+26a7 Buffer{4|124A9}
+27m7 Size{4|92M9}
+28i7 Result{4|62I9}
+32a7 Buffer{4|124A9} 35m18 35r47 40r35
+33i7 Result{4|62I9} 35m63 36r10
+44a7 Buffer{4|124A9} 47m23 47r52 52r35
+45i7 Result{4|62I9} 47m68 48r10
+56a7 Buffer{4|124A9} 59m25 59r54 64r35
+57i7 Result{4|62I9} 59m70 60r10
+

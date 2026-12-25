@@ -8,37 +8,31 @@ with Interfaces.C;
 
 package body Sysinfo.Backend is
 
-   use type Interfaces.C.int;
+   use Interfaces.C;
 
-   function C_OS_Name
-     (Buffer : in out Interfaces.C.char_array;
-      Size   : Interfaces.C.size_t) return Interfaces.C.int
-   with
-     Import,
-     Convention => C,
-     External_Name => "sysinfo_os_name";
+   procedure C_OS_Name
+     (Buffer : out Interfaces.C.char_array;
+      Size   : Interfaces.C.size_t;
+      Result : out Interfaces.C.int);
+   pragma Import (C, C_OS_Name, "sysinfo_os_name");
 
-   function C_Machine_Name
-     (Buffer : in out Interfaces.C.char_array;
-      Size   : Interfaces.C.size_t) return Interfaces.C.int
-   with
-     Import,
-     Convention => C,
-     External_Name => "sysinfo_machine_name";
+   procedure C_Machine_Name
+     (Buffer : out Interfaces.C.char_array;
+      Size   : Interfaces.C.size_t;
+      Result : out Interfaces.C.int);
+   pragma Import (C, C_Machine_Name, "sysinfo_machine_name");
 
-   function C_Kernel_Release
-     (Buffer : in out Interfaces.C.char_array;
-      Size   : Interfaces.C.size_t) return Interfaces.C.int
-   with
-     Import,
-     Convention => C,
-     External_Name => "sysinfo_kernel_release";
+   procedure C_Kernel_Release
+     (Buffer : out Interfaces.C.char_array;
+      Size   : Interfaces.C.size_t;
+      Result : out Interfaces.C.int);
+   pragma Import (C, C_Kernel_Release, "sysinfo_kernel_release");
 
    function Operating_System return String is
       Buffer : Interfaces.C.char_array (1 .. 255);
-      Result : constant Interfaces.C.int :=
-        C_OS_Name (Buffer, Interfaces.C.size_t (Buffer'Length));
+      Result : Interfaces.C.int;
    begin
+      C_OS_Name (Buffer, Interfaces.C.size_t (Buffer'Length), Result);
       if Result /= 0 then
          return "Unknown";
       end if;
@@ -48,9 +42,9 @@ package body Sysinfo.Backend is
 
    function Native_Architecture return String is
       Buffer : Interfaces.C.char_array (1 .. 255);
-      Result : constant Interfaces.C.int :=
-        C_Machine_Name (Buffer, Interfaces.C.size_t (Buffer'Length));
+      Result : Interfaces.C.int;
    begin
+      C_Machine_Name (Buffer, Interfaces.C.size_t (Buffer'Length), Result);
       if Result /= 0 then
          return "Unknown";
       end if;
@@ -60,9 +54,9 @@ package body Sysinfo.Backend is
 
    function Kernel_Release return String is
       Buffer : Interfaces.C.char_array (1 .. 255);
-      Result : constant Interfaces.C.int :=
-        C_Kernel_Release (Buffer, Interfaces.C.size_t (Buffer'Length));
+      Result : Interfaces.C.int;
    begin
+      C_Kernel_Release (Buffer, Interfaces.C.size_t (Buffer'Length), Result);
       if Result /= 0 then
          return "Unknown";
       end if;

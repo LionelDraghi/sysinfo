@@ -1,0 +1,82 @@
+V "GNAT Lib v16"
+A -gnat95
+A -mtune=generic
+A -march=x86-64
+P SS ZX
+
+RN
+RV NO_SECONDARY_STACK
+RV NO_STANDARD_STORAGE_POOLS
+RV NO_DYNAMIC_SIZED_OBJECTS
+RV NO_IMPLICIT_LOOPS
+
+U sysinfo%b		sysinfo.adb		b9af46f0 NE OO PK
+W sysinfo%s		sysinfo.adb		sysinfo.ali
+W sysinfo.backend%s	sysinfo-backend.adb	sysinfo-backend.ali
+W sysinfo_config%s	sysinfo_config.ads	sysinfo_config.ali
+W sysinfo_target%s	sysinfo_target.ads	sysinfo_target.ali
+W system%s		system.ads		system.ali
+Z system.secondary_stack%s  s-secsta.adb	s-secsta.ali
+
+U sysinfo%s		sysinfo.ads		b0e563bc EE NE OO PK
+
+D sysinfo.ads		20261225171355 b0e563bc sysinfo%s
+D sysinfo.adb		20261225171355 fa162894 sysinfo%b
+D sysinfo-backend.ads	20261225171355 512dffbc sysinfo.backend%s
+D sysinfo_config.ads	20261225130242 18ab58aa sysinfo_config%s
+D sysinfo_target.ads	20261225171450 586d6353 sysinfo_target%s
+D system.ads		20260807074605 e2b7c99d system%s
+D s-parame.ads		20260807074605 a1aeab5c system.parameters%s
+D s-secsta.ads		20260807074605 578279f5 system.secondary_stack%s
+D s-stoele.ads		20260807074605 ccded4e8 system.storage_elements%s
+G a e
+G c Z s b [operating_system sysinfo 35 13 none]
+G c Z s b [process_architecture sysinfo 39 13 none]
+G c Z s b [native_architecture sysinfo 44 13 none]
+G c Z s b [kernel_release sysinfo 49 13 none]
+G c Z s b [address_size sysinfo 52 13 none]
+G c Z s b [version sysinfo 55 13 none]
+G r c none [operating_system sysinfo 35 13 none] [operating_system sysinfo__backend 9 13 none]
+G r c none [native_architecture sysinfo 44 13 none] [native_architecture sysinfo__backend 11 13 none]
+G r c none [kernel_release sysinfo 49 13 none] [kernel_release sysinfo__backend 13 13 none]
+X 1 sysinfo.ads
+7K9*Sysinfo 57l5 57e12 2|9r6 12b14 16r14 26r14 31r14 45l5 45t12
+10E9*OS_Kind 19e18
+11n7*Windows{10E9}
+12n7*Linux{10E9}
+13n7*MacOS{10E9}
+14n7*FreeBSD{10E9}
+15n7*OpenBSD{10E9}
+16n7*NetBSD{10E9}
+17n7*DragonFly{10E9}
+18n7*Other_OS{10E9}
+19n7*Unknown_OS{10E9}
+23E9*Architecture_Kind 30e28
+24n7*X86{23E9}
+25n7*X86_64{23E9}
+26n7*ARM{23E9}
+27n7*AArch64{23E9}
+28n7*RISCV64{23E9}
+29n7*Other_Architecture{23E9}
+30n7*Unknown_Architecture{23E9}
+35V13*Operating_System{string} 2|14b13 17l8 17t24
+39V13*Process_Architecture{string} 2|19b13 22l8 22t28
+44V13*Native_Architecture{string} 2|24b13 27l8 27t27
+49V13*Kernel_Release{string} 2|29b13 32l8 32t22
+52V13*Address_Size{positive} 2|34b13 38l8 38t20
+55V13*Version{string} 2|40b13 43l8 43t15
+X 3 sysinfo-backend.ads
+7K17*Backend 2|9w14 16r22 26r22 31r22 3|15e20
+9V13*Operating_System{string} 2|16s30
+11V13*Native_Architecture{string} 2|26s30
+13V13*Kernel_Release{string} 2|31s30
+X 4 sysinfo_config.ads
+5K9*Sysinfo_Config 2|8w6 42r14 4|20e19
+8a4*Crate_Version{string} 2|42r29
+X 5 sysinfo_target.ads
+2K9*Sysinfo_Target 2|10w6 21r14 5|8e19
+6a4*Process_Architecture{string} 2|21r29
+X 6 system.ads
+37K9*System 2|7w6 37r14 6|155e11
+67M9*Address 2|37r21
+

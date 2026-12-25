@@ -1,0 +1,93 @@
+V "GNAT Lib v16"
+M P W=b
+A -gnat95
+A -mtune=generic
+A -march=x86-64
+P ZX
+
+RN
+RV NO_IO
+RV NO_DYNAMIC_SIZED_OBJECTS
+
+U backend_tests%b	backend_tests.adb	d1db393b NE OO SU
+W ada%s			ada.ads			ada.ali
+W ada.command_line%s	a-comlin.adb		a-comlin.ali
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W ada.text_io%s		a-textio.adb		a-textio.ali
+W interfaces%s		interfac.ads		interfac.ali
+W interfaces.c%s	i-c.adb			i-c.ali
+
+D ada.ads		20260807074605 76789da1 ada%s
+D a-comlin.ads		20260807074605 4aa66568 ada.command_line%s
+D a-except.ads		20260807074605 8699d7ff ada.exceptions%s
+D a-ioexce.ads		20260807074605 40018c65 ada.io_exceptions%s
+D a-stream.ads		20260807074605 cb01a8f8 ada.streams%s
+D a-string.ads		20260807074605 90ac6797 ada.strings%s
+D a-sttebu.ads		20260807074605 f1ad67a2 ada.strings.text_buffers%s
+D a-stuten.ads		20260807074605 c6ced0ae ada.strings.utf_encoding%s
+D a-tags.ads		20260807074605 2dbf449c ada.tags%s
+D a-textio.ads		20260807074605 34ef47de ada.text_io%s
+D a-unccon.ads		20260807074605 0e9b276f ada.unchecked_conversion%s
+D backend_tests.adb	20261225173706 744f206a backend_tests%b
+D interfac.ads		20260807074605 9111f9c1 interfaces%s
+D i-c.ads		20260807074605 dbdd3be7 interfaces.c%s
+D i-cstrea.ads		20260807074605 ffd01b9d interfaces.c_streams%s
+D system.ads		20260807074605 e2b7c99d system%s
+D s-crtl.ads		20260807074605 823b6536 system.crtl%s
+D s-exctab.ads		20260807074605 91bef6ef system.exception_table%s
+D s-ficobl.ads		20260807074605 dc5161d4 system.file_control_block%s
+D s-parame.ads		20260807074605 a1aeab5c system.parameters%s
+D s-putima.ads		20260807074605 1b989439 system.put_images%s
+D s-secsta.ads		20260807074605 578279f5 system.secondary_stack%s
+D s-soflin.ads		20260807074605 5d88fdea system.soft_links%s
+D s-stache.ads		20260807074605 0b81c1fe system.stack_checking%s
+D s-stalib.ads		20260807074605 1c9580f6 system.standard_library%s
+D s-stoele.ads		20260807074605 ccded4e8 system.storage_elements%s
+D s-traent.ads		20260807074605 c81cbf8c system.traceback_entries%s
+D s-unstyp.ads		20260807074605 fa2a7f59 system.unsigned_types%s
+D s-wchcon.ads		20260807074605 d9032363 system.wch_con%s
+G a e
+G c Z b b [backend_tests standard 13 11 none]
+X 1 ada.ads
+18K9*Ada 22e8 12|9r6 10r6 16r8 17r8
+X 2 a-comlin.ads
+40K13*Command_Line 148e21 12|9w10 16r12
+74I9*Exit_Status<integer>
+77i4*Failure{74I9} 12|69r24
+79U14*Set_Exit_Status 12|69s7
+X 10 a-textio.ads
+58K13*Text_IO 785e16 12|10w10 17r12
+565U14*Put_Line 12|43s10 71s7
+X 12 backend_tests.adb
+13U11*Backend_Tests 13b11 74l5 74t18
+19U14*C_OS_Name 20<7 21>7 22<7 23b<c,sysinfo_os_name>22 52s7 56s7
+20a7 Buffer{14|124A9}
+21m7 Size{14|92M9}
+22i7 Result{14|62I9}
+25U14*C_Machine_Name 26<7 27>7 28<7 29b<c,sysinfo_machine_name>22 54s7 58s7
+26a7 Buffer{14|124A9}
+27m7 Size{14|92M9}
+28i7 Result{14|62I9}
+31U14*C_Kernel_Release 32<7 33>7 34<7 35b<c,sysinfo_kernel_release>22 60s7
+. 63s7
+32a7 Buffer{14|124A9}
+33m7 Size{14|92M9}
+34i7 Result{14|62I9}
+37b4 Failed{boolean} 42m10 68r7
+39U14 Check 39b14 39>21 39>42 45l8 45t13 53s7 55s7 57s7 59s7 61s7 64s7
+39b21 Condition{boolean} 41r14
+39a42 Message{string} 43r20
+49a7 Buffer{14|124A9} 52m18 54m23 56m18 58m23 60m25 63m25
+50i7 Result{14|62I9} 52m29 53r14 54m34 55r14 56m29 57r14 58m34 59r14 60m36
+. 61r14 63m36 64r14
+X 13 interfac.ads
+47K9*Interfaces 12|11r6 15r8 20r20 21r19 22r20 26r20 27r19 28r20 32r20 33r19
+. 34r20 49r16 50r16 13|247e15
+X 14 i-c.ads
+33K20*C 12|11w17 15r19 20r31 21r30 22r31 26r31 27r30 28r31 32r31 33r30 34r31
+. 49r27 50r27 14|605e17
+62I9*int<integer> 12|22r33 28r33 34r33 50r29
+92M9*size_t 12|21r32 27r32 33r32
+109E9*char<character>
+124A9*char_array(109E9)<92M9> 12|20r33 26r33 32r33 49r29
+

@@ -28,31 +28,27 @@ static int copy_name (char *buffer, size_t size, const char *name)
    return 0;
 }
 
-int sysinfo_os_name (char *buffer, size_t size)
+void sysinfo_os_name (char *buffer, size_t size, int *result)
 {
    struct utsname value;
 
    if (uname (&value) != 0)
-     {
-        return -1;
-     }
-
-   return copy_name (buffer, size, value.sysname);
+     *result = -1;
+   else
+     *result = copy_name (buffer, size, value.sysname);
 }
 
-int sysinfo_kernel_release (char *buffer, size_t size)
+void sysinfo_kernel_release (char *buffer, size_t size, int *result)
 {
    struct utsname value;
 
    if (uname (&value) != 0)
-     {
-        return -1;
-     }
-
-   return copy_name (buffer, size, value.release);
+     *result = -1;
+   else
+     *result = copy_name (buffer, size, value.release);
 }
 
-int sysinfo_machine_name (char *buffer, size_t size)
+void sysinfo_machine_name (char *buffer, size_t size, int *result)
 {
    char machine[256];
    int arm64 = 0;
@@ -60,20 +56,23 @@ int sysinfo_machine_name (char *buffer, size_t size)
 
    if (buffer == NULL || size == 0)
      {
-        return -1;
+        *result = -1;
+        return;
      }
 
    if (sysctlbyname ("hw.optional.arm64", &arm64, &length, NULL, 0) == 0
        && length == sizeof arm64 && arm64 != 0)
      {
-        return copy_name (buffer, size, "arm64");
+        *result = copy_name (buffer, size, "arm64");
+        return;
      }
 
    length = sizeof machine;
    if (sysctlbyname ("hw.machine", machine, &length, NULL, 0) != 0
        || length == 0 || length > sizeof machine)
      {
-        return -1;
+        *result = -1;
+        return;
      }
 
    if (length < sizeof machine)
@@ -85,5 +84,5 @@ int sysinfo_machine_name (char *buffer, size_t size)
         machine[length - 1] = '\0';
      }
 
-   return copy_name (buffer, size, machine);
+   *result = copy_name (buffer, size, machine);
 }

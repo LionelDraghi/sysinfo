@@ -12,33 +12,27 @@ with Interfaces.C;
 
 procedure Backend_Tests is
 
-   use type Interfaces.C.int;
+   use Interfaces.C;
    use Ada.Command_Line;
    use Ada.Text_IO;
 
-   function C_OS_Name
-     (Buffer : in out Interfaces.C.char_array;
-      Size   : Interfaces.C.size_t) return Interfaces.C.int
-   with
-     Import,
-     Convention => C,
-     External_Name => "sysinfo_os_name";
+   procedure C_OS_Name
+     (Buffer : out Interfaces.C.char_array;
+      Size   : Interfaces.C.size_t;
+      Result : out Interfaces.C.int);
+   pragma Import (C, C_OS_Name, "sysinfo_os_name");
 
-   function C_Machine_Name
-     (Buffer : in out Interfaces.C.char_array;
-      Size   : Interfaces.C.size_t) return Interfaces.C.int
-   with
-     Import,
-     Convention => C,
-     External_Name => "sysinfo_machine_name";
+   procedure C_Machine_Name
+     (Buffer : out Interfaces.C.char_array;
+      Size   : Interfaces.C.size_t;
+      Result : out Interfaces.C.int);
+   pragma Import (C, C_Machine_Name, "sysinfo_machine_name");
 
-   function C_Kernel_Release
-     (Buffer : in out Interfaces.C.char_array;
-      Size   : Interfaces.C.size_t) return Interfaces.C.int
-   with
-     Import,
-     Convention => C,
-     External_Name => "sysinfo_kernel_release";
+   procedure C_Kernel_Release
+     (Buffer : out Interfaces.C.char_array;
+      Size   : Interfaces.C.size_t;
+      Result : out Interfaces.C.int);
+   pragma Import (C, C_Kernel_Release, "sysinfo_kernel_release");
 
    Failed : Boolean := False;
 
@@ -53,18 +47,21 @@ procedure Backend_Tests is
 begin
    declare
       Buffer : Interfaces.C.char_array (1 .. 1);
+      Result : Interfaces.C.int;
    begin
-      Check (C_OS_Name (Buffer, 0) /= 0,
-             "sysinfo_os_name accepted a zero-size buffer");
-      Check (C_Machine_Name (Buffer, 0) /= 0,
-             "sysinfo_machine_name accepted a zero-size buffer");
-      Check (C_OS_Name (Buffer, 1) /= 0,
-             "sysinfo_os_name accepted a too-small buffer");
-      Check (C_Machine_Name (Buffer, 1) /= 0,
-             "sysinfo_machine_name accepted a too-small buffer");
-      Check (C_Kernel_Release (Buffer, 0) /= 0,
+      C_OS_Name (Buffer, 0, Result);
+      Check (Result /= 0, "sysinfo_os_name accepted a zero-size buffer");
+      C_Machine_Name (Buffer, 0, Result);
+      Check (Result /= 0, "sysinfo_machine_name accepted a zero-size buffer");
+      C_OS_Name (Buffer, 1, Result);
+      Check (Result /= 0, "sysinfo_os_name accepted a too-small buffer");
+      C_Machine_Name (Buffer, 1, Result);
+      Check (Result /= 0, "sysinfo_machine_name accepted a too-small buffer");
+      C_Kernel_Release (Buffer, 0, Result);
+      Check (Result /= 0,
              "sysinfo_kernel_release accepted a zero-size buffer");
-      Check (C_Kernel_Release (Buffer, 1) /= 0,
+      C_Kernel_Release (Buffer, 1, Result);
+      Check (Result /= 0,
              "sysinfo_kernel_release accepted a too-small buffer");
    end;
 

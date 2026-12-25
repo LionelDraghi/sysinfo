@@ -6,23 +6,23 @@
 
 #include <stddef.h>
 
-int sysinfo_os_name (char *buffer, size_t size)
+void sysinfo_os_name (char *buffer, size_t size, int *result)
 {
    (void) buffer;
    (void) size;
-   return -1;
+   *result = -1;
 }
 
-int sysinfo_machine_name (char *buffer, size_t size)
+void sysinfo_machine_name (char *buffer, size_t size, int *result)
 {
    (void) buffer;
    (void) size;
-   return -1;
+   *result = -1;
 }
 
-int sysinfo_kernel_release (char *buffer, size_t size)
+void sysinfo_kernel_release (char *buffer, size_t size, int *result)
 {
    (void) buffer;
    (void) size;
-   return -1;
+   *result = -1;
 }

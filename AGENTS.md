@@ -10,6 +10,9 @@ and apply here in full. A local copy is available at
 - Name: `sysinfo`
 - Purpose: provide reliable information about the platform on which an Ada program is running
 - Primary language: Ada
+- Ada standard: library and driver target **Ada 95** (GNAT `-gnat95` in the
+  GPR files); avoid post-Ada95 constructs. The C interop (`Interfaces.C`)
+  sets the practical floor — strict Ada 83 is not reachable.
 
 ## Enabled capabilities
 

@@ -70,20 +70,18 @@ static const char *system_machine_name (WORD architecture)
      }
 }
 
-int sysinfo_os_name (char *buffer, size_t size)
+void sysinfo_os_name (char *buffer, size_t size, int *result)
 {
    OSVERSIONINFOW info = {0};
 
    info.dwOSVersionInfoSize = sizeof info;
    if (GetVersionExW (&info) == 0)
-     {
-        return -1;
-     }
-
-   return copy_name (buffer, size, "Windows");
+     *result = -1;
+   else
+     *result = copy_name (buffer, size, "Windows");
 }
 
-int sysinfo_machine_name (char *buffer, size_t size)
+void sysinfo_machine_name (char *buffer, size_t size, int *result)
 {
    typedef BOOL (WINAPI *IsWow64Process2_Func)
      (HANDLE, USHORT *, USHORT *);
@@ -94,7 +92,8 @@ int sysinfo_machine_name (char *buffer, size_t size)
 
    if (buffer == NULL || size == 0)
      {
-        return -1;
+        *result = -1;
+        return;
      }
 
    kernel32 = GetModuleHandleW (L"kernel32.dll");
@@ -107,20 +106,21 @@ int sysinfo_machine_name (char *buffer, size_t size)
                          &native_machine) != 0
             && native_machine != IMAGE_FILE_MACHINE_UNKNOWN)
           {
-             return copy_name (buffer, size,
-                               wow64_machine_name (native_machine));
+             *result = copy_name (buffer, size,
+                                  wow64_machine_name (native_machine));
+             return;
           }
      }
 
    {
       SYSTEM_INFO info;
       GetNativeSystemInfo (&info);
-      return copy_name (buffer, size,
-                        system_machine_name (info.wProcessorArchitecture));
+      *result = copy_name (buffer, size,
+                           system_machine_name (info.wProcessorArchitecture));
    }
 }
 
-int sysinfo_kernel_release (char *buffer, size_t size)
+void sysinfo_kernel_release (char *buffer, size_t size, int *result)
 {
    /*  RtlGetVersion is not subject to the application compatibility
        manifest truncation that affects GetVersionExW.  */
@@ -133,25 +133,29 @@ int sysinfo_kernel_release (char *buffer, size_t size)
 
    if (buffer == NULL || size == 0)
      {
-        return -1;
+        *result = -1;
+        return;
      }
 
    ntdll = GetModuleHandleW (L"ntdll.dll");
    if (ntdll == NULL)
      {
-        return -1;
+        *result = -1;
+        return;
      }
 
    function = (RtlGetVersion_Func) GetProcAddress (ntdll, "RtlGetVersion");
    if (function == NULL)
      {
-        return -1;
+        *result = -1;
+        return;
      }
 
    info.dwOSVersionInfoSize = sizeof info;
    if (function (&info) != 0)
      {
-        return -1;
+        *result = -1;
+        return;
      }
 
    length = snprintf (release, sizeof release, "%lu.%lu.%lu",
@@ -159,8 +163,9 @@ int sysinfo_kernel_release (char *buffer, size_t size)
                       info.dwBuildNumber);
    if (length < 0 || (size_t) length >= sizeof release)
      {
-        return -1;
+        *result = -1;
+        return;
      }
 
-   return copy_name (buffer, size, release);
+   *result = copy_name (buffer, size, release);
 }

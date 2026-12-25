@@ -1,0 +1,92 @@
+V "GNAT Lib v16"
+M P W=b
+A -gnat95
+A -mtune=generic
+A -march=x86-64
+P SS ZX
+
+RN
+RV NO_IO
+RV NO_LOCAL_ALLOCATORS
+RV NO_SECONDARY_STACK
+RV NO_STANDARD_STORAGE_POOLS
+RV NO_DYNAMIC_SIZED_OBJECTS
+
+U sysinfo_driver%b	sysinfo_driver.adb	c53f52d6 NE OO SU
+W ada%s			ada.ads			ada.ali
+W ada.command_line%s	a-comlin.adb		a-comlin.ali
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W ada.text_io%s		a-textio.adb		a-textio.ali
+W sysinfo%s		sysinfo.adb		sysinfo.ali
+Z system.concat_2%s	s-conca2.adb		s-conca2.ali
+Z system.img_int%s	s-imgint.ads		s-imgint.ali
+Z system.secondary_stack%s  s-secsta.adb	s-secsta.ali
+
+D ada.ads		20260807074605 76789da1 ada%s
+D a-comlin.ads		20260807074605 4aa66568 ada.command_line%s
+D a-except.ads		20260807074605 8699d7ff ada.exceptions%s
+D a-ioexce.ads		20260807074605 40018c65 ada.io_exceptions%s
+D a-stream.ads		20260807074605 cb01a8f8 ada.streams%s
+D a-string.ads		20260807074605 90ac6797 ada.strings%s
+D a-sttebu.ads		20260807074605 f1ad67a2 ada.strings.text_buffers%s
+D a-stuten.ads		20260807074605 c6ced0ae ada.strings.utf_encoding%s
+D a-tags.ads		20260807074605 2dbf449c ada.tags%s
+D a-textio.ads		20260807074605 34ef47de ada.text_io%s
+D a-unccon.ads		20260807074605 0e9b276f ada.unchecked_conversion%s
+D interfac.ads		20260807074605 9111f9c1 interfaces%s
+D i-cstrea.ads		20260807074605 ffd01b9d interfaces.c_streams%s
+D sysinfo.ads		20261225171355 b0e563bc sysinfo%s
+D sysinfo_driver.adb	20261225171428 0b9313dc sysinfo_driver%b
+D system.ads		20260807074605 e2b7c99d system%s
+D s-conca2.ads		20260807074605 b5fb73f7 system.concat_2%s
+D s-crtl.ads		20260807074605 823b6536 system.crtl%s
+D s-exctab.ads		20260807074605 91bef6ef system.exception_table%s
+D s-ficobl.ads		20260807074605 dc5161d4 system.file_control_block%s
+D s-imagei.ads		20260807074605 11a376a2 system.image_i%s
+D s-imgint.ads		20260807074605 86836590 system.img_int%s
+D s-parame.ads		20260807074605 a1aeab5c system.parameters%s
+D s-putima.ads		20260807074605 1b989439 system.put_images%s
+D s-secsta.ads		20260807074605 578279f5 system.secondary_stack%s
+D s-soflin.ads		20260807074605 5d88fdea system.soft_links%s
+D s-stache.ads		20260807074605 0b81c1fe system.stack_checking%s
+D s-stalib.ads		20260807074605 1c9580f6 system.standard_library%s
+D s-stoele.ads		20260807074605 ccded4e8 system.storage_elements%s
+D s-traent.ads		20260807074605 c81cbf8c system.traceback_entries%s
+D s-unstyp.ads		20260807074605 fa2a7f59 system.unsigned_types%s
+D s-wchcon.ads		20260807074605 d9032363 system.wch_con%s
+G a e
+G c Z b b [sysinfo_driver standard 22 11 none]
+G r c none [sysinfo_driver standard 22 11 none] [operating_system sysinfo 35 13 none]
+G r c none [sysinfo_driver standard 22 11 none] [kernel_release sysinfo 49 13 none]
+G r c none [sysinfo_driver standard 22 11 none] [process_architecture sysinfo 39 13 none]
+G r c none [sysinfo_driver standard 22 11 none] [native_architecture sysinfo 44 13 none]
+G r c none [sysinfo_driver standard 22 11 none] [address_size sysinfo 52 13 none]
+G r c none [sysinfo_driver standard 22 11 none] [version sysinfo 55 13 none]
+X 1 ada.ads
+18K9*Ada 22e8 15|18r6 19r6 24r8 25r8
+X 2 a-comlin.ads
+40K13*Command_Line 148e21 15|18w10 24r12
+43V13*Argument_Count{natural} 15|53s7 59s7
+56V13*Argument{string} 15|66s32
+74I9*Exit_Status<integer>
+77i4*Failure{74I9} 15|61r24 85r27
+79U14*Set_Exit_Status 15|61s7 85s10
+X 10 a-textio.ads
+58K13*Text_IO 785e16 15|19w10 25r12
+565U14*Put_Line 15|29s7 30s7 31s7 33s7 35s7 36s7 41s7 42s7 43s7 44s7 45s7
+. 46s7 47s7 48s7 49s7 71s10 73s10 75s10 77s10 79s10 81s10 83s10
+X 14 sysinfo.ads
+7K9*Sysinfo 57e12 15|20w6 29r26 30r38 32r17 34r17 35r52 36r31 71r20 73r20
+. 75r20 77r20 79r36 81r20
+35V13*Operating_System{string} 15|29s34 71s28
+39V13*Process_Architecture{string} 15|32s25 75s28
+44V13*Native_Architecture{string} 15|34s25 77s28
+49V13*Kernel_Release{string} 15|30s46 73s28
+52V13*Address_Size{positive} 15|35s60 79s44
+55V13*Version{string} 15|36s39 81s28
+X 15 sysinfo_driver.adb
+22U11*Sysinfo_Driver 22b11 89l5 89t19
+27U14 Print_All 27b14 37l8 37t17 55s7 69s10
+39U14 Usage 39b14 50l8 50t13 60s7 84s10
+66a7 Arg{string} 68r10 70r13 70r34 72r13 74r13 76r13 78r13 80r13 83r41
+

@@ -27,38 +27,32 @@ static int copy_name (char *buffer, size_t size, const char *name)
    return 0;
 }
 
-int sysinfo_os_name (char *buffer, size_t size)
+void sysinfo_os_name (char *buffer, size_t size, int *result)
 {
    struct utsname value;
 
    if (uname (&value) != 0)
-     {
-        return -1;
-     }
-
-   return copy_name (buffer, size, value.sysname);
+     *result = -1;
+   else
+     *result = copy_name (buffer, size, value.sysname);
 }
 
-int sysinfo_machine_name (char *buffer, size_t size)
+void sysinfo_machine_name (char *buffer, size_t size, int *result)
 {
    struct utsname value;
 
    if (uname (&value) != 0)
-     {
-        return -1;
-     }
-
-   return copy_name (buffer, size, value.machine);
+     *result = -1;
+   else
+     *result = copy_name (buffer, size, value.machine);
 }
 
-int sysinfo_kernel_release (char *buffer, size_t size)
+void sysinfo_kernel_release (char *buffer, size_t size, int *result)
 {
    struct utsname value;
 
    if (uname (&value) != 0)
-     {
-        return -1;
-     }
-
-   return copy_name (buffer, size, value.release);
+     *result = -1;
+   else
+     *result = copy_name (buffer, size, value.release);
 }

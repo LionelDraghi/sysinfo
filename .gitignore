@@ -11,6 +11,7 @@ src/Alire_config/sysinfo_config.gpr
 src/Alire_config/sysinfo_target_config.gpr*
 src/Alire_config/sysinfo_target.ads*
 tests/config/
+tests/sysinfo_test_linker.gpr
 obj/
 lib/
 bin/

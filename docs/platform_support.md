@@ -8,12 +8,12 @@ if the feature does not apply to that platform.
 
 | Feature | Linux | macOS | Windows | BSD |
 |---|---|---|---|---|
-| OS family | 0.1.0 (tested) | 0.1.0 (tested: macOS 13.7.8, x86_64, validation) | 0.1.0 (tested: Windows 10.0.26200.0, x86_64, release) | 0.1.0 (implemented, untested) |
-| OS version | 0.1.0 (tested) | 0.1.0 (tested: macOS 13.7.8, x86_64, release) | 0.1.0 (tested: Windows 10.0.26200.0, x86_64, release) | 0.1.0 (implemented, untested) |
-| Kernel release | 0.1.0 (tested) | 0.1.0 (tested: macOS 13.7.8, x86_64, release) | 0.1.0 (tested: Windows 10.0.26200.0, x86_64, release) | 0.1.0 (implemented, untested) |
-| Distribution | 0.1.0 (tested) | N/A | 0.1.0 (tested: Windows 10.0.26200.0, x86_64, release) | 0.1.0 (implemented, untested) |
-| Process architecture and address width | 0.1.0 (tested) | 0.1.0 (tested: macOS 13.7.8, x86_64, validation) | 0.1.0 (tested: Windows 10.0.26200.0, x86_64, release) | 0.1.0 (implemented, untested) |
-| Native architecture | 0.1.0 (tested) | 0.1.0 (tested: macOS 13.7.8, x86_64, validation) | 0.1.0 (tested: Windows 10.0.26200.0, x86_64, release) | 0.1.0 (implemented, untested) |
+| OS family | 0.1.0 (tested) | 0.1.0 (tested) | 0.1.0 (tested) | 0.1.0 (implemented, untested) |
+| OS version | 0.1.0 (tested) | 0.1.0 (tested) | 0.1.0 (tested) | 0.1.0 (implemented, untested) |
+| Kernel release | 0.1.0 (tested) | 0.1.0 (tested) | 0.1.0 (tested) | 0.1.0 (implemented, untested) |
+| Distribution | 0.1.0 (tested) | N/A | 0.1.0 (tested) | 0.1.0 (implemented, untested) |
+| Process architecture and address width | 0.1.0 (tested) | 0.1.0 (tested) | 0.1.0 (tested) | 0.1.0 (implemented, untested) |
+| Native architecture | 0.1.0 (tested) | 0.1.0 (tested) | 0.1.0 (tested) | 0.1.0 (implemented, untested) |
 | CPUs available to the program | — | — | — | — |
 | Total physical memory visible to the OS | — | — | — | — |
 | CPU model and vendor | — | — | — | — |

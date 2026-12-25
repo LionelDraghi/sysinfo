@@ -1,7 +1,7 @@
 platform=Darwin
 os_version=13.7.8
 sysinfo_version=0.1.0-dev
-implemented=OS family; Process architecture and address width; Native architecture; Version
+implemented=OS family; OS version; Distribution; Kernel release; Process architecture and address width; Native architecture; Version
 kernel=22.6.0
 arch=x86_64
 profile=release

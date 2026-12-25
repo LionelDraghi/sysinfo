@@ -50,7 +50,9 @@ exceptions_for()
          if (!(feature in implemented_set)) next
          cell=$col
          gsub(/^ +| +$/, "", cell)
-         if (tolower(cell) ~ /fail/) {
+         if (cell ~ /N\/A/) {
+            next
+         } else if (tolower(cell) ~ /fail/) {
             if (failed != "") failed=failed ", "
             failed=failed feature
          } else if (cell !~ /\(tested/) {

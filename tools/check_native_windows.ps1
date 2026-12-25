@@ -53,8 +53,14 @@ if ($kernel -ne $version)
    throw "Kernel release is '$kernel', expected '$version'"
 }
 
-$caption = [string](Get-CimInstance Win32_OperatingSystem).Caption
-$expected_os_version = $caption -replace '^Microsoft\s+', ''
+# Windows edition names can be localized, such as "Home" or "Famille".
+# Use the registry ProductName, as the implementation does, instead of the
+# CIM Caption label, which can be translated.
+$version_info = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
+$expected_os_version = [string]$version_info.ProductName
+if ([int]$version_info.CurrentBuildNumber -ge 22000 -and $expected_os_version -match '^Windows 10') {
+   $expected_os_version = $expected_os_version -replace '^Windows 10', 'Windows 11'
+}
 $os_version = Invoke-Sysinfo '--os_version'
 if ($os_version -ne $expected_os_version)
 {

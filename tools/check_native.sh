@@ -108,7 +108,9 @@ case $kernel in
          fail "native architecture is '$actual_native', expected '$expected_native'"
       ;;
    MINGW*|MSYS*|CYGWIN*)
-      powershell -NoProfile -File "$script_dir/check_native_windows.ps1"
+      # The Windows check uses the registry to avoid language differences
+      # between edition names, such as "Home" and "Famille".
+      powershell -NoProfile -ExecutionPolicy Bypass -File "$script_dir/check_native_windows.ps1"
       ;;
    *)
       echo "Native oracle skipped for $kernel"

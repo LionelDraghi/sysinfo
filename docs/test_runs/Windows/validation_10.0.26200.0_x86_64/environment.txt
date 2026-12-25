@@ -1,7 +1,7 @@
 platform=Windows
 os_version=10.0.26200.0
 sysinfo_version=0.1.0-dev
-implemented=OS family; Process architecture and address width; Native architecture; Version
+implemented=OS family; OS version; Distribution; Kernel release; Process architecture and address width; Native architecture; Version
 kernel=3.6.3-1f8def9f.x86_64
 arch=x86_64
 profile=validation

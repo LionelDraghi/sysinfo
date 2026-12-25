@@ -8,12 +8,12 @@ if the feature does not apply to that platform.
 
 | Feature | Linux | macOS | Windows | BSD |
 |---|---|---|---|---|
-| OS family | 0.1.0-dev (tested) | 0.1.0-dev (tested: macOS 13.7.8, x86_64, validation) | 0.1.0-dev (tested: Windows 10.0.26200.0, x86_64, validation) | 0.1.0-dev (implemented, untested) |
-| OS version | 0.1.0-dev (tested) | 0.1.0-dev (tested: macOS 13.7.8, x86_64, release) | 0.1.0-dev (implemented, untested) | 0.1.0-dev (implemented, untested) |
-| Kernel release | 0.1.0-dev (tested) | 0.1.0-dev (tested: macOS 13.7.8, x86_64, release) | 0.1.0-dev (implemented, untested) | 0.1.0-dev (implemented, untested) |
-| Distribution | 0.1.0-dev (tested) | N/A | 0.1.0-dev (implemented, untested) | 0.1.0-dev (implemented, untested) |
-| Process architecture and address width | 0.1.0-dev (tested) | 0.1.0-dev (tested: macOS 13.7.8, x86_64, validation) | 0.1.0-dev (tested: Windows 10.0.26200.0, x86_64, validation) | 0.1.0-dev (implemented, untested) |
-| Native architecture | 0.1.0-dev (tested) | 0.1.0-dev (tested: macOS 13.7.8, x86_64, validation) | 0.1.0-dev (tested: Windows 10.0.26200.0, x86_64, validation) | 0.1.0-dev (implemented, untested) |
+| OS family | 0.1.0-dev (tested) | 0.1.0-dev (tested: macOS 13.7.8, x86_64, validation) | 0.1.0-dev (tested: Windows 10.0.26200.0, x86_64, release) | 0.1.0-dev (implemented, untested) |
+| OS version | 0.1.0-dev (tested) | 0.1.0-dev (tested: macOS 13.7.8, x86_64, release) | 0.1.0-dev (tested: Windows 10.0.26200.0, x86_64, release) | 0.1.0-dev (implemented, untested) |
+| Kernel release | 0.1.0-dev (tested) | 0.1.0-dev (tested: macOS 13.7.8, x86_64, release) | 0.1.0-dev (tested: Windows 10.0.26200.0, x86_64, release) | 0.1.0-dev (implemented, untested) |
+| Distribution | 0.1.0-dev (tested) | N/A | 0.1.0-dev (tested: Windows 10.0.26200.0, x86_64, release) | 0.1.0-dev (implemented, untested) |
+| Process architecture and address width | 0.1.0-dev (tested) | 0.1.0-dev (tested: macOS 13.7.8, x86_64, validation) | 0.1.0-dev (tested: Windows 10.0.26200.0, x86_64, release) | 0.1.0-dev (implemented, untested) |
+| Native architecture | 0.1.0-dev (tested) | 0.1.0-dev (tested: macOS 13.7.8, x86_64, validation) | 0.1.0-dev (tested: Windows 10.0.26200.0, x86_64, release) | 0.1.0-dev (implemented, untested) |
 | CPUs available to the program | — | — | — | — |
 | Total physical memory visible to the OS | — | — | — | — |
 | CPU model and vendor | — | — | — | — |

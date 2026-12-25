@@ -31,6 +31,11 @@ not reserve the name. The initial license is Apache-2.0.
 - [ ] Add OS versions and distribution detection.
 - [ ] Validate and publish the first Alire release.
 
+| Information | Release requirement |
+|---|---|
+| OS version | Required on all three |
+| Linux distribution name and version | Where available |
+
 **Exit criterion (0.1 gate):** the same public Ada API builds and runs on all
 three primary OSes without third-party dependencies; required fields are
 tested on Linux, Windows and macOS; unsupported optional fields are explicit;
@@ -45,13 +50,11 @@ explicitly.
 | Information | Release requirement |
 |---|---|
 | OS family (Windows, Linux, macOS) | Required on all three |
-| OS version | Required on all three |
 | Kernel version | Where meaningful and available |
-| Linux distribution name and version | Where available |
 | Process architecture and address width | Required on all three |
 | Native architecture | Required when supported by native APIs; explicit unknown otherwise |
 | Number of CPUs available to the program | Required on all three |
-| CPU model and vendor | Optional for v0.1; best effort |
+| CPU model and vendor | Optional; best effort |
 | Compiler target triplet | Optional build metadata |
 
 - [x] Implement OS family detection; see [F001](features/F001.md).

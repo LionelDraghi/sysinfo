@@ -8,12 +8,12 @@ if the feature does not apply to that platform.
 
 | Feature | Linux | macOS | Windows | BSD |
 |---|---|---|---|---|
-| OS family | 0.1.0-dev (tested) | 0.1.0-dev (tested: macOS 13.7.8, x86_64, validation) | 0.1.0-dev (tested: Windows 10.0.26200.0, x86_64, release) | 0.1.0-dev (implemented, untested) |
-| OS version | 0.1.0-dev (tested) | 0.1.0-dev (tested: macOS 13.7.8, x86_64, release) | 0.1.0-dev (tested: Windows 10.0.26200.0, x86_64, release) | 0.1.0-dev (implemented, untested) |
-| Kernel release | 0.1.0-dev (tested) | 0.1.0-dev (tested: macOS 13.7.8, x86_64, release) | 0.1.0-dev (tested: Windows 10.0.26200.0, x86_64, release) | 0.1.0-dev (implemented, untested) |
-| Distribution | 0.1.0-dev (tested) | N/A | 0.1.0-dev (tested: Windows 10.0.26200.0, x86_64, release) | 0.1.0-dev (implemented, untested) |
-| Process architecture and address width | 0.1.0-dev (tested) | 0.1.0-dev (tested: macOS 13.7.8, x86_64, validation) | 0.1.0-dev (tested: Windows 10.0.26200.0, x86_64, release) | 0.1.0-dev (implemented, untested) |
-| Native architecture | 0.1.0-dev (tested) | 0.1.0-dev (tested: macOS 13.7.8, x86_64, validation) | 0.1.0-dev (tested: Windows 10.0.26200.0, x86_64, release) | 0.1.0-dev (implemented, untested) |
+| OS family | 0.1.0 (tested) | 0.1.0 (tested: macOS 13.7.8, x86_64, validation) | 0.1.0 (tested: Windows 10.0.26200.0, x86_64, release) | 0.1.0 (implemented, untested) |
+| OS version | 0.1.0 (tested) | 0.1.0 (tested: macOS 13.7.8, x86_64, release) | 0.1.0 (tested: Windows 10.0.26200.0, x86_64, release) | 0.1.0 (implemented, untested) |
+| Kernel release | 0.1.0 (tested) | 0.1.0 (tested: macOS 13.7.8, x86_64, release) | 0.1.0 (tested: Windows 10.0.26200.0, x86_64, release) | 0.1.0 (implemented, untested) |
+| Distribution | 0.1.0 (tested) | N/A | 0.1.0 (tested: Windows 10.0.26200.0, x86_64, release) | 0.1.0 (implemented, untested) |
+| Process architecture and address width | 0.1.0 (tested) | 0.1.0 (tested: macOS 13.7.8, x86_64, validation) | 0.1.0 (tested: Windows 10.0.26200.0, x86_64, release) | 0.1.0 (implemented, untested) |
+| Native architecture | 0.1.0 (tested) | 0.1.0 (tested: macOS 13.7.8, x86_64, validation) | 0.1.0 (tested: Windows 10.0.26200.0, x86_64, release) | 0.1.0 (implemented, untested) |
 | CPUs available to the program | — | — | — | — |
 | Total physical memory visible to the OS | — | — | — | — |
 | CPU model and vendor | — | — | — | — |
@@ -35,7 +35,7 @@ internal. Do not infer coverage of an untested version from a nearby one.
 | OS (version) | Sysinfo | Architecture | Support | Results |
 |---|---|---|---|---|
 | macOS 13.7.8 (Darwin 22.6.0) | 0.1.0-dev | x86_64 | All implemented features | [results](tests_results/Darwin/release/) (recorded 2026-12-25) |
-| Linux Debian GNU/Linux forky/sid (Linux 7.3.8+deb14-amd64) | 0.1.0-dev | x86_64 | All implemented features | [results](tests_results/Linux/release/) (recorded 2026-12-25) |
+| Linux Debian GNU/Linux forky/sid (Linux 7.3.8+deb14-amd64) | 0.1.0 | x86_64 | All implemented features | [results](tests_results/Linux/release/) (recorded 2026-12-25) |
 | Windows 10.0.26200.0 | 0.1.0-dev | x86_64 | All implemented features | [results](tests_results/Windows/release/) (recorded 2026-12-25) |
 <!-- TESTED-CONFIGS:END -->
 

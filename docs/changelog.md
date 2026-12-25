@@ -9,7 +9,7 @@ and the version numbering on [Semantic Versioning](https://semver.org/).
 During development, entries accumulate under the current `-dev` version
 section, dated `????-??-??` until release; the newest entry comes first.
 
-## [0.1.0-dev] - 2026-12-22
+## [0.1.0] - 2026-12-25
 
 - [Added] Initial system information functions — `Operating_System`,
   `OS_Version`, `Distribution_Id`, `Distribution_Name`,

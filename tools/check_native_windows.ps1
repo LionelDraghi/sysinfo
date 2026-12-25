@@ -61,4 +61,22 @@ if ($os_version -ne $expected_os_version)
    throw "OS version is '$os_version', expected '$expected_os_version'"
 }
 
+$distribution_id = Invoke-Sysinfo '--distribution_id'
+if ($distribution_id -ne 'Unknown')
+{
+   throw "Distribution ID is '$distribution_id', expected 'Unknown'"
+}
+
+$distribution_name = Invoke-Sysinfo '--distribution_name'
+if ($distribution_name -ne 'Unknown')
+{
+   throw "Distribution name is '$distribution_name', expected 'Unknown'"
+}
+
+$distribution_pretty_name = Invoke-Sysinfo '--distribution_pretty_name'
+if ($distribution_pretty_name -ne 'Unknown')
+{
+   throw "Distribution pretty name is '$distribution_pretty_name', expected 'Unknown'"
+}
+
 'Native Windows oracle checks passed'

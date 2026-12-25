@@ -1,7 +1,7 @@
 platform=Linux
 os_version=Debian GNU/Linux forky/sid
 sysinfo_version=0.1.0-dev
-implemented=OS family; Process architecture and address width; Native architecture; Version
+implemented=OS family; OS version; Distribution; Kernel release; Process architecture and address width; Native architecture; Version
 kernel=7.3.8+deb14-amd64
 arch=x86_64
 profile=validation

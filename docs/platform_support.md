@@ -9,8 +9,8 @@ feature is supported on that platform, or `—` if not yet implemented.
 |---|---|---|---|---|
 | OS family | 0.1.0-dev (tested) | 0.1.0-dev (tested: macOS 13.7.8, x86_64, validation) | 0.1.0-dev (tested: Windows 10.0.26200.0, x86_64, validation) | 0.1.0-dev (implemented, untested) |
 | OS version | 0.1.0-dev (tested) | 0.1.0-dev (implemented, untested) | 0.1.0-dev (implemented, untested) | 0.1.0-dev (implemented, untested) |
-| Kernel version | 0.1.0-dev (tested) | 0.1.0-dev (implemented, untested) | 0.1.0-dev (implemented, untested) | 0.1.0-dev (implemented, untested) |
-| Distribution name and version | — | — | — | — |
+| Kernel release | 0.1.0-dev (tested) | 0.1.0-dev (implemented, untested) | 0.1.0-dev (implemented, untested) | 0.1.0-dev (implemented, untested) |
+| Distribution | 0.1.0-dev (tested) | 0.1.0-dev (implemented, untested) | 0.1.0-dev (implemented, untested) | 0.1.0-dev (implemented, untested) |
 | Process architecture and address width | 0.1.0-dev (tested) | 0.1.0-dev (tested: macOS 13.7.8, x86_64, validation) | 0.1.0-dev (tested: Windows 10.0.26200.0, x86_64, validation) | 0.1.0-dev (implemented, untested) |
 | Native architecture | 0.1.0-dev (tested) | 0.1.0-dev (tested: macOS 13.7.8, x86_64, validation) | 0.1.0-dev (tested: Windows 10.0.26200.0, x86_64, validation) | 0.1.0-dev (implemented, untested) |
 | CPUs available to the program | — | — | — | — |

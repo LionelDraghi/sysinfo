@@ -29,7 +29,7 @@ not reserve the name. The initial license is Apache-2.0.
 - [x] Add deterministic, native-oracle and bbt test suites; see
   [F003](features/F003.md).
 - [x] Add OS version detection; see [F005](features/F005.md).
-- [ ] Add distribution detection.
+- [x] Add distribution detection; see [F006](features/F006.md).
 - [ ] Validate and publish the first Alire release.
 
 | Information | Release requirement |

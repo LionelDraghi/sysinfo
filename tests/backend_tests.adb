@@ -40,6 +40,25 @@ procedure Backend_Tests is
       Result : out Interfaces.C.int);
    pragma Import (C, C_OS_Version, "sysinfo_os_version");
 
+   procedure C_Distribution_Id
+     (Buffer : out Interfaces.C.char_array;
+      Size   : Interfaces.C.size_t;
+      Result : out Interfaces.C.int);
+   pragma Import (C, C_Distribution_Id, "sysinfo_distribution_id");
+
+   procedure C_Distribution_Name
+     (Buffer : out Interfaces.C.char_array;
+      Size   : Interfaces.C.size_t;
+      Result : out Interfaces.C.int);
+   pragma Import (C, C_Distribution_Name, "sysinfo_distribution_name");
+
+   procedure C_Distribution_Pretty_Name
+     (Buffer : out Interfaces.C.char_array;
+      Size   : Interfaces.C.size_t;
+      Result : out Interfaces.C.int);
+   pragma Import (C, C_Distribution_Pretty_Name,
+                  "sysinfo_distribution_pretty_name");
+
    Failed : Boolean := False;
 
    procedure Check (Condition : Boolean; Message : String) is
@@ -75,6 +94,26 @@ begin
       C_OS_Version (Buffer, 1, Result);
       Check (Result /= 0,
              "sysinfo_os_version accepted a too-small buffer");
+      C_Distribution_Id (Buffer, 0, Result);
+      Check (Result /= 0,
+             "sysinfo_distribution_id accepted a zero-size buffer");
+      C_Distribution_Id (Buffer, 1, Result);
+      Check (Result /= 0,
+             "sysinfo_distribution_id accepted a too-small buffer");
+      C_Distribution_Name (Buffer, 0, Result);
+      Check (Result /= 0,
+             "sysinfo_distribution_name accepted a zero-size buffer");
+      C_Distribution_Name (Buffer, 1, Result);
+      Check (Result /= 0,
+             "sysinfo_distribution_name accepted a too-small buffer");
+      C_Distribution_Pretty_Name (Buffer, 0, Result);
+      Check (Result /= 0,
+             "sysinfo_distribution_pretty_name accepted a zero-size "
+             & "buffer");
+      C_Distribution_Pretty_Name (Buffer, 1, Result);
+      Check (Result /= 0,
+             "sysinfo_distribution_pretty_name accepted a too-small "
+             & "buffer");
    end;
 
    if Failed then

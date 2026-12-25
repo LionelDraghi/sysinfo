@@ -14,4 +14,10 @@ package Sysinfo.Backend is
 
    function OS_Version return String;
 
+   function Distribution_Id return String;
+
+   function Distribution_Name return String;
+
+   function Distribution_Pretty_Name return String;
+
 end Sysinfo.Backend;

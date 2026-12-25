@@ -10,9 +10,14 @@
 #include <wchar.h>
 #include <windows.h>
 
+/*  Copies name into buffer.  Returns 0 on success, -1 on error.  When the
+    value does not fit, the buffer receives an explicit error message
+    followed by the beginning of the value, capped at size - 1 chars.  */
 static int copy_name (char *buffer, size_t size, const char *name)
 {
+   static const char message[] = "Error: string exceeds 255 characters: ";
    size_t length;
+   size_t message_length = sizeof message - 1;
 
    if (buffer == NULL || size == 0 || name == NULL)
      {
@@ -20,12 +25,21 @@ static int copy_name (char *buffer, size_t size, const char *name)
      }
 
    length = strlen (name);
-   if (length >= size)
+   if (length < size)
+     {
+        memcpy (buffer, name, length + 1);
+        return 0;
+     }
+
+   if (size <= message_length + 1)
      {
         return -1;
      }
 
-   memcpy (buffer, name, length + 1);
+   memcpy (buffer, message, message_length);
+   length = size - 1 - message_length;
+   memcpy (buffer + message_length, name, length);
+   buffer[size - 1] = '\0';
    return 0;
 }
 
@@ -229,4 +243,25 @@ void sysinfo_os_version (char *buffer, size_t size, int *result)
      }
 
    *result = copy_name (buffer, size, name);
+}
+
+void sysinfo_distribution_id (char *buffer, size_t size, int *result)
+{
+   (void) buffer;
+   (void) size;
+   *result = -1;
+}
+
+void sysinfo_distribution_name (char *buffer, size_t size, int *result)
+{
+   (void) buffer;
+   (void) size;
+   *result = -1;
+}
+
+void sysinfo_distribution_pretty_name (char *buffer, size_t size, int *result)
+{
+   (void) buffer;
+   (void) size;
+   *result = -1;
 }

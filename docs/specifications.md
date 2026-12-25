@@ -27,7 +27,7 @@ series:
 |---|---|
 | `Fnnn` | System-information features |
 
-The next free number of the series is `F006`.
+The next free number of the series is `F007`.
 
 | Id | Feature | Summary |
 |---|---|---|
@@ -36,6 +36,7 @@ The next free number of the series is `F006`.
 | [F003](features/F003.md) | Diagnostic executable and verification | Diagnostic CLI, unit tests, native oracles and bbt scenarios |
 | [F004](features/F004.md) | Kernel release | Runtime kernel release detection and native backends |
 | [F005](features/F005.md) | OS version | Runtime OS product version detection and native backends |
+| [F006](features/F006.md) | Distribution | Runtime distribution identification (ID, NAME, PRETTY_NAME) |
 
 The v0.1 feature scope is recorded in [roadmap.md, Phase A](roadmap.md#phase-a--foundation-v01).
 
@@ -81,13 +82,19 @@ select the host compiler.
 Start with a small root package and simple query functions. Introduce child
 packages only when the API grows enough to warrant them. Query functions
 return OS-provided strings verbatim; no enumeration type is used for query
-results. The following interface matches the current API and is not frozen:
+results. String results are capped at 255 characters: a longer native value
+is returned with an explicit error message prefix followed by the beginning
+of the value. The following interface matches the current API and is not
+frozen:
 
 ```ada
 package Sysinfo is
    function Operating_System return String;
    function OS_Version return String;
    function Kernel_Release return String;
+   function Distribution_Id return String;
+   function Distribution_Name return String;
+   function Distribution_Pretty_Name return String;
    function Process_Architecture return String;
    function Native_Architecture return String;
    function Address_Size return Positive;
@@ -183,9 +190,23 @@ standards where applicable:
 
 | Standard | Scope | Requirement |
 |---|---|---|
-| **freedesktop.org `os-release`** | Linux distribution | MUST read `/etc/os-release` (or `/usr/lib/os-release`) and parse `ID`, `VERSION_ID`, `ID_LIKE` keys. |
+| **freedesktop.org `os-release`** | Linux distribution | MUST read `/etc/os-release` (or `/usr/lib/os-release`) and parse the `ID`, `NAME`, `PRETTY_NAME`, `VERSION_ID` and `ID_LIKE` keys, as defined by the [freedesktop.org os-release specification](https://www.freedesktop.org/software/systemd/man/latest/os-release.html). |
 | **`uname -m`** | Machine architecture (Unix) | MUST use `uname -m` output as the source for CPU architecture on Unix-like systems. Map values to internal enums as needed. |
 | **Target Triple (GNU/LLVM)** | OS + Arch + ABI | OPTIONAL. If a target triplet is exposed, MUST follow the `<arch>-<vendor>-<os>-<abi>` format. Not required for v0.1. |
+
+For example, with the following `/etc/os-release` content:
+
+```text
+ID=ubuntu
+NAME="Ubuntu"
+PRETTY_NAME="Ubuntu 22.04.3 LTS"
+VERSION_ID="22.04"
+ID_LIKE=debian
+```
+
+the distribution queries return `Distribution_Id` → `ubuntu`,
+`Distribution_Name` → `Ubuntu` and `Distribution_Pretty_Name` →
+`Ubuntu 22.04.3 LTS`, while `OS_Version` returns `22.04`.
 
 **Distribution detection priority** (for Linux and older Unix systems):
 

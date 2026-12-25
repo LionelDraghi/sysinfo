@@ -29,13 +29,19 @@ if [ -n "${SYSINFO_EXE:-}" ] && [ -x "$SYSINFO_EXE" ]; then
    if all_output=$("$SYSINFO_EXE" --all 2>/dev/null); then
       implemented=$(printf '%s\n' "$all_output" | awk '
          /^OS:/ { os=1 }
+         /^OS version:/ { os_version=1 }
+         /^Distribution id:/ { distribution=1 }
+         /^Kernel release:/ { kernel=1 }
          /^Process architecture:/ { process=1 }
          /^Native architecture:/ { native=1 }
          /^Address size:/ { address=1 }
-         /^Version:/ { version=1 }
+         /^sysinfo version:/ { version=1 }
          END {
             sep=""
             if (os) { printf "%sOS family", sep; sep="; " }
+            if (os_version) { printf "%sOS version", sep; sep="; " }
+            if (distribution) { printf "%sDistribution", sep; sep="; " }
+            if (kernel) { printf "%sKernel release", sep; sep="; " }
             if (process && address) { printf "%sProcess architecture and address width", sep; sep="; " }
             if (native) { printf "%sNative architecture", sep; sep="; " }
             if (version) { printf "%sVersion", sep }

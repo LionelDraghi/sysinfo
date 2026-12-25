@@ -36,6 +36,21 @@ package body Sysinfo is
       return Sysinfo.Backend.OS_Version;
    end OS_Version;
 
+   function Distribution_Id return String is
+   begin
+      return Sysinfo.Backend.Distribution_Id;
+   end Distribution_Id;
+
+   function Distribution_Name return String is
+   begin
+      return Sysinfo.Backend.Distribution_Name;
+   end Distribution_Name;
+
+   function Distribution_Pretty_Name return String is
+   begin
+      return Sysinfo.Backend.Distribution_Pretty_Name;
+   end Distribution_Pretty_Name;
+
    function Address_Size return Positive is
    begin
       --  Size of the system address type, in bits (32 or 64 typically).

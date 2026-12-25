@@ -1,0 +1,10 @@
+platform=Darwin
+os_version=15.8.3
+sysinfo_version=0.1.0
+implemented=OS family; OS version; Distribution; Kernel release; Process architecture and address width; Native architecture; Version
+kernel=24.6.0
+arch=arm64
+profile=release
+coverage=release build; backend_tests; target mapping; native oracle; bbt F003
+date=2026-12-25
+results_dir=docs/tests_results/Darwin/release

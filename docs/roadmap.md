@@ -24,9 +24,7 @@ not reserve the name. The initial license is Apache-2.0.
 - [x] Define runtime semantics, result/status conventions and platform
   selection mechanism. See [specifications.md](specifications.md). Basic API
   (OS_Kind, Architecture_Kind, query functions) declared in src/sysinfo.ads.
-- [ ] Establish minimal Linux, macOS and Windows CI builds.
-- [ ] Restore the Alire bbt package in development and CI when bbt 7.0 is
-  released; until then, use the 0.7.0-dev development line.
+- [x] Establish minimal Linux, macOS and Windows CI builds.
 - [x] Add a small diagnostic example and unsupported-platform backend.
 - [x] Add deterministic, native-oracle and bbt test suites; see
   [F003](features/F003.md).

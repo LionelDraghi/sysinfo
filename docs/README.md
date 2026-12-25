@@ -30,6 +30,7 @@ written under `docs/tests_results/<platform>/<profile>/`.
 | [proposed/](proposed/) | candidate changes awaiting implementation or integration |
 | [tests_results/](tests_results/) | the test results and badges, generated and committed |
 | [changelog.md](changelog.md) | notable changes from a user perspective, newest first |
+| [references.md](references.md) | external references: reference implementations, standards and tooling documentation |
 
 The shared rules — responsibilities, naming conventions, proposal
 lifecycle, changelog conventions — live in the reference repository,

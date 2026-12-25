@@ -14,3 +14,6 @@ tests/config/
 obj/
 lib/
 bin/
+
+# Local editor settings
+.vscode/

@@ -47,7 +47,6 @@ explicitly.
 | Process architecture and address width | Required on all three |
 | Native architecture | Required when supported by native APIs; explicit unknown otherwise |
 | Number of CPUs available to the program | Required on all three |
-| Total physical memory visible to the OS | Required on all three, with scope documented |
 | CPU model and vendor | Optional for v0.1; best effort |
 | Compiler target triplet | Optional build metadata |
 
@@ -55,7 +54,7 @@ explicitly.
 - [x] Implement process and native architecture; see [F002](features/F002.md).
 - [x] Implement kernel release detection; see [F004](features/F004.md).
 - [ ] Implement CPU count and basic resources.
-- [ ] Add OS versions, distribution detection and total memory.
+- [ ] Add OS versions and distribution detection.
 - [ ] Add CPU model/vendor and target triplet only if straightforward.
 - [ ] Document per-field support, semantics, known limitations and native API
   provenance.
@@ -70,7 +69,8 @@ consume the crate with `alr with sysinfo` (assuming the name is available).
 - [ ] FreeBSD first, then NetBSD and OpenBSD according to toolchain and CI
   availability.
 - [ ] Physical core count, CPU topology and capabilities (e.g. AVX2, NEON).
-- [ ] Available memory, swap, hostname, uptime and boot time.
+- [ ] Total and available memory, swap, hostname, uptime and boot time (low
+  priority).
 - [ ] Improve handling of emulation, containers and affinity.
 
 ## Phase D — Resource inventory

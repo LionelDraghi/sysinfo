@@ -1,0 +1,10 @@
+platform=Linux
+os_version=Ubuntu 26.04.1 LTS
+sysinfo_version=0.1.0
+implemented=OS family; OS version; Distribution; Kernel release; Process architecture and address width; Native architecture; Version
+kernel=7.0.0-1024-azure
+arch=x86_64
+profile=release
+coverage=release build; backend_tests; target mapping; native oracle; bbt F003
+date=2026-12-25
+results_dir=docs/tests_results/Linux/release

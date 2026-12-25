@@ -1,0 +1,10 @@
+platform=Darwin
+os_version=13.7.8
+sysinfo_version=0.1.0-dev
+implemented=OS family; Process architecture and address width; Native architecture; Version
+kernel=22.6.0
+arch=x86_64
+profile=release
+coverage=release build; backend_tests; target mapping; native oracle; bbt F003
+date=2026-12-25
+results_dir=docs/tests_results/Darwin/release

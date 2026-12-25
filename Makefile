@@ -54,6 +54,10 @@ generate-config:
 		fi; \
 		alr --non-interactive build --$(PROFILE) --stop-after=generation; \
 	fi
+	@if [ ! -f src/Alire_config/sysinfo_target_config.gpr ] || \
+	    [ ! -f src/Alire_config/sysinfo_target.ads ]; then \
+		sh tools/detect_target.sh; \
+	fi
 
 build: generate-config
 	echo
@@ -122,7 +126,7 @@ doc: release
 	echo OK
 	echo
 
-clean:
+clean: generate-config
 	echo
 	echo === cleaning
 	alr -C tests --non-interactive clean

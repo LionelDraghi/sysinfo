@@ -1,7 +1,9 @@
 name: Native tests
 
-# Each successful matrix job uploads its evidence. The aggregation job creates
-# an artifact for owner review; it never commits, pushes or opens a PR.
+# Each successful matrix job uploads its evidence. The aggregation job merges
+# the evidence, regenerates the tested-configurations table and opens a pull
+# request on push events so the owner can review and merge the accumulation.
+# It also uploads an aggregated artifact for manual review.
 on:
   push:
     branches: [master, main]
@@ -91,6 +93,9 @@ jobs:
     needs: test
     if: always()
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@v4
 
@@ -126,3 +131,24 @@ jobs:
             docs/test_runs/
             docs/tests_results/
           if-no-files-found: error
+
+      - name: Open accumulation pull request
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          if [ -z "$(git status --porcelain docs/)" ]; then
+            echo "No accumulated changes; skipping pull request."
+            exit 0
+          fi
+          branch="ci/test-evidence-${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add docs/platform_support.md docs/test_runs
+          git commit -m "chore: accumulate CI test evidence (${{ github.run_id }})"
+          git push origin "$branch"
+          gh pr create --base master --head "$branch" \
+            --title "chore: accumulate CI test evidence (${{ github.run_id }})" \
+            --body "Aggregated evidence from Native tests run ${{ github.run_id }}. Regenerates the tested-configurations table in docs/platform_support.md from docs/test_runs/."

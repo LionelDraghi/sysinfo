@@ -12,6 +12,6 @@ section, dated `????-??-??` until release; the newest entry comes first.
 ## [0.1.0-dev] - 2026-12-22
 
 - [Added] Initial system information functions — `Operating_System`,
-  `Process_Architecture`, `Native_Architecture`, `Kernel_Release`,
+  `OS_Version`, `Process_Architecture`, `Native_Architecture`, `Kernel_Release`,
   `Address_Size` and `Version` — on POSIX, macOS and Windows; unavailable
   values return `"Unknown"`. Details in [the feature index](specifications.md#1-feature-index).

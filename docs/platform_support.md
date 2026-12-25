@@ -8,7 +8,7 @@ feature is supported on that platform, or `—` if not yet implemented.
 | Feature | Linux | macOS | Windows | BSD |
 |---|---|---|---|---|
 | OS family | 0.1.0-dev (tested) | 0.1.0-dev (tested: macOS 13.7.8, x86_64, validation) | 0.1.0-dev (tested: Windows 10.0.26200.0, x86_64, validation) | 0.1.0-dev (implemented, untested) |
-| OS version | — | — | — | — |
+| OS version | 0.1.0-dev (tested) | 0.1.0-dev (implemented, untested) | 0.1.0-dev (implemented, untested) | 0.1.0-dev (implemented, untested) |
 | Kernel version | 0.1.0-dev (tested) | 0.1.0-dev (implemented, untested) | 0.1.0-dev (implemented, untested) | 0.1.0-dev (implemented, untested) |
 | Distribution name and version | — | — | — | — |
 | Process architecture and address width | 0.1.0-dev (tested) | 0.1.0-dev (tested: macOS 13.7.8, x86_64, validation) | 0.1.0-dev (tested: Windows 10.0.26200.0, x86_64, validation) | 0.1.0-dev (implemented, untested) |

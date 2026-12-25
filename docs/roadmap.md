@@ -9,12 +9,12 @@ not reserve the name. The initial license is Apache-2.0.
 | Priority | Phase | Outcome | Status |
 |---|---|---|---|
 | P1 | A — Foundation | Portable crate and build skeleton | Implementing |
-| P1 | B — Identification and basic resources | v0.1 runtime information API | Planned |
+| P1 | B — Identification and basic resources | Basic resources and publication | Planned |
 | P2 | C — Portability and descriptive enrichment | BSD and richer system description | Planned |
 | P2 | D — Resource inventory | Filesystems, networks and optional process inventory | Planned |
 | P3 | E — Monitoring | Optional sampling and sensors | Not committed |
 
-## Phase A — Foundation
+## Phase A — Foundation (v0.1)
 
 - [x] Check availability of the `sysinfo` crate name and select project
   license. No Alire index hit was found on 2026-12-22; Apache-2.0 was selected.
@@ -28,14 +28,17 @@ not reserve the name. The initial license is Apache-2.0.
 - [x] Add a small diagnostic example and unsupported-platform backend.
 - [x] Add deterministic, native-oracle and bbt test suites; see
   [F003](features/F003.md).
+- [ ] Add OS versions and distribution detection.
 
-**Exit criterion:** the same public Ada API builds and runs on all three
-primary OSes without third-party dependencies.
+**Exit criterion (0.1 gate):** the same public Ada API builds and runs on all
+three primary OSes without third-party dependencies; required fields are
+tested on Linux, Windows and macOS; unsupported optional fields are explicit;
+a separate Ada application can consume the crate with `alr with sysinfo`
+(assuming the name is available).
 
-## Phase B — Identification and basic resources (v0.1)
+## Phase B — Identification and basic resources
 
-The first release deliberately focuses on identification and basic
-characteristics. If a field delays portability or reliability, defer it
+If a field delays portability or reliability, defer it
 explicitly.
 
 | Information | Release requirement |
@@ -54,15 +57,10 @@ explicitly.
 - [x] Implement process and native architecture; see [F002](features/F002.md).
 - [x] Implement kernel release detection; see [F004](features/F004.md).
 - [ ] Implement CPU count and basic resources.
-- [ ] Add OS versions and distribution detection.
 - [ ] Add CPU model/vendor and target triplet only if straightforward.
 - [ ] Document per-field support, semantics, known limitations and native API
   provenance.
 - [ ] Validate and publish the first Alire release.
-
-**Exit criterion:** required fields are tested on Linux, Windows and macOS;
-unsupported optional fields are explicit; a separate Ada application can
-consume the crate with `alr with sysinfo` (assuming the name is available).
 
 ## Phase C — Portability and descriptive enrichment
 

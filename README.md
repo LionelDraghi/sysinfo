@@ -13,6 +13,10 @@ and model, memory, filesystems, networks and process inventory; see the
 applications, including test runners, diagnostic tools and portable
 command-line utilities.
 
+The library and driver target **Ada 95** and use no GNAT-specific packages,
+with the goal of building with as many Ada compilers as possible. This
+compatibility target is **not yet tested** on compilers other than GNAT.
+
 The Rust [sysinfo project](https://github.com/GuillaumeGomez/sysinfo), its
 [API documentation](https://docs.rs/sysinfo/latest/sysinfo/) and Python
 [psutil](https://github.com/giampaolo/psutil) are references for feature

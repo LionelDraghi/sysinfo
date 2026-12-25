@@ -10,6 +10,9 @@ alternatives and status in [design discussions](design_discussions.md).
 - **Ada first.** Use standard Ada wherever possible, then GNAT facilities and
   thin bindings to native system APIs. Prefer a small C adapter only where it
   materially simplifies ABI portability.
+- **Compiler independence.** Library and driver target Ada 95 and use no
+  GNAT-specific packages, so they can be built with as many Ada compilers as
+  possible. This is a target, not yet validated on non-GNAT compilers.
 - **No third-party library dependencies.** The baseline relies only on the Ada
   runtime and native OS facilities. No Rust, Cargo, external system-information
   library or mandatory external executable. A build-time C compiler is

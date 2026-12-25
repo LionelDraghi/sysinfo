@@ -37,11 +37,24 @@ jobs:
         shell: bash
         run: choco install make -y
 
-      - name: Install bbt
+      - name: Install bbt from main
         shell: bash
+        env:
+          GNAT_FILE_NAME_CASE_SENSITIVE: ${{ startsWith(matrix.os, 'macos') && '1' || '' }}
         run: |
-          alr --non-interactive install --prefix="$HOME/.alire-tools" bbt
-          echo "$HOME/.alire-tools/bin" >> "$GITHUB_PATH"
+          git clone --depth 1 --branch main \
+            https://github.com/LionelDraghi/bbt.git "$RUNNER_TEMP/bbt"
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            alr settings --global --set cache.dir C:/alr-cache
+          fi
+          alr settings --global --set solver.timeout 120
+          cd "$RUNNER_TEMP/bbt"
+          ./tools/prepare_gnoga.sh
+          alr --non-interactive update
+          ./tools/prepare_gnoga.sh
+          alr --non-interactive build --release
+          echo "$RUNNER_TEMP/bbt" >> "$GITHUB_PATH"
+          bbt --version
 
       - name: Run release tests
         shell: bash

@@ -34,7 +34,7 @@ jobs:
 
       - name: Relocate Alire cache on Windows
         if: runner.os == 'Windows'
-        run: alr settings --global --set cache.dir C:/alr-cache
+        run: alr settings --global --set cache.dir C:\alr-cache
 
       - name: Cache Alire dependencies
         uses: actions/cache@v4
@@ -67,7 +67,10 @@ jobs:
           ./tools/prepare_gnoga.sh
           alr --non-interactive build --release
           echo "$RUNNER_TEMP/bbt" >> "$GITHUB_PATH"
-          bbt --version
+
+      - name: Check bbt
+        shell: bash
+        run: bbt --version
 
       - name: Run release tests
         shell: bash

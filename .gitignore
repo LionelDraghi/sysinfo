@@ -1,7 +1,6 @@
-# Local test results, all profiles (cf. AGENTS.md, Test results):
-# local runs are never committed — they exist to be diffed against the
-# last committed run. CI runs are staged by the workflows with
-# explicit git add -f.
+# Heavy local test results, all profiles (cf. AGENTS.md, Test results):
+# bbt outputs stay local; CI runs are staged by workflows with explicit git add -f.
+# Run metadata is tracked separately under docs/test_runs/.
 docs/tests_results/*/*/
 
 # Alire and GPRbuild artifacts

@@ -25,19 +25,19 @@ BBT ?= bbt
 
 .PHONY : help all build check test-run tested-configs build-release release doc clean
 
-all: build check doc
+all: doc
 
 help:
 	echo "Usage: make [target]"
 	echo ""
 	echo "Targets:"
-	echo "  all        : build, check and doc (default when no target given)"
+	echo "  all        : release, tests and doc (default when no target given)"
 	echo "  build      : build in validation mode"
 	echo "  check      : validation build, then run all tests"
 	echo "  test-run   : run unit, native and bbt tests on $(PROFILE)"
 	echo "  tested-configs : generate tested configurations table rows"
 	echo "  release    : clean, release build, then replay all tests"
-	echo "  doc        : regenerate the generated docs"
+	echo "  doc        : run release, then regenerate the generated docs"
 	echo "  clean      : remove the build and test artifacts"
 	echo ""
 	echo "Results: $(RESULTS_DIR)"
@@ -62,7 +62,7 @@ test-run:
 	sh tools/test_detect_target.sh
 	SYSINFO_EXE="$(SYSINFO_EXE)" sh tools/check_native.sh
 	mkdir -p "$(RESULTS_DIR)"
-	sh tools/record_env.sh "$(RESULTS_DIR)" "$(PROFILE)" \
+	SYSINFO_EXE="$(SYSINFO_EXE)" sh tools/record_env.sh "$(RESULTS_DIR)" "$(PROFILE)" \
 	  "$(PROFILE) build; backend_tests; target mapping; native oracle; bbt F003"
 	SYSINFO_EXE="$(SYSINFO_EXE)" $(BBT) --yes --keep_going --cleanup=full \
 	  --shell sh --scenario_timeout 5m \
@@ -74,14 +74,15 @@ test-run:
 check: build test-run
 
 tested-configs:
-	sh tools/tested_configs.sh docs/tests_results
+	sh tools/tested_configs.sh docs/test_runs
 
 release:
 	$(MAKE) clean
 	$(MAKE) build-release
 	$(MAKE) PROFILE=release RESULTS_DIR=$(RESULTS_ROOT)/release test-run
 
-doc:
+doc: release
+	sh tools/update_tested_configs.sh docs/platform_support.md docs/test_runs
 	echo
 	echo === regenerating docs/dev/fixme_index.md
 	echo '# FIXME index' > docs/dev/fixme_index.md
@@ -99,9 +100,9 @@ doc:
 	else \
 	  echo '(No entries.)' >> docs/dev/fixme_index.md; \
 	fi
-	if [ -f "$(RESULTS_DIR)/badge.url" ] && command -v curl >/dev/null 2>&1; then \
-	  curl -fsSL "$$(cat "$(RESULTS_DIR)/badge.url")" \
-	    -o "$(RESULTS_DIR)/badge.svg"; \
+	if [ -f "$(RESULTS_ROOT)/release/badge.url" ] && command -v curl >/dev/null 2>&1; then \
+	  curl -fsSL "$$(cat "$(RESULTS_ROOT)/release/badge.url")" \
+	    -o "$(RESULTS_ROOT)/release/badge.svg"; \
 	fi
 	rm -f fixme_entries.tmp
 	echo OK

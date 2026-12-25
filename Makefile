@@ -76,7 +76,7 @@ build-release:
 
 test-run: generate-config
 	alr -C tests build --$(PROFILE) --profiles=sysinfo=$(PROFILE)
-	"$(BACKEND_TESTS_EXE)"
+	'$(BACKEND_TESTS_EXE)'
 	sh tools/test_detect_target.sh
 	SYSINFO_EXE="$(SYSINFO_EXE)" sh tools/check_native.sh
 	mkdir -p "$(RESULTS_DIR)"

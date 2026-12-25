@@ -16,6 +16,17 @@ this project.
   [platform_support.md](../platform_support.md), and
   [design_discussions.md](design_discussions.md)
 
+## CI and test evidence
+
+`.github/workflows/native-tests.yml` runs `make release` on Ubuntu, Windows
+and macOS. Each successful job uploads `docs/test_runs/` and
+`docs/tests_results/`; the aggregate job regenerates the `TESTED-CONFIGS`
+block in an artifact for owner review. It never commits, pushes or opens a
+PR automatically. Add ARM64 and BSD runners to the matrix when available.
+Release metadata feeds the public tested-configurations table; validation
+runs remain internal. The Makefile regenerates missing Alire configuration
+after `make clean`.
+
 ## Changelog
 
 For every functional change, add under the current `-dev` version

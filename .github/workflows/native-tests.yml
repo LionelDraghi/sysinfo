@@ -1,0 +1,96 @@
+name: Native tests
+
+# Each successful matrix job uploads its evidence. The aggregation job creates
+# an artifact for owner review; it never commits, pushes or opens a PR.
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # Add ARM64 and BSD self-hosted runners here when available.
+        # macos-15 avoids the GNAT FSF linker issue on newer macOS images.
+        os: [ubuntu-latest, windows-latest, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: alire-project/setup-alire@v5
+        with:
+          version: 2.1.1
+
+      - name: Install make on Windows
+        if: runner.os == 'Windows'
+        shell: bash
+        run: choco install make -y
+
+      - name: Install bbt
+        shell: bash
+        run: |
+          alr --non-interactive install --prefix="$HOME/.alire-tools" bbt
+          echo "$HOME/.alire-tools/bin" >> "$GITHUB_PATH"
+
+      - name: Run release tests
+        shell: bash
+        run: make release
+
+      - name: Upload test evidence
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sysinfo-${{ matrix.os }}
+          path: |
+            docs/test_runs/
+            docs/tests_results/
+          if-no-files-found: error
+
+  aggregate:
+    name: Aggregate test evidence
+    needs: test
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download successful test evidence
+        uses: actions/download-artifact@v4
+        with:
+          pattern: sysinfo-*
+          path: artifacts
+
+      - name: Merge evidence
+        shell: bash
+        run: |
+          mkdir -p docs/test_runs docs/tests_results
+          for artifact in artifacts/sysinfo-*; do
+            [ -d "$artifact" ] || continue
+            cp -R "$artifact"/docs/test_runs/. docs/test_runs/
+            cp -R "$artifact"/docs/tests_results/. docs/tests_results/
+          done
+
+      - name: Regenerate tested configurations
+        shell: bash
+        run: sh tools/update_tested_configs.sh docs/platform_support.md docs/test_runs
+
+      - name: Upload aggregated evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: sysinfo-aggregated
+          path: |
+            docs/platform_support.md
+            docs/test_runs/
+            docs/tests_results/
+          if-no-files-found: error

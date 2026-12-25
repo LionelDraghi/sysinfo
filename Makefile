@@ -10,6 +10,7 @@ ifeq ($(OS), Windows_NT)
   # Normalize the MSYS platform name for the results directory.
   PLATFORM := Windows
   EXE_SUFFIX := .exe
+  SHELL := sh
 else
   EXE_SUFFIX :=
 endif
@@ -23,7 +24,7 @@ BBT ?= bbt
 
 .SILENT:
 
-.PHONY : help all build check test-run tested-configs build-release release doc clean
+.PHONY : help all generate-config build check test-run tested-configs build-release release doc clean
 
 all: doc
 
@@ -32,6 +33,7 @@ help:
 	echo ""
 	echo "Targets:"
 	echo "  all        : release, tests and doc (default when no target given)"
+	echo "  generate-config : regenerate missing Alire configuration"
 	echo "  build      : build in validation mode"
 	echo "  check      : validation build, then run all tests"
 	echo "  test-run   : run unit, native and bbt tests on $(PROFILE)"
@@ -42,7 +44,18 @@ help:
 	echo ""
 	echo "Results: $(RESULTS_DIR)"
 
-build:
+generate-config:
+	@if [ ! -f src/Alire_config/sysinfo_config.ads ] || \
+	    [ ! -f src/Alire_config/sysinfo_config.gpr ]; then \
+		if [ "$(PROFILE)" = development ]; then \
+			alr --non-interactive build --validation --stop-after=generation; \
+		else \
+			alr --non-interactive build --development --stop-after=generation; \
+		fi; \
+		alr --non-interactive build --$(PROFILE) --stop-after=generation; \
+	fi
+
+build: generate-config
 	echo
 	echo === building for validation
 	alr --non-interactive build --validation
@@ -50,13 +63,14 @@ build:
 	echo
 
 build-release:
+	$(MAKE) generate-config PROFILE=release
 	echo
 	echo === building for release
 	alr --non-interactive build --release
 	echo OK
 	echo
 
-test-run:
+test-run: generate-config
 	alr -C tests build --$(PROFILE) --profiles=sysinfo=$(PROFILE)
 	"$(BACKEND_TESTS_EXE)"
 	sh tools/test_detect_target.sh

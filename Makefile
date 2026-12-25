@@ -55,7 +55,8 @@ generate-config:
 		alr --non-interactive build --$(PROFILE) --stop-after=generation; \
 	fi
 	@if [ ! -f src/Alire_config/sysinfo_target_config.gpr ] || \
-	    [ ! -f src/Alire_config/sysinfo_target.ads ]; then \
+	    [ ! -f src/Alire_config/sysinfo_target.ads ] || \
+	    [ ! -f tests/sysinfo_test_linker.gpr ]; then \
 		sh tools/detect_target.sh; \
 	fi
 

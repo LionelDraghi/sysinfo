@@ -102,12 +102,15 @@ jobs:
 
       - name: Merge evidence
         shell: bash
+        # upload-artifact stores paths relative to their least common
+        # ancestor (docs/), so artifacts contain test_runs/ and
+        # tests_results/ at their root, without the docs/ prefix.
         run: |
           mkdir -p docs/test_runs docs/tests_results
           for artifact in artifacts/sysinfo-*; do
             [ -d "$artifact" ] || continue
-            cp -R "$artifact"/docs/test_runs/. docs/test_runs/
-            cp -R "$artifact"/docs/tests_results/. docs/tests_results/
+            cp -R "$artifact"/test_runs/. docs/test_runs/
+            cp -R "$artifact"/tests_results/. docs/tests_results/
           done
 
       - name: Regenerate tested configurations

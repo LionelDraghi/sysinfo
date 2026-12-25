@@ -34,7 +34,7 @@ internal. Do not infer coverage of an untested version from a nearby one.
 <!-- TESTED-CONFIGS:START -->
 | OS (version) | Sysinfo | Architecture | Support | Results |
 |---|---|---|---|---|
-| macOS 13.7.8 (Darwin 22.6.0) | 0.1.0-dev | x86_64 | All implemented features | [results](tests_results/Darwin/release/) (recorded 2026-12-25) |
+| macOS 13.7.8 (Darwin 22.6.0) | 0.1.0 | x86_64 | All implemented features | [results](tests_results/Darwin/release/) (recorded 2026-12-25) |
 | Linux Debian GNU/Linux forky/sid (Linux 7.3.8+deb14-amd64) | 0.1.0 | x86_64 | All implemented features | [results](tests_results/Linux/release/) (recorded 2026-12-25) |
 | Windows 10.0.26200.0 | 0.1.0-dev | x86_64 | All implemented features | [results](tests_results/Windows/release/) (recorded 2026-12-25) |
 <!-- TESTED-CONFIGS:END -->

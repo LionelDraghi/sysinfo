@@ -32,6 +32,22 @@ jobs:
         with:
           version: 2.1.1
 
+      - name: Relocate Alire cache on Windows
+        if: runner.os == 'Windows'
+        run: alr settings --global --set cache.dir C:/alr-cache
+
+      - name: Cache Alire dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/alire
+            ~/.local/share/alire
+            ~/AppData/Local/alire
+            C:/alr-cache
+          key: ${{ runner.os }}-sysinfo-alire-${{ hashFiles('.github/workflows/native-tests.yml') }}
+          restore-keys: |
+            ${{ runner.os }}-sysinfo-alire-
+
       - name: Install make on Windows
         if: runner.os == 'Windows'
         shell: bash
@@ -44,9 +60,6 @@ jobs:
         run: |
           git clone --depth 1 --branch main \
             https://github.com/LionelDraghi/bbt.git "$RUNNER_TEMP/bbt"
-          if [ "${{ runner.os }}" = "Windows" ]; then
-            alr settings --global --set cache.dir C:/alr-cache
-          fi
           alr settings --global --set solver.timeout 120
           cd "$RUNNER_TEMP/bbt"
           ./tools/prepare_gnoga.sh

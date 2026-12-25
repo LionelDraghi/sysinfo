@@ -34,6 +34,12 @@ procedure Backend_Tests is
       Result : out Interfaces.C.int);
    pragma Import (C, C_Kernel_Release, "sysinfo_kernel_release");
 
+   procedure C_OS_Version
+     (Buffer : out Interfaces.C.char_array;
+      Size   : Interfaces.C.size_t;
+      Result : out Interfaces.C.int);
+   pragma Import (C, C_OS_Version, "sysinfo_os_version");
+
    Failed : Boolean := False;
 
    procedure Check (Condition : Boolean; Message : String) is
@@ -63,6 +69,12 @@ begin
       C_Kernel_Release (Buffer, 1, Result);
       Check (Result /= 0,
              "sysinfo_kernel_release accepted a too-small buffer");
+      C_OS_Version (Buffer, 0, Result);
+      Check (Result /= 0,
+             "sysinfo_os_version accepted a zero-size buffer");
+      C_OS_Version (Buffer, 1, Result);
+      Check (Result /= 0,
+             "sysinfo_os_version accepted a too-small buffer");
    end;
 
    if Failed then

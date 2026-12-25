@@ -28,6 +28,12 @@ package body Sysinfo.Backend is
       Result : out Interfaces.C.int);
    pragma Import (C, C_Kernel_Release, "sysinfo_kernel_release");
 
+   procedure C_OS_Version
+     (Buffer : out Interfaces.C.char_array;
+      Size   : Interfaces.C.size_t;
+      Result : out Interfaces.C.int);
+   pragma Import (C, C_OS_Version, "sysinfo_os_version");
+
    function Operating_System return String is
       Buffer : Interfaces.C.char_array (1 .. 255);
       Result : Interfaces.C.int;
@@ -63,5 +69,17 @@ package body Sysinfo.Backend is
 
       return Interfaces.C.To_Ada (Buffer);
    end Kernel_Release;
+
+   function OS_Version return String is
+      Buffer : Interfaces.C.char_array (1 .. 255);
+      Result : Interfaces.C.int;
+   begin
+      C_OS_Version (Buffer, Interfaces.C.size_t (Buffer'Length), Result);
+      if Result /= 0 then
+         return "Unknown";
+      end if;
+
+      return Interfaces.C.To_Ada (Buffer);
+   end OS_Version;
 
 end Sysinfo.Backend;

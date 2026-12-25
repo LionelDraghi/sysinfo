@@ -48,6 +48,12 @@ package Sysinfo is
    --  query fails.
    function Kernel_Release return String;
 
+   --  Returns the OS product version of the actual execution environment
+   --  (VERSION_ID on Linux, macOS product version, Windows product name).
+   --  Distinct from Kernel_Release. Returns "Unknown" when not exposed or
+   --  when the query fails.
+   function OS_Version return String;
+
    --  Returns the address width of the running process, in bits.
    function Address_Size return Positive;
 

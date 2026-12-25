@@ -8,6 +8,7 @@
 --  Options:
 --    --OS, --operating_system   Display OS family
 --    --kernel_release          Display kernel release
+--    --os_version              Display OS version
 --    --process_architecture    Display process architecture
 --    --native_architecture     Display native machine architecture
 --    --address_size            Display address width in bits
@@ -27,6 +28,7 @@ procedure Sysinfo_Driver is
    procedure Print_All is
    begin
       Put_Line ("OS: " & Sysinfo.Operating_System);
+      Put_Line ("OS version: " & Sysinfo.OS_Version);
       Put_Line ("Kernel release: " & Sysinfo.Kernel_Release);
       Put_Line ("Process architecture: " &
                 Sysinfo.Process_Architecture);
@@ -42,6 +44,7 @@ procedure Sysinfo_Driver is
       Put_Line ("Options:");
       Put_Line ("  --OS, --operating_system   OS family");
       Put_Line ("  --kernel_release           Kernel release");
+      Put_Line ("  --os_version               OS version");
       Put_Line ("  --process_architecture     Process architecture");
       Put_Line ("  --native_architecture      Native machine architecture");
       Put_Line ("  --address_size             Address width in bits");
@@ -71,6 +74,8 @@ begin
          Put_Line (Sysinfo.Operating_System);
       elsif Arg = "--kernel_release" then
          Put_Line (Sysinfo.Kernel_Release);
+      elsif Arg = "--os_version" then
+         Put_Line (Sysinfo.OS_Version);
       elsif Arg = "--process_architecture" then
          Put_Line (Sysinfo.Process_Architecture);
       elsif Arg = "--native_architecture" then

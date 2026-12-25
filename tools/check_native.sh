@@ -31,6 +31,7 @@ arch_from_triplet()
 
 actual_os=$("$SYSINFO_EXE" --operating_system)
 actual_kernel=$("$SYSINFO_EXE" --kernel_release)
+actual_os_version=$("$SYSINFO_EXE" --os_version)
 actual_native=$("$SYSINFO_EXE" --native_architecture)
 actual_process=$("$SYSINFO_EXE" --process_architecture)
 actual_address=$("$SYSINFO_EXE" --address_size)
@@ -52,6 +53,21 @@ case $kernel in
          fail "OS is '$actual_os', expected '$kernel'"
       [ "$actual_kernel" = "$(uname -r)" ] || \
          fail "kernel release is '$actual_kernel', expected '$(uname -r)'"
+      expected_os_version=
+      if [ -f /etc/os-release ]; then
+         expected_os_version=$(sed -n 's/^VERSION_ID=//p' /etc/os-release \
+            | head -n 1 | tr -d '"')
+      elif [ -f /usr/lib/os-release ]; then
+         expected_os_version=$(sed -n 's/^VERSION_ID=//p' /usr/lib/os-release \
+            | head -n 1 | tr -d '"')
+      fi
+      if [ -n "$expected_os_version" ]; then
+         [ "$actual_os_version" = "$expected_os_version" ] || \
+            fail "OS version is '$actual_os_version', expected '$expected_os_version'"
+      else
+         [ "$actual_os_version" = "Unknown" ] || \
+            fail "OS version is '$actual_os_version', expected 'Unknown'"
+      fi
       [ "$actual_native" = "$(uname -m)" ] || \
          fail "native architecture is '$actual_native', expected '$(uname -m)'"
       ;;
@@ -59,6 +75,8 @@ case $kernel in
       [ "$actual_os" = Darwin ] || fail "OS is '$actual_os', expected Darwin"
       [ "$actual_kernel" = "$(uname -r)" ] || \
          fail "kernel release is '$actual_kernel', expected '$(uname -r)'"
+      [ "$actual_os_version" = "$(sw_vers -productVersion)" ] || \
+         fail "OS version is '$actual_os_version', expected '$(sw_vers -productVersion)'"
       if [ "$(sysctl -n hw.optional.arm64 2>/dev/null || true)" = 1 ]; then
          expected_native=arm64
       else

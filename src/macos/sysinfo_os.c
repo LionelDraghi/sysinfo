@@ -86,3 +86,33 @@ void sysinfo_machine_name (char *buffer, size_t size, int *result)
 
    *result = copy_name (buffer, size, machine);
 }
+
+void sysinfo_os_version (char *buffer, size_t size, int *result)
+{
+   char version[256];
+   size_t length = sizeof version;
+
+   if (buffer == NULL || size == 0)
+     {
+        *result = -1;
+        return;
+     }
+
+   if (sysctlbyname ("kern.osproductversion", version, &length, NULL, 0) != 0
+       || length == 0 || length > sizeof version)
+     {
+        *result = -1;
+        return;
+     }
+
+   if (length < sizeof version)
+     {
+        version[length] = '\0';
+     }
+   else
+     {
+        version[length - 1] = '\0';
+     }
+
+   *result = copy_name (buffer, size, version);
+}

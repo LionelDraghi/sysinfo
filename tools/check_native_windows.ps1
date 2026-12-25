@@ -53,4 +53,12 @@ if ($kernel -ne $version)
    throw "Kernel release is '$kernel', expected '$version'"
 }
 
+$caption = [string](Get-CimInstance Win32_OperatingSystem).Caption
+$expected_os_version = $caption -replace '^Microsoft\s+', ''
+$os_version = Invoke-Sysinfo '--os_version'
+if ($os_version -ne $expected_os_version)
+{
+   throw "OS version is '$os_version', expected '$expected_os_version'"
+}
+
 'Native Windows oracle checks passed'

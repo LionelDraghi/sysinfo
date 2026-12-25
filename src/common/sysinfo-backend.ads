@@ -12,4 +12,6 @@ package Sysinfo.Backend is
 
    function Kernel_Release return String;
 
+   function OS_Version return String;
+
 end Sysinfo.Backend;

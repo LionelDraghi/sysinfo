@@ -7,6 +7,7 @@
 #include <stddef.h>
 #include <stdio.h>
 #include <string.h>
+#include <wchar.h>
 #include <windows.h>
 
 static int copy_name (char *buffer, size_t size, const char *name)
@@ -168,4 +169,64 @@ void sysinfo_kernel_release (char *buffer, size_t size, int *result)
      }
 
    *result = copy_name (buffer, size, release);
+}
+
+void sysinfo_os_version (char *buffer, size_t size, int *result)
+{
+   HKEY key;
+   DWORD type;
+   WCHAR product[256];
+   WCHAR build[32];
+   DWORD product_size = sizeof product;
+   DWORD build_size = sizeof build;
+   char name[512];
+   int length;
+
+   if (buffer == NULL || size == 0)
+     {
+        *result = -1;
+        return;
+     }
+
+   if (RegOpenKeyExW (HKEY_LOCAL_MACHINE,
+                      L"SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
+                      0, KEY_READ, &key) != ERROR_SUCCESS)
+     {
+        *result = -1;
+        return;
+     }
+
+   if (RegQueryValueExW (key, L"ProductName", NULL, &type,
+                         (BYTE *) product, &product_size) != ERROR_SUCCESS
+       || RegQueryValueExW (key, L"CurrentBuildNumber", NULL, &type,
+                            (BYTE *) build, &build_size) != ERROR_SUCCESS)
+     {
+        RegCloseKey (key);
+        *result = -1;
+        return;
+     }
+   RegCloseKey (key);
+
+   /*  ProductName is not updated by Microsoft on Windows 11 and
+       RtlGetVersion still reports 10.0 there.  The build-based correction
+       is the approach used by Rust sysinfo and CPython.  */
+   if (wcstol (build, NULL, 10) >= 22000)
+     {
+        WCHAR *position = wcsstr (product, L"Windows 10");
+
+        if (position != NULL)
+          {
+             position[9] = L'1';
+          }
+     }
+
+   length = WideCharToMultiByte (CP_UTF8, 0, product, -1,
+                                 name, (int) sizeof name, NULL, NULL);
+   if (length <= 0)
+     {
+        *result = -1;
+        return;
+     }
+
+   *result = copy_name (buffer, size, name);
 }

@@ -8,8 +8,8 @@ not reserve the name. The initial license is Apache-2.0.
 
 | Priority | Phase | Outcome | Status |
 |---|---|---|---|
-| P1 | A — Foundation | Portable crate and build skeleton | Implementing |
-| P1 | B — Identification and basic resources | Basic resources and publication | Planned |
+| P1 | A — Foundation | Portable crate, build skeleton and first release | Implementing |
+| P1 | B — Identification and basic resources | Basic resources | Planned |
 | P2 | C — Portability and descriptive enrichment | BSD and richer system description | Planned |
 | P2 | D — Resource inventory | Filesystems, networks and optional process inventory | Planned |
 | P3 | E — Monitoring | Optional sampling and sensors | Not committed |
@@ -29,6 +29,7 @@ not reserve the name. The initial license is Apache-2.0.
 - [x] Add deterministic, native-oracle and bbt test suites; see
   [F003](features/F003.md).
 - [ ] Add OS versions and distribution detection.
+- [ ] Validate and publish the first Alire release.
 
 **Exit criterion (0.1 gate):** the same public Ada API builds and runs on all
 three primary OSes without third-party dependencies; required fields are
@@ -60,7 +61,6 @@ explicitly.
 - [ ] Add CPU model/vendor and target triplet only if straightforward.
 - [ ] Document per-field support, semantics, known limitations and native API
   provenance.
-- [ ] Validate and publish the first Alire release.
 
 ## Phase C — Portability and descriptive enrichment
 

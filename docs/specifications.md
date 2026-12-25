@@ -27,13 +27,14 @@ series:
 |---|---|
 | `Fnnn` | System-information features |
 
-The next free number of the series is `F004`.
+The next free number of the series is `F005`.
 
 | Id | Feature | Summary |
 |---|---|---|
 | [F001](features/F001.md) | Operating system family | Runtime OS family detection and native backends |
 | [F002](features/F002.md) | Process and native architecture | Target and runtime architecture detection |
 | [F003](features/F003.md) | Diagnostic executable and verification | Diagnostic CLI, unit tests, native oracles and bbt scenarios |
+| [F004](features/F004.md) | Kernel release | Runtime kernel release detection and native backends |
 
 The v0.1 feature scope is recorded in [roadmap.md, Phase B](roadmap.md#phase-b--identification-and-basic-resources-v01).
 

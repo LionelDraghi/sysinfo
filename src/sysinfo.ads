@@ -43,6 +43,11 @@ package Sysinfo is
    --  Returns "Unknown" when not exposed or when the query fails.
    function Native_Architecture return String;
 
+   --  Returns the kernel release name of the actual execution environment
+   --  (uname -r on POSIX). Returns "Unknown" when not exposed or when the
+   --  query fails.
+   function Kernel_Release return String;
+
    --  Returns the address width of the running process, in bits.
    function Address_Size return Positive;
 

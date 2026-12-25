@@ -46,4 +46,11 @@ if ($native -ne $expected_native)
    throw "Native architecture is '$native', expected '$expected_native'"
 }
 
+$version = [string](Get-CimInstance Win32_OperatingSystem).Version
+$kernel = Invoke-Sysinfo '--kernel_release'
+if ($kernel -ne $version)
+{
+   throw "Kernel release is '$kernel', expected '$version'"
+}
+
 'Native Windows oracle checks passed'

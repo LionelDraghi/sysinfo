@@ -32,6 +32,14 @@ procedure Backend_Tests is
      Convention => C,
      External_Name => "sysinfo_machine_name";
 
+   function C_Kernel_Release
+     (Buffer : in out Interfaces.C.char_array;
+      Size   : Interfaces.C.size_t) return Interfaces.C.int
+   with
+     Import,
+     Convention => C,
+     External_Name => "sysinfo_kernel_release";
+
    Failed : Boolean := False;
 
    procedure Check (Condition : Boolean; Message : String) is
@@ -54,6 +62,10 @@ begin
              "sysinfo_os_name accepted a too-small buffer");
       Check (C_Machine_Name (Buffer, 1) /= 0,
              "sysinfo_machine_name accepted a too-small buffer");
+      Check (C_Kernel_Release (Buffer, 0) /= 0,
+             "sysinfo_kernel_release accepted a zero-size buffer");
+      Check (C_Kernel_Release (Buffer, 1) /= 0,
+             "sysinfo_kernel_release accepted a too-small buffer");
    end;
 
    if Failed then

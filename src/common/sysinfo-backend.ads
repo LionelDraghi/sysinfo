@@ -10,4 +10,6 @@ package Sysinfo.Backend is
 
    function Native_Architecture return String;
 
+   function Kernel_Release return String;
+
 end Sysinfo.Backend;

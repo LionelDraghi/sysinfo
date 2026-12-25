@@ -57,6 +57,12 @@ check_case armv7-unknown-linux-gnueabihf arm linux
 check_case riscv64-unknown-linux-gnu riscv64 linux
 check_case mips-unknown-linux-gnu other linux
 check_case amd64-pc-mingw64 x86_64 windows
+check_case x86_64-unknown-freebsd13.2 x86_64 freebsd
+check_case aarch64-unknown-openbsd7.3 aarch64 openbsd
+check_case sparc-sun-solaris2.11 other solaris
+check_case x86_64-pc-solaris2.11 x86_64 solaris
+check_case powerpc-ibm-aix7.2.0.0 other aix
+check_case x86_64-ibm-aix7.1 x86_64 aix
 check_case "" Unknown unknown
 
 echo "Target mapping tests passed"

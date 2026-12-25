@@ -50,3 +50,15 @@ int sysinfo_machine_name (char *buffer, size_t size)
 
    return copy_name (buffer, size, value.machine);
 }
+
+int sysinfo_kernel_release (char *buffer, size_t size)
+{
+   struct utsname value;
+
+   if (uname (&value) != 0)
+     {
+        return -1;
+     }
+
+   return copy_name (buffer, size, value.release);
+}

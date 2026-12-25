@@ -12,7 +12,8 @@ project Sysinfo is
    for Languages use ("Ada", "C");
 
    case Sysinfo_Target_Config.Target_OS is
-      when "linux" | "freebsd" | "openbsd" | "netbsd" | "dragonfly" =>
+      when "linux" | "freebsd" | "openbsd" | "netbsd" | "dragonfly"
+           | "solaris" | "aix" =>
          for Source_Dirs use
            ("src", "src/Alire_config", "src/common", "src/posix");
       when "macos" =>

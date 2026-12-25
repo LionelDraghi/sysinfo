@@ -19,3 +19,10 @@ int sysinfo_machine_name (char *buffer, size_t size)
    (void) size;
    return -1;
 }
+
+int sysinfo_kernel_release (char *buffer, size_t size)
+{
+   (void) buffer;
+   (void) size;
+   return -1;
+}

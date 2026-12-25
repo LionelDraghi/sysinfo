@@ -5,6 +5,7 @@
 //  ------------------------------------------------------------------------
 
 #include <stddef.h>
+#include <stdio.h>
 #include <string.h>
 #include <windows.h>
 
@@ -117,4 +118,49 @@ int sysinfo_machine_name (char *buffer, size_t size)
       return copy_name (buffer, size,
                         system_machine_name (info.wProcessorArchitecture));
    }
+}
+
+int sysinfo_kernel_release (char *buffer, size_t size)
+{
+   /*  RtlGetVersion is not subject to the application compatibility
+       manifest truncation that affects GetVersionExW.  */
+   typedef LONG (WINAPI *RtlGetVersion_Func) (OSVERSIONINFOW *);
+   RtlGetVersion_Func function;
+   OSVERSIONINFOW info = {0};
+   HMODULE ntdll;
+   char release[64];
+   int length;
+
+   if (buffer == NULL || size == 0)
+     {
+        return -1;
+     }
+
+   ntdll = GetModuleHandleW (L"ntdll.dll");
+   if (ntdll == NULL)
+     {
+        return -1;
+     }
+
+   function = (RtlGetVersion_Func) GetProcAddress (ntdll, "RtlGetVersion");
+   if (function == NULL)
+     {
+        return -1;
+     }
+
+   info.dwOSVersionInfoSize = sizeof info;
+   if (function (&info) != 0)
+     {
+        return -1;
+     }
+
+   length = snprintf (release, sizeof release, "%lu.%lu.%lu",
+                      info.dwMajorVersion, info.dwMinorVersion,
+                      info.dwBuildNumber);
+   if (length < 0 || (size_t) length >= sizeof release)
+     {
+        return -1;
+     }
+
+   return copy_name (buffer, size, release);
 }

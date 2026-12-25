@@ -26,6 +26,11 @@ package body Sysinfo is
       return Sysinfo.Backend.Native_Architecture;
    end Native_Architecture;
 
+   function Kernel_Release return String is
+   begin
+      return Sysinfo.Backend.Kernel_Release;
+   end Kernel_Release;
+
    function Address_Size return Positive is
    begin
       --  Size of the system address type, in bits (32 or 64 typically).

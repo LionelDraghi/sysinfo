@@ -53,8 +53,9 @@ explicitly.
 
 - [x] Implement OS family detection; see [F001](features/F001.md).
 - [x] Implement process and native architecture; see [F002](features/F002.md).
+- [x] Implement kernel release detection; see [F004](features/F004.md).
 - [ ] Implement CPU count and basic resources.
-- [ ] Add OS/kernel versions, distribution detection and total memory.
+- [ ] Add OS versions, distribution detection and total memory.
 - [ ] Add CPU model/vendor and target triplet only if straightforward.
 - [ ] Document per-field support, semantics, known limitations and native API
   provenance.

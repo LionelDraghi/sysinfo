@@ -18,6 +18,8 @@ case $triplet in
   *openbsd*) os=openbsd ;;
   *netbsd*) os=netbsd ;;
   *dragonfly*) os=dragonfly ;;
+  *solaris*|*sunos*) os=solaris ;;
+  *aix*) os=aix ;;
   *) os=unknown ;;
 esac
 
@@ -46,7 +48,7 @@ cat > "$temporary" <<EOF
 abstract project Sysinfo_Target_Config is
    type OS_Kind is
      ("linux", "macos", "windows", "freebsd", "openbsd", "netbsd",
-      "dragonfly", "unknown");
+      "dragonfly", "solaris", "aix", "unknown");
    Target_OS : OS_Kind := "$os";
    Target_Triplet := "$triplet";
 end Sysinfo_Target_Config;

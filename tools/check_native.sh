@@ -30,6 +30,7 @@ arch_from_triplet()
 }
 
 actual_os=$("$SYSINFO_EXE" --operating_system)
+actual_kernel=$("$SYSINFO_EXE" --kernel_release)
 actual_native=$("$SYSINFO_EXE" --native_architecture)
 actual_process=$("$SYSINFO_EXE" --process_architecture)
 actual_address=$("$SYSINFO_EXE" --address_size)
@@ -46,14 +47,18 @@ expected_process=$(arch_from_triplet "$(${CC:-gcc} -dumpmachine)")
 
 kernel=$(uname -s)
 case $kernel in
-   Linux*|FreeBSD*|OpenBSD*|NetBSD*|DragonFly*)
+   Linux*|FreeBSD*|OpenBSD*|NetBSD*|DragonFly*|SunOS*|AIX*)
       [ "$actual_os" = "$kernel" ] || \
          fail "OS is '$actual_os', expected '$kernel'"
+      [ "$actual_kernel" = "$(uname -r)" ] || \
+         fail "kernel release is '$actual_kernel', expected '$(uname -r)'"
       [ "$actual_native" = "$(uname -m)" ] || \
          fail "native architecture is '$actual_native', expected '$(uname -m)'"
       ;;
    Darwin*)
       [ "$actual_os" = Darwin ] || fail "OS is '$actual_os', expected Darwin"
+      [ "$actual_kernel" = "$(uname -r)" ] || \
+         fail "kernel release is '$actual_kernel', expected '$(uname -r)'"
       if [ "$(sysctl -n hw.optional.arm64 2>/dev/null || true)" = 1 ]; then
          expected_native=arm64
       else

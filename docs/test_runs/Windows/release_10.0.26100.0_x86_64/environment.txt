@@ -1,0 +1,10 @@
+platform=Windows
+os_version=10.0.26100.0
+sysinfo_version=0.1.0
+implemented=OS family; OS version; Distribution; Kernel release; Process architecture and address width; Native architecture; Version
+kernel=3.6.12-d25c02bd.x86_64
+arch=x86_64
+profile=release
+coverage=release build; backend_tests; target mapping; native oracle; bbt F003
+date=2026-12-25
+results_dir=docs/tests_results/Windows/release

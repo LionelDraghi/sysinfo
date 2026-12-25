@@ -20,5 +20,9 @@ project-specific additions; read both documents together.
   after reviewing the diffs.
 - Recheck crate-name availability and update the support matrix before the
   first release.
+- Check the roadmap item « Validate and publish the first Alire release »
+  only after `alr publish` succeeds, in the return-to-development-mode
+  commit (step 10 of the shared procedure); update the support matrix
+  version mentions with the release version bump (step 3).
 - The initial scaffold has no test runner; a release requires the test and
   diagnostic-example work from Phase A to be completed first.

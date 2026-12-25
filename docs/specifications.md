@@ -79,24 +79,20 @@ select the host compiler.
 ### [S003] Public API and result semantics
 
 Start with a small root package and simple query functions. Introduce child
-packages only when the API grows enough to warrant them. The following
-interface is illustrative and is not frozen:
+packages only when the API grows enough to warrant them. Query functions
+return OS-provided strings verbatim; no enumeration type is used for query
+results. The following interface matches the current API and is not frozen:
 
 ```ada
 package Sysinfo is
-   type OS_Kind is
-     (Windows, Linux, MacOS, FreeBSD, OpenBSD,
-      NetBSD, DragonFly, Other_OS, Unknown_OS);
-
-   type Architecture_Kind is
-     (X86, X86_64, ARM, AArch64, RISCV64,
-      Other_Architecture, Unknown_Architecture);
-
    function Operating_System return String;
+   function OS_Version return String;
+   function Kernel_Release return String;
    function Process_Architecture return String;
    function Native_Architecture return String;
    function Address_Size return Positive;
-   -- Additional typed queries for versions, CPU count and memory.
+   function Version return String;
+   -- Additional queries for CPU count and memory.
 end Sysinfo;
 ```
 

@@ -23,7 +23,7 @@ not reserve the name. The initial license is Apache-2.0.
   manifest and GPR skeleton exist; git repository initialized.
 - [x] Define runtime semantics, result/status conventions and platform
   selection mechanism. See [specifications.md](specifications.md). Basic API
-  (OS_Kind, Architecture_Kind, query functions) declared in src/sysinfo.ads.
+  (query functions) declared in src/sysinfo.ads.
 - [x] Establish minimal Linux, macOS and Windows CI builds.
 - [x] Add a small diagnostic example and unsupported-platform backend.
 - [x] Add deterministic, native-oracle and bbt test suites; see

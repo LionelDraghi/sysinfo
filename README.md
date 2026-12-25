@@ -6,9 +6,10 @@
 The `sysinfo` crate provides the Ada library `Sysinfo` and the `sysinfo`
 diagnostic utility. Already available, the library reports real information
 about the platform on which a program is actually running, determined at
-runtime: OS family, process architecture, native architecture and address
-size. Later releases may add OS and kernel versions, distribution, CPU count
-and model, memory, filesystems, networks and process inventory; see the
+runtime: OS family, OS version, kernel release, distribution identification,
+process architecture, native architecture and address size. Later releases
+may add CPU count and model, memory, filesystems, networks and process
+inventory; see the
 [roadmap](docs/roadmap.md). The library is intended for general-purpose Ada
 applications, including test runners, diagnostic tools and portable
 command-line utilities.
@@ -47,15 +48,21 @@ Build from source:
 alr --non-interactive build --validation
 ```
 
+Build and run the diagnostic driver (see [docs/README.md](docs/README.md)
+for details):
+
+```sh
+alr -C tests build --validation --profiles=sysinfo=validation
+alr -C tests run --skip-build sysinfo
+```
+
 ## Build and test
 
 ```sh
 make build   # validation build
-make check   # validation build; no test runner is configured yet
-make release # clean release build; test replay is not applicable yet
+make check   # validation build; full test suite
+make release # clean release build; full test replay
 ```
-
-See [AGENTS.md](AGENTS.md) for the initial-scaffold exceptions.
 
 ## How to contribute
 
@@ -64,11 +71,27 @@ the results are taken into account in the
 [platform support matrix](docs/platform_support.md). The same suite runs in
 CI on Linux, macOS and Windows.
 
-1. Run the full validation on your platform: `make release`.
-2. The run evidence is written under `docs/test_runs/<platform>/` and
-   `docs/tests_results/<platform>/release/`.
-3. Share that evidence (commit or pull request) so the tested-configurations
-   table can be regenerated from it.
+The simplest way to report your platform is to run the full release
+validation and share the evidence it writes under `docs/test_runs/`:
+
+```sh
+make release
+```
+
+To produce the environment record alone, build the driver in release mode
+and run the recording script from the repository root:
+
+```sh
+alr --non-interactive build --release
+alr -C tests build --release --profiles=sysinfo=release
+SYSINFO_EXE=tests/bin/sysinfo sh tools/record_env.sh /tmp/sysinfo-report release "platform report"
+cat /tmp/sysinfo-report/environment.txt
+```
+
+Paste the `environment.txt` content in an issue or pull request so the
+[tested-configurations table](docs/platform_support.md) can be regenerated
+from it. On Windows, use `tests/bin/sysinfo.exe` and run the commands from
+an MSYS shell, as in CI.
 
 The exact contribution flow (review and integration of the evidence) is still
 being defined.

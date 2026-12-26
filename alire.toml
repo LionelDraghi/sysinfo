@@ -22,4 +22,4 @@ command = ["sh", "tools/detect_target.sh"]
 
 [[actions]]
 type = "test"
-command = ["make", "check"]
+command = ["sh", "tools/alire_test.sh"]

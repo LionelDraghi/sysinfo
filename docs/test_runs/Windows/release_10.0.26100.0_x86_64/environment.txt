@@ -6,5 +6,5 @@ kernel=3.6.12-d25c02bd.x86_64
 arch=x86_64
 profile=release
 coverage=release build; backend_tests; target mapping; native oracle; bbt F003
-date=2026-12-25
+date=2026-12-26
 results_dir=docs/tests_results/Windows/release

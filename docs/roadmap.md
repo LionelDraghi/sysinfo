@@ -30,7 +30,7 @@ not reserve the name. The initial license is Apache-2.0.
   [F003](features/F003.md).
 - [x] Add OS version detection; see [F005](features/F005.md).
 - [x] Add distribution detection; see [F006](features/F006.md).
-- [ ] Validate and publish the first Alire release.
+- [x] Validate and publish the first Alire release.
 
 | Information | Release requirement |
 |---|---|

@@ -60,7 +60,7 @@ package Sysinfo is
    --  Returns the address width of the running process, in bits.
    function Address_Size return Positive;
 
-   --  Returns the library version string (e.g. "0.1.0-dev").
+   --  Returns the library version string (e.g. "0.2.0-dev").
    function Version return String;
 
 end Sysinfo;

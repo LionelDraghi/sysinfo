@@ -39,9 +39,14 @@ internal. Do not infer coverage of an untested version from a nearby one.
 |---|---|---|---|---|---|
 | macOS 13.7.8 (Darwin 22.6.0) | 0.1.0 | x86_64 | All implemented features | release build; backend_tests; target mapping; native oracle; bbt F003 | [results](tests_results/Darwin/release/) (recorded 2026-12-25) |
 | macOS 15.8.3 (Darwin 24.6.0) | 0.1.0 | arm64 | All implemented features | release build; backend_tests; target mapping; native oracle; bbt F003 | [results](tests_results/Darwin/release/) (recorded 2026-12-25) |
+| Linux Arch Linux (Linux 7.0.0-1024-azure) | 0.2.0-dev | x86_64 | All implemented features | release build; backend_tests; target mapping; native oracle | [results](tests_results/Linux/release/) (recorded 2026-12-29) |
+| Linux CentOS Stream 10 (Coughlan) (Linux 7.0.0-1021-aws) | 0.2.0-dev | x86_64 | All implemented features | release build; backend_tests; target mapping; native oracle | [results](tests_results/Linux/release/) (recorded 2026-12-29) |
+| Linux Debian GNU/Linux 13 (trixie) (Linux 7.0.0-1024-azure) | 0.2.0-dev | x86_64 | All implemented features | release build; backend_tests; target mapping; native oracle | [results](tests_results/Linux/release/) (recorded 2026-12-29) |
 | Linux Debian GNU/Linux forky/sid (Linux 7.3.8+deb14-amd64) | 0.1.0 | x86_64 | All implemented features | release build; backend_tests; target mapping; native oracle; bbt F003 | [results](tests_results/Linux/release/) (recorded 2026-12-25) |
+| Linux Fedora Linux 40 (Container Image) (Linux 7.0.0-1024-azure) | 0.2.0-dev | x86_64 | All implemented features | release build; backend_tests; target mapping; native oracle | [results](tests_results/Linux/release/) (recorded 2026-12-29) |
 | Linux Ubuntu 26.04.1 LTS (Linux 7.0.0-1024-azure) | 0.1.0 | x86_64 | All implemented features | release build; backend_tests; target mapping; native oracle; bbt F003 | [results](tests_results/Linux/release/) (recorded 2026-12-25) |
-| Windows 10.0.26100.0 | 0.1.0 | x86_64 | All implemented features | release build; backend_tests; target mapping; native oracle; bbt F003 | [results](tests_results/Windows/release/) (recorded 2026-12-25) |
+| Linux Ubuntu 26.04 LTS (Linux 7.0.0-1024-azure) | 0.2.0-dev | x86_64 | All implemented features | release build; backend_tests; target mapping; native oracle | [results](tests_results/Linux/release/) (recorded 2026-12-29) |
+| Windows 10.0.26100.0 | 0.2.0-dev | x86_64 | All implemented features | release build; backend_tests; target mapping; native oracle; bbt F003 | [results](tests_results/Windows/release/) (recorded 2026-12-29) |
 | Windows 10.0.26200.0 | 0.1.0-dev | x86_64 | All implemented features | release build; backend_tests; target mapping; native oracle; bbt F003 | [results](tests_results/Windows/release/) (recorded 2026-12-25) |
 | Windows 10.0.26300.0 | 0.1.0 | x86_64 | All implemented features | release build; backend_tests; target mapping; native oracle; bbt F003 | [results](tests_results/Windows/release/) (recorded 2026-12-25) |
 <!-- TESTED-CONFIGS:END -->

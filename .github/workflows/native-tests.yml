@@ -60,15 +60,18 @@ jobs:
         env:
           GNAT_FILE_NAME_CASE_SENSITIVE: ${{ startsWith(matrix.os, 'macos') && '1' || '' }}
         run: |
+          # Clone bbt as a sibling of this workspace: bbt:main pins sysinfo
+          # to ../sysinfo, which must resolve to this checkout (version
+          # 0.2.0-dev satisfies bbt's sysinfo ^0.2.0 dependency).
           git clone --depth 1 --branch main \
-            https://github.com/LionelDraghi/bbt.git "$RUNNER_TEMP/bbt"
+            https://github.com/LionelDraghi/bbt.git ../bbt
           alr settings --global --set solver.timeout 120
-          cd "$RUNNER_TEMP/bbt"
+          cd ../bbt
           ./tools/prepare_gnoga.sh
           alr --non-interactive update
           ./tools/prepare_gnoga.sh
           alr --non-interactive build --release
-          echo "$RUNNER_TEMP/bbt" >> "$GITHUB_PATH"
+          echo "$(pwd -W 2>/dev/null || pwd)" >> "$GITHUB_PATH"
 
       - name: Check bbt
         shell: bash

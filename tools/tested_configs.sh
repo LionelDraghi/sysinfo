@@ -13,7 +13,9 @@
 #  The Support column distinguishes implemented features not tested from
 #  failed tests on the run's platform. Unimplemented features are ignored.
 #  The support matrix supplies feature names and platform test status; the
-#  implemented list comes from each run's metadata. Results are clickable links.
+#  implemented list comes from each run's metadata. The Coverage column lists
+#  the test suites that actually ran, so a partial run (e.g. without the bbt
+#  scenarios) is not mistaken for a full one. Results are clickable links.
 
 set -eu
 
@@ -78,8 +80,8 @@ exceptions_for()
    ' "$matrix"
 }
 
-printf '| OS (version) | Sysinfo | Architecture | Support | Results |\n'
-printf '|---|---|---|---|---|\n'
+printf '| OS (version) | Sysinfo | Architecture | Support | Coverage | Results |\n'
+printf '|---|---|---|---|---|---|\n'
 
 for env_file in "$root"/*/*/environment.txt; do
    [ -f "$env_file" ] || continue
@@ -91,6 +93,7 @@ for env_file in "$root"/*/*/environment.txt; do
    kernel=unknown
    arch=unknown
    profile=unknown
+   coverage=unknown
    date=unknown
    results_dir=
    results=
@@ -105,6 +108,7 @@ for env_file in "$root"/*/*/environment.txt; do
          kernel=*) kernel=${line#kernel=} ;;
          arch=*) arch=${line#arch=} ;;
          profile=*) profile=${line#profile=} ;;
+         coverage=*) coverage=${line#coverage=} ;;
          date=*) date=${line#date=} ;;
          results_dir=*) results_dir=${line#results_dir=} ;;
          results=*) results=${line#results=} ;;
@@ -145,10 +149,10 @@ for env_file in "$root"/*/*/environment.txt; do
    esac
 
    if [ -n "$results" ]; then
-      printf '| %s | %s | %s | %s | %s |\n' \
-         "$os_label" "$sysinfo_version" "$arch" "$support" "$results"
+      printf '| %s | %s | %s | %s | %s | %s |\n' \
+         "$os_label" "$sysinfo_version" "$arch" "$support" "$coverage" "$results"
    else
-      printf '| %s | %s | %s | %s | [results](%s) (recorded %s) |\n' \
-         "$os_label" "$sysinfo_version" "$arch" "$support" "$link" "$date"
+      printf '| %s | %s | %s | %s | %s | [results](%s) (recorded %s) |\n' \
+         "$os_label" "$sysinfo_version" "$arch" "$support" "$coverage" "$link" "$date"
    fi
 done

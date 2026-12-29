@@ -21,6 +21,17 @@ RESULTS_DIR  ?= $(RESULTS_ROOT)/$(PROFILE)
 SYSINFO_EXE ?= tests/bin/sysinfo$(EXE_SUFFIX)
 BACKEND_TESTS_EXE ?= tests/bin/backend_tests$(EXE_SUFFIX)
 BBT ?= bbt
+# SKIP_BBT=1 runs the native tests without the bbt scenarios. Used by the
+# Docker jobs in .github/workflows/native-tests.yml, where bbt is not
+# available (it is not in the Alire index and its gnoga build is too heavy
+# for the distro images).
+SKIP_BBT ?= 0
+
+ifeq ($(SKIP_BBT),1)
+TEST_COVERAGE = $(PROFILE) build; backend_tests; target mapping; native oracle
+else
+TEST_COVERAGE = $(PROFILE) build; backend_tests; target mapping; native oracle; bbt F003
+endif
 
 .SILENT:
 
@@ -82,13 +93,17 @@ test-run: generate-config
 	SYSINFO_EXE="$(SYSINFO_EXE)" sh tools/check_native.sh
 	mkdir -p "$(RESULTS_DIR)"
 	SYSINFO_EXE="$(SYSINFO_EXE)" sh tools/record_env.sh "$(RESULTS_DIR)" "$(PROFILE)" \
-	  "$(PROFILE) build; backend_tests; target mapping; native oracle; bbt F003"
+	  "$(TEST_COVERAGE)"
+ifneq ($(SKIP_BBT),1)
 	SYSINFO_EXE="$(SYSINFO_EXE)" $(BBT) --yes --keep_going --cleanup=full \
 	  --shell sh --scenario_timeout 5m \
 	  --junit "$(RESULTS_DIR)/bbt_results.xml" \
 	  --index "$(RESULTS_DIR)/bbt_results.md" \
 	  --generate_badge "$(RESULTS_DIR)/badge.url" \
 	  docs/features/F003.md
+else
+	@echo "bbt scenarios skipped (SKIP_BBT=1)"
+endif
 
 check: build test-run
 

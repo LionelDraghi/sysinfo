@@ -88,9 +88,51 @@ jobs:
             docs/tests_results/
           if-no-files-found: error
 
+  docker:
+    name: Docker ${{ matrix.image }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # Distro images with a full GNAT toolchain, built by the Alire project
+        # (Dockerfiles in alire-project/dockerfiles, published on GHCR). The
+        # images do not contain Alire: the alr binary is mounted from the
+        # setup-alire installation, and GNAT_EXTERNAL=True makes alr use the
+        # container's toolchain. bbt scenarios are skipped there (SKIP_BBT=1);
+        # only the native tests run in the containers.
+        image: [debian-stable, ubuntu-lts, fedora-latest, arch-rolling, centos-stream-fsf-latest]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Install alr only; each container provides its own GNAT toolchain.
+      - uses: alire-project/setup-alire@v5
+        with:
+          version: 2.1.1
+          toolchain: --disable-assistant
+
+      - name: Run release tests in distro image
+        uses: mosteo-actions/docker-run@v2
+        with:
+          image: ghcr.io/alire-project/docker/gnat:${{ matrix.image }}
+          command: make release SKIP_BBT=1
+          params: >
+            -e GNAT_EXTERNAL=True
+            -e CI=True
+            -v ${{ github.workspace }}/alire_install/bin/alr:/usr/bin/alr
+
+      - name: Upload test evidence
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sysinfo-docker-${{ matrix.image }}
+          path: |
+            docs/test_runs/
+            docs/tests_results/
+          if-no-files-found: error
+
   aggregate:
     name: Aggregate test evidence
-    needs: test
+    needs: [test, docker]
     if: always()
     runs-on: ubuntu-latest
     permissions:
